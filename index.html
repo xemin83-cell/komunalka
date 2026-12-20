@@ -864,7 +864,10 @@ if (navigator.onLine) {
   else pullFromCloud(true);
 } else {
   setSyncStatus("offline", "Офлайн режим");
+}if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
 }
 </script>
 </body>
 </html>
+
