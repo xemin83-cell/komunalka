@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Комуналка</title>
+    <title>Комунальні послуги</title>
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#1e293b">
     <link rel="apple-touch-icon" href="icon.png">
@@ -16,6 +16,7 @@
             --border-color: #cbd5e1;
             --primary: #2563eb;
             --header-bg: #1e293b;
+            --success: #16a34a;
         }
 
         * {
@@ -28,7 +29,7 @@
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
-            padding-bottom: 80px;
+            padding-bottom: 85px;
         }
 
         header {
@@ -41,7 +42,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
         }
 
         .app-brand {
@@ -62,33 +63,6 @@
         .app-title {
             font-size: 1.25rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .tabs {
-            display: flex;
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 58px;
-            z-index: 90;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 12px 8px;
-            border: none;
-            background: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
         }
 
         .container {
@@ -97,52 +71,29 @@
             padding: 14px;
         }
 
-        .section {
+        .page {
             display: none;
         }
 
-        .section.active {
+        .page.active {
             display: block;
         }
 
-        .month-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .month-bar select {
-            flex: 1;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background: #ffffff;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .summary-card {
-            background: linear-gradient(135deg, #1e293b, #334155);
-            color: #ffffff;
+        .card {
+            background: var(--bg-card);
             border-radius: 14px;
             padding: 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 12px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
-        }
-
-        .summary-block span {
-            display: block;
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            margin-bottom: 4px;
-        }
-
-        .summary-block strong {
-            font-size: 1.35rem;
+            gap: 8px;
         }
 
         .service-card {
@@ -150,7 +101,7 @@
             border-radius: 12px;
             padding: 14px;
             margin-bottom: 12px;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
             border-left: 6px solid var(--service-color, #94a3b8);
         }
 
@@ -166,68 +117,133 @@
             align-items: center;
             gap: 8px;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
         }
 
         .service-icon {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             flex-shrink: 0;
         }
 
-        .account-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .account-badge:active {
-            background: #e2e8f0;
-        }
-
-        .inputs-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        .field-group {
             margin-bottom: 10px;
         }
 
-        .inputs-grid.single {
-            grid-template-columns: 1fr;
-        }
-
-        .input-group label {
+        .field-group label {
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             margin-bottom: 4px;
         }
 
-        .input-group input {
+        input, select {
             width: 100%;
-            background-color: #ffffff;
-            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
             border-radius: 8px;
             padding: 9px 10px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
-            color: #0f172a;
+            color: var(--text-main);
             outline: none;
         }
 
-        .input-group input:focus {
+        input:focus, select:focus {
             border-color: var(--primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .total-banner {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .total-banner small {
+            display: block;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .total-banner strong {
+            display: block;
+            font-size: 1.5rem;
+            margin: 4px 0;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .acc-copy-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .service-footer {
@@ -235,67 +251,67 @@
             justify-content: space-between;
             align-items: center;
             padding-top: 8px;
+            margin-top: 8px;
             border-top: 1px dashed #e2e8f0;
             font-size: 0.9rem;
         }
 
-        .service-meta {
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            z-index: 100;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 8px 4px;
+            border: none;
+            background: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.78rem;
+            font-weight: 600;
             color: var(--text-muted);
-            font-size: 0.82rem;
+            cursor: pointer;
         }
 
-        .service-sum {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text-main);
+        .nav-item.active {
+            color: var(--primary);
         }
 
-        .info-row {
+        .nav-item span.nav-ico {
+            font-size: 1.3rem;
+        }
+
+        .saved-month-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.92rem;
-        }
-
-        .info-row:last-child {
-            border-bottom: none;
-        }
-
-        .info-input {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 6px 8px;
-            width: 140px;
-            text-align: right;
-            font-weight: 600;
-        }
-
-        .btn-save {
-            width: 100%;
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
+            padding: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             border-radius: 10px;
-            padding: 13px;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 8px;
+            margin-bottom: 8px;
         }
 
         .toast {
             position: fixed;
-            bottom: 20px;
+            top: 70px;
             left: 50%;
             transform: translateX(-50%);
             background: #0f172a;
             color: #ffffff;
             padding: 10px 18px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s;
@@ -308,425 +324,607 @@
     </style>
 </head>
 <body>
+
 <header>
     <div class="app-brand">
         <img id="appLogoImg" src="icon.png" alt="Ярлик" class="app-icon">
         <span class="app-title">Комуналка</span>
     </div>
-    <span id="headerYearBadge" style="font-size: 0.9rem; opacity: 0.85;">2026</span>
+    <span id="statusBadge" style="font-size: 0.82rem; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px;">Готово</span>
 </header>
 
-<nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('monthly', this)">Місяць</button>
-    <button class="tab-btn" onclick="switchTab('stats', this)">Статистика</button>
-    <button class="tab-btn" onclick="switchTab('guide', this)">Довідка</button>
-</nav>
-
 <div class="container">
-    <div id="tab-monthly" class="section active">
-        <div class="month-bar">
-            <select id="monthSelect" onchange="renderMonthly()"></select>
-            <select id="yearSelect" onchange="renderMonthly()">
-                <option value="2025">2025</option>
-                <option value="2026" selected>2026</option>
-                <option value="2027">2027</option>
-            </select>
+    <!-- СТОРІНКА 1: ТИТУЛКА -->
+    <div id="page-title" class="page active">
+        <div class="card">
+            <div class="card-title">📋 Дані споживача</div>
+            <div class="field-group">
+                <label>Розрахунковий рік</label>
+                <select id="calcYear" onchange="saveProfile(); renderStats();">
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label>Адреса об'єкта</label>
+                <input type="text" id="userAddress" placeholder="м. Чернівці..." oninput="saveProfile()">
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+                <label>ПІБ власника рахунку</label>
+                <input type="text" id="userName" placeholder="Прізвище Ім'я По батькові" oninput="saveProfile()">
+            </div>
         </div>
 
-        <div class="summary-card">
-            <div class="summary-block">
-                <span>Разом за місяць</span>
-                <strong id="monthTotal">0.00 ₴</strong>
-            </div>
-            <div class="summary-block" style="text-align: right;">
-                <span>Середній платіж</span>
-                <strong id="avgTotal">0.00 ₴</strong>
+        <div class="card">
+            <div class="card-title">📊 Статистика за рік (<span id="statYearLabel">2026</span>)</div>
+            <div id="yearStatsList"></div>
+            <div class="total-banner">
+                <small>Разом сплачено за рік</small>
+                <strong id="yearTotalSum">0.00 грн</strong>
+                <span id="yearAvgSum" style="font-size: 0.85rem; color: #cbd5e1;">В середньому: 0.00 грн / міс</span>
             </div>
         </div>
 
-        <div id="servicesList"></div>
-        <button class="btn-save" onclick="saveCurrentMonth()">Зберегти показники</button>
+        <div class="card">
+            <div class="card-title">☁ Синхронізація та копії</div>
+            <div class="grid-2">
+                <button class="btn btn-outline" onclick="exportBackup()">💾 Файл копії</button>
+                <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📂 Відновити з файлу</button>
+            </div>
+            <button class="btn btn-outline" onclick="exportCSV()">📊 Експорт Excel (CSV)</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+        </div>
     </div>
 
-    <div id="tab-stats" class="section">
-        <div class="summary-card">
-            <div class="summary-block">
-                <span>Витрачено за рік</span>
-                <strong id="yearTotal">0.00 ₴</strong>
-            </div>
-            <div class="summary-block" style="text-align: right;">
-                <span>Середнє на місяць</span>
-                <strong id="yearAvg">0.00 ₴</strong>
-            </div>
+    <!-- СТОРІНКА 2: ДОВІДНИК -->
+    <div id="page-guide" class="page">
+        <div class="card" style="padding: 12px 14px;">
+            <div class="card-title" style="margin-bottom: 4px;">📖 Особові рахунки та тарифи</div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.</p>
         </div>
-        <div id="statsBreakdown"></div>
+
+        <div id="guideServicesContainer"></div>
+        <button class="btn btn-success" onclick="saveGuideData()">✅ Зберегти тарифи та О/Р</button>
     </div>
 
-    <div id="tab-guide" class="section">
-        <div id="guideList"></div>
-        <button class="btn-save" onclick="saveGuide()">Зберегти тарифи та рахунки</button>
+    <!-- СТОРІНКА 3: МІСЯЦІ -->
+    <div id="page-months" class="page">
+        <div class="card">
+            <div class="field-group" style="margin-bottom: 0;">
+                <label>Місяць розрахунку</label>
+                <select id="monthSelect" onchange="loadMonthForm()"></select>
+            </div>
+        </div>
+
+        <div id="monthlyServicesContainer"></div>
+
+        <div class="total-banner" style="margin-bottom: 12px;">
+            <small>Всього до сплати за місяць</small>
+            <strong id="monthGrandTotal">0.00 грн</strong>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveMonthRecord()">💾 Зберегти місяць</button>
+
+        <div class="card" style="margin-top: 16px;">
+            <div class="card-title">📅 Збережені місяці</div>
+            <div id="savedMonthsList"></div>
+        </div>
     </div>
 </div>
 
-<div id="toast" class="toast">Збережено!</div>
+<!-- НИЖНЯ НАВІГАЦІЯ -->
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchPage('title', this)">
+        <span class="nav-ico">🏠</span>
+        <span>Титулка</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('guide', this)">
+        <span class="nav-ico">📖</span>
+        <span>Довідник</span>
+    </button>
+    <button class="nav-item" onclick="switchPage('months', this)">
+        <span class="nav-ico">🧮</span>
+        <span>Місяці</span>
+    </button>
+</nav>
+
+<div id="toast" class="toast">Повідомлення</div>
 
 <script>
-    const MONTHS = [
-        "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
-        "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+const MONTHS = [
+    "Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень",
+    "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"
+];
+
+const SERVICES = [
+    { id: 'light', num: '1.', name: 'Електроенергія', guideName: 'Електроенергія', color: '#f59e0b', icon: '⚡', type: 'meter', unit: 'кВт·год', defTariff: 4.32 },
+    { id: 'gas', num: '2.', name: 'Природний газ (постачання)', guideName: 'Природний газ', color: '#3b82f6', icon: '🔥', type: 'meter', unit: 'м³', defTariff: 7.96 },
+    { id: 'gas_del', num: '3.', name: 'Розподіл (доставка) газу', guideName: 'Розподіл газу', color: '#eab308', icon: 'PIPE', type: 'fixed', unit: 'грн', defTariff: 0 },
+    { id: 'water', num: '4.', name: 'Холодна вода та водовідведення', guideName: 'Вода та стоки', color: '#06b6d4', icon: '💧', type: 'water', unit: 'м³', defTariff: 27.94, defSewer: 16.00 },
+    { id: 'trash', num: '5.', name: 'Вивіз побутових відходів (сміття)', guideName: 'Вивіз сміття', color: '#10b981', icon: '🗑', type: 'fixed', unit: 'грн', defTariff: 0 }
+];
+
+function el(tag, cls, txt) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+}
+
+function makePipeSvg() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '22');
+    svg.setAttribute('height', '22');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    const parts = [
+        { x: '2', y: '13', w: '20', h: '5', rx: '1', f: '#FACC15', s: '#CA8A04', sw: '1.2' },
+        { x: '1', y: '11.5', w: '2.5', h: '8', rx: '0.5', f: '#EAB308', s: '#CA8A04', sw: '1' },
+        { x: '20.5', y: '11.5', w: '2.5', h: '8', rx: '0.5', f: '#EAB308', s: '#CA8A04', sw: '1' },
+        { x: '10.5', y: '8', w: '3', h: '5', rx: '0', f: '#94A3B8', s: '#475569', sw: '1' },
+        { x: '6.5', y: '5.5', w: '11', h: '2.8', rx: '1.4', f: '#EF4444', s: '#B91C1C', sw: '1' }
     ];
+    parts.forEach(p => {
+        const r = document.createElementNS(ns, 'rect');
+        r.setAttribute('x', p.x); r.setAttribute('y', p.y);
+        r.setAttribute('width', p.w); r.setAttribute('height', p.h);
+        r.setAttribute('rx', p.rx); r.setAttribute('fill', p.f);
+        r.setAttribute('stroke', p.s); r.setAttribute('stroke-width', p.sw);
+        svg.appendChild(r);
+    });
+    return svg;
+}
 
-    const SERVICES = [
-        { id: 'light', name: 'Електроенергія', color: '#f59e0b', icon: '⚡', type: 'meter', unit: 'кВт·год', def: 4.32 },
-        { id: 'gas', name: 'Газ (постачання)', color: '#3b82f6', icon: '🔥', type: 'meter', unit: 'м³', def: 7.96 },
-        { id: 'gas_del', name: 'Доставка газу', color: '#eab308', icon: 'PIPE', type: 'fixed', unit: 'грн', def: 150.00 },
-        { id: 'water', name: 'Вода та стоки', color: '#06b6d4', icon: '💧', type: 'meter', unit: 'м³', def: 45.00 },
-        { id: 'trash', name: 'Вивіз сміття', color: '#10b981', icon: '♻️', type: 'fixed', unit: 'грн', def: 65.00 },
-        { id: 'net', name: 'Інтернет', color: '#8b5cf6', icon: '🌐', type: 'fixed', unit: 'грн', def: 250.00 }
-    ];
+function makeIconNode(iconType) {
+    const span = el('span', 'service-icon');
+    if (iconType === 'PIPE') span.appendChild(makePipeSvg());
+    else span.textContent = iconType;
+    return span;
+}
 
-    function el(tag, cls, txt) {
-        const e = document.createElement(tag);
-        if (cls) e.className = cls;
-        if (txt !== undefined) e.textContent = txt;
-        return e;
+function loadDesktopIcon() {
+    const img = document.getElementById('appLogoImg');
+    fetch('./manifest.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(m => {
+            if (m && m.icons && m.icons.length > 0) img.src = m.icons[0].src;
+        })
+        .catch(() => {});
+
+    img.onerror = function() {
+        this.onerror = null;
+        const c = document.createElement('canvas');
+        c.width = 60; c.height = 60;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, 60, 60);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('К', 30, 32);
+        this.src = c.toDataURL();
+    };
+}
+
+let state = JSON.parse(localStorage.getItem('komunalka_app_data')) || {
+    profile: { year: String(new Date().getFullYear()), address: '', name: '' },
+    guide: {},
+    months: {}
+};
+
+SERVICES.forEach(s => {
+    if (!state.guide[s.id]) {
+        state.guide[s.id] = { account: '', tariff: s.defTariff, sewer: s.defSewer || 0 };
     }
+});
 
-    function makePipeSvg() {
-        const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('width', '24');
-        svg.setAttribute('height', '24');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        const parts = [
-            { x: '2', y: '13', w: '20', h: '5', rx: '1', f: '#FACC15', s: '#CA8A04', sw: '1.2' },
-            { x: '1', y: '11.5', w: '2.5', h: '8', rx: '0.5', f: '#EAB308', s: '#CA8A04', sw: '1' },
-            { x: '20.5', y: '11.5', w: '2.5', h: '8', rx: '0.5', f: '#EAB308', s: '#CA8A04', sw: '1' },
-            { x: '10.5', y: '8', w: '3', h: '5', rx: '0', f: '#94A3B8', s: '#475569', sw: '1' },
-            { x: '6.5', y: '5.5', w: '11', h: '2.8', rx: '1.4', f: '#EF4444', s: '#B91C1C', sw: '1' }
-        ];
-        parts.forEach(p => {
-            const r = document.createElementNS(ns, 'rect');
-            r.setAttribute('x', p.x);
-            r.setAttribute('y', p.y);
-            r.setAttribute('width', p.w);
-            r.setAttribute('height', p.h);
-            r.setAttribute('rx', p.rx);
-            r.setAttribute('fill', p.f);
-            r.setAttribute('stroke', p.s);
-            r.setAttribute('stroke-width', p.sw);
-            svg.appendChild(r);
-        });
-        return svg;
+function saveState() {
+    localStorage.setItem('komunalka_app_data', JSON.stringify(state));
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchPage(pageId, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    btn.classList.add('active');
+    if (pageId === 'title') renderStats();
+    if (pageId === 'guide') renderGuide();
+    if (pageId === 'months') { loadMonthForm(); renderSavedMonths(); }
+}
+
+function initProfile() {
+    const ySel = document.getElementById('calcYear');
+    if ([...ySel.options].some(o => o.value === state.profile.year)) {
+        ySel.value = state.profile.year;
+    } else {
+        ySel.value = '2026';
     }
+    document.getElementById('userAddress').value = state.profile.address || '';
+    document.getElementById('userName').value = state.profile.name || '';
+}
 
-    function makeIconNode(iconType) {
-        const span = el('span', 'service-icon');
-        if (iconType === 'PIPE') {
-            span.appendChild(makePipeSvg());
-        } else {
-            span.textContent = iconType;
-        }
-        return span;
-    }
+function saveProfile() {
+    state.profile.year = document.getElementById('calcYear').value;
+    state.profile.address = document.getElementById('userAddress').value;
+    state.profile.name = document.getElementById('userName').value;
+    saveState();
+}
 
-    function loadIcon() {
-        const img = document.getElementById('appLogoImg');
-        fetch('./manifest.json')
-            .then(r => r.ok ? r.json() : null)
-            .then(m => {
-                if (m && m.icons && m.icons.length > 0) {
-                    img.src = m.icons[0].src;
-                }
-            })
-            .catch(() => {});
-
-        img.onerror = function() {
-            this.onerror = null;
-            const c = document.createElement('canvas');
-            c.width = 60;
-            c.height = 60;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#2563eb';
-            ctx.fillRect(0, 0, 60, 60);
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 34px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('К', 30, 32);
-            this.src = c.toDataURL();
-        };
-    }
-
-    let db = JSON.parse(localStorage.getItem('komunalka_v2')) || { guide: {}, records: {} };
+function renderGuide() {
+    const box = document.getElementById('guideServicesContainer');
+    box.innerHTML = '';
     SERVICES.forEach(s => {
-        if (!db.guide[s.id]) {
-            db.guide[s.id] = { account: '', tariff: s.def };
+        const g = state.guide[s.id];
+        const card = el('div', 'service-card');
+        card.style.setProperty('--service-color', s.color);
+
+        const hdr = el('div', 'service-header');
+        const nw = el('div', 'service-name-wrap');
+        nw.appendChild(makeIconNode(s.icon));
+        nw.appendChild(el('span', '', s.guideName));
+        hdr.appendChild(nw);
+        card.appendChild(hdr);
+
+        const accGroup = el('div', 'field-group');
+        accGroup.appendChild(el('label', '', 'Особовий рахунок'));
+        const accRow = el('div');
+        accRow.style.cssText = 'display:flex;gap:8px';
+        const accInp = el('input');
+        accInp.type = 'text'; accInp.id = 'g_acc_' + s.id; accInp.value = g.account || '';
+        accInp.placeholder = 'Введіть О/Р';
+        const copyBtn = el('button', 'acc-copy-btn', '📋');
+        copyBtn.type = 'button';
+        copyBtn.onclick = () => {
+            if (!accInp.value.trim()) { showToast('Спочатку введіть О/Р'); return; }
+            navigator.clipboard.writeText(accInp.value.trim()).then(() => showToast('Скопійовано: ' + accInp.value.trim()));
+        };
+        accRow.appendChild(accInp);
+        accRow.appendChild(copyBtn);
+        accGroup.appendChild(accRow);
+        card.appendChild(accGroup);
+
+        if (s.type === 'water') {
+            const g2 = el('div', 'grid-2');
+            const f1 = el('div', 'field-group');
+            f1.style.marginBottom = '0';
+            f1.appendChild(el('label', '', 'Вода тариф (грн/м³)'));
+            const i1 = el('input'); i1.type = 'number'; i1.step = 'any'; i1.id = 'g_tar_' + s.id; i1.value = g.tariff;
+            f1.appendChild(i1);
+
+            const f2 = el('div', 'field-group');
+            f2.style.marginBottom = '0';
+            f2.appendChild(el('label', '', 'Стоки фікс. (грн)'));
+            const i2 = el('input'); i2.type = 'number'; i2.step = 'any'; i2.id = 'g_sew_' + s.id; i2.value = g.sewer || 0;
+            f2.appendChild(i2);
+
+            g2.appendChild(f1); g2.appendChild(f2);
+            card.appendChild(g2);
+        } else {
+            const f1 = el('div', 'field-group');
+            f1.style.marginBottom = '0';
+            f1.appendChild(el('label', '', s.type === 'meter' ? 'Тариф (грн/' + s.unit + ')' : 'Фікс. платіж (грн)'));
+            const i1 = el('input'); i1.type = 'number'; i1.step = 'any'; i1.id = 'g_tar_' + s.id; i1.value = g.tariff;
+            f1.appendChild(i1);
+            card.appendChild(f1);
+        }
+
+        box.appendChild(card);
+    });
+}
+
+function saveGuideData() {
+    SERVICES.forEach(s => {
+        state.guide[s.id] = {
+            account: document.getElementById('g_acc_' + s.id).value.trim(),
+            tariff: parseFloat(document.getElementById('g_tar_' + s.id).value) || 0,
+            sewer: s.type === 'water' ? (parseFloat(document.getElementById('g_sew_' + s.id).value) || 0) : 0
+        };
+    });
+    saveState();
+    showToast('✅ Тарифи та О/Р збережено!');
+}
+
+function initMonthSelector() {
+    const mSel = document.getElementById('monthSelect');
+    const curM = new Date().getMonth();
+    MONTHS.forEach((m, i) => {
+        const opt = el('option', '', m);
+        opt.value = i;
+        if (i === curM) opt.selected = true;
+        mSel.appendChild(opt);
+    });
+}
+
+function getCurrentMonthKey() {
+    return document.getElementById('calcYear').value + '-' + document.getElementById('monthSelect').value;
+}
+
+function makeField(lbl, id, val, onInp) {
+    const d = el('div', 'field-group');
+    d.style.marginBottom = '0';
+    d.appendChild(el('label', '', lbl));
+    const inp = el('input');
+    inp.type = 'number'; inp.step = 'any'; inp.id = id; inp.value = val;
+    inp.oninput = onInp;
+    d.appendChild(inp);
+    return d;
+}
+
+function loadMonthForm() {
+    const key = getCurrentMonthKey();
+    const rec = state.months[key] || {};
+    const box = document.getElementById('monthlyServicesContainer');
+    box.innerHTML = '';
+
+    SERVICES.forEach(s => {
+        const g = state.guide[s.id];
+        const saved = rec[s.id] || {};
+        const card = el('div', 'service-card');
+        card.style.setProperty('--service-color', s.color);
+
+        const hdr = el('div', 'service-header');
+        const nw = el('div', 'service-name-wrap');
+        nw.appendChild(el('span', '', s.num));
+        nw.appendChild(makeIconNode(s.icon));
+        nw.appendChild(el('span', '', s.name));
+        hdr.appendChild(nw);
+        card.appendChild(hdr);
+
+        if (s.type === 'meter') {
+            const g2a = el('div', 'grid-2');
+            g2a.style.marginBottom = '8px';
+            g2a.appendChild(makeField('Попередні (' + s.unit + ')', 'm_prev_' + s.id, saved.prev ?? '', recalcMonthForm));
+            g2a.appendChild(makeField('Поточні (' + s.unit + ')', 'm_curr_' + s.id, saved.curr ?? '', recalcMonthForm));
+            card.appendChild(g2a);
+
+            const g2b = el('div', 'grid-2');
+            g2b.appendChild(makeField('Тариф (грн)', 'm_tar_' + s.id, saved.tariff !== undefined ? saved.tariff : g.tariff, recalcMonthForm));
+            g2b.appendChild(makeField('Інше (грн)', 'm_oth_' + s.id, saved.other ?? '', recalcMonthForm));
+            card.appendChild(g2b);
+        } else if (s.type === 'water') {
+            const g2a = el('div', 'grid-2');
+            g2a.style.marginBottom = '8px';
+            g2a.appendChild(makeField('Попередні (м³)', 'm_prev_' + s.id, saved.prev ?? '', recalcMonthForm));
+            g2a.appendChild(makeField('Поточні (м³)', 'm_curr_' + s.id, saved.curr ?? '', recalcMonthForm));
+            card.appendChild(g2a);
+
+            const g3 = el('div', 'grid-3');
+            g3.appendChild(makeField('Вода тариф', 'm_tar_' + s.id, saved.tariff !== undefined ? saved.tariff : g.tariff, recalcMonthForm));
+            g3.appendChild(makeField('Стоки фікс.', 'm_sew_' + s.id, saved.sewer !== undefined ? saved.sewer : g.sewer, recalcMonthForm));
+            g3.appendChild(makeField('Інше (грн)', 'm_oth_' + s.id, saved.other ?? '', recalcMonthForm));
+            card.appendChild(g3);
+        } else {
+            const g2 = el('div', 'grid-2');
+            g2.appendChild(makeField('Фікс. платіж (грн)', 'm_fix_' + s.id, saved.fixed !== undefined ? saved.fixed : g.tariff, recalcMonthForm));
+            g2.appendChild(makeField('Інше (грн)', 'm_oth_' + s.id, saved.other ?? '', recalcMonthForm));
+            card.appendChild(g2);
+        }
+
+        const ftr = el('div', 'service-footer');
+        const info = el('span', '', s.type === 'fixed' ? 'До сплати:' : 'Спожито: 0 ' + s.unit);
+        info.id = 'm_info_' + s.id;
+        info.style.color = 'var(--text-muted)';
+        const sum = el('strong', '', '0.00 грн');
+        sum.id = 'm_sum_' + s.id;
+        ftr.appendChild(info);
+        ftr.appendChild(sum);
+        card.appendChild(ftr);
+
+        box.appendChild(card);
+    });
+
+    recalcMonthForm();
+}
+
+function recalcMonthForm() {
+    let grand = 0;
+    SERVICES.forEach(s => {
+        let sum = 0;
+        const oth = parseFloat(document.getElementById('m_oth_' + s.id).value) || 0;
+        if (s.type === 'meter') {
+            const prev = parseFloat(document.getElementById('m_prev_' + s.id).value) || 0;
+            const curr = parseFloat(document.getElementById('m_curr_' + s.id).value) || 0;
+            const tar = parseFloat(document.getElementById('m_tar_' + s.id).value) || 0;
+            const diff = curr > prev ? (curr - prev) : 0;
+            sum = diff * tar + oth;
+            document.getElementById('m_info_' + s.id).textContent = 'Спожито: ' + diff.toFixed(1) + ' ' + s.unit;
+        } else if (s.type === 'water') {
+            const prev = parseFloat(document.getElementById('m_prev_' + s.id).value) || 0;
+            const curr = parseFloat(document.getElementById('m_curr_' + s.id).value) || 0;
+            const tar = parseFloat(document.getElementById('m_tar_' + s.id).value) || 0;
+            const sew = parseFloat(document.getElementById('m_sew_' + s.id).value) || 0;
+            const diff = curr > prev ? (curr - prev) : 0;
+            sum = diff * tar + sew + oth;
+            document.getElementById('m_info_' + s.id).textContent = 'Спожито: ' + diff.toFixed(1) + ' м³';
+        } else {
+            const fix = parseFloat(document.getElementById('m_fix_' + s.id).value) || 0;
+            sum = fix + oth;
+        }
+        document.getElementById('m_sum_' + s.id).textContent = sum.toFixed(2) + ' грн';
+        grand += sum;
+    });
+    document.getElementById('monthGrandTotal').textContent = grand.toFixed(2) + ' грн';
+}
+
+function saveMonthRecord() {
+    const key = getCurrentMonthKey();
+    const record = {};
+    let total = 0;
+
+    SERVICES.forEach(s => {
+        const oth = parseFloat(document.getElementById('m_oth_' + s.id).value) || 0;
+        if (s.type === 'meter') {
+            const prev = parseFloat(document.getElementById('m_prev_' + s.id).value) || 0;
+            const curr = parseFloat(document.getElementById('m_curr_' + s.id).value) || 0;
+            const tar = parseFloat(document.getElementById('m_tar_' + s.id).value) || 0;
+            const diff = curr > prev ? (curr - prev) : 0;
+            const sum = diff * tar + oth;
+            record[s.id] = { prev, curr, tariff: tar, other: oth, diff, sum };
+            total += sum;
+        } else if (s.type === 'water') {
+            const prev = parseFloat(document.getElementById('m_prev_' + s.id).value) || 0;
+            const curr = parseFloat(document.getElementById('m_curr_' + s.id).value) || 0;
+            const tar = parseFloat(document.getElementById('m_tar_' + s.id).value) || 0;
+            const sew = parseFloat(document.getElementById('m_sew_' + s.id).value) || 0;
+            const diff = curr > prev ? (curr - prev) : 0;
+            const sum = diff * tar + sew + oth;
+            record[s.id] = { prev, curr, tariff: tar, sewer: sew, other: oth, diff, sum };
+            total += sum;
+        } else {
+            const fix = parseFloat(document.getElementById('m_fix_' + s.id).value) || 0;
+            const sum = fix + oth;
+            record[s.id] = { fixed: fix, other: oth, sum };
+            total += sum;
         }
     });
 
-    function toast(m) {
-        const t = document.getElementById('toast');
-        t.textContent = m;
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2000);
-    }
+    record._total = total;
+    state.months[key] = record;
+    saveState();
+    renderSavedMonths();
+    renderStats();
+    showToast('💾 Місяць збережено!');
+}
 
-    function copyAcc(a) {
-        if (!a) {
-            toast('Особовий рахунок не вказано в Довідці');
-            return;
-        }
-        navigator.clipboard.writeText(a).then(() => toast('Скопійовано: ' + a));
-    }
+function renderSavedMonths() {
+    const year = document.getElementById('calcYear').value;
+    const list = document.getElementById('savedMonthsList');
+    list.innerHTML = '';
+    let hasAny = false;
 
-    function switchTab(id, btn) {
-        document.querySelectorAll('.section').forEach(e => e.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(e => e.classList.remove('active'));
-        document.getElementById('tab-' + id).classList.add('active');
-        btn.classList.add('active');
-        if (id === 'stats') renderStats();
-        if (id === 'guide') renderGuide();
-    }
+    for (let m = 0; m < 12; m++) {
+        const rec = state.months[year + '-' + m];
+        if (rec) {
+            hasAny = true;
+            const row = el('div', 'saved-month-item');
+            const left = el('div');
+            left.appendChild(el('strong', '', MONTHS[m] + ' ' + year));
+            const right = el('div');
+            right.style.cssText = 'display:flex;align-items:center;gap:10px';
+            right.appendChild(el('strong', '', (rec._total || 0).toFixed(2) + ' грн'));
 
-    function init() {
-        const sel = document.getElementById('monthSelect');
-        const cm = new Date().getMonth();
-        MONTHS.forEach((m, i) => {
-            const o = el('option', '', m);
-            o.value = i;
-            if (i === cm) o.selected = true;
-            sel.appendChild(o);
-        });
-    }
-
-    function getKey() {
-        const y = document.getElementById('yearSelect').value;
-        const m = document.getElementById('monthSelect').value;
-        document.getElementById('headerYearBadge').textContent = y;
-        return y + '-' + m;
-    }
-
-    function makeInputGroup(labelTxt, id, val, onInp) {
-        const g = el('div', 'input-group');
-        g.appendChild(el('label', '', labelTxt));
-        const inp = el('input');
-        inp.type = 'number';
-        inp.step = 'any';
-        inp.id = id;
-        inp.value = val;
-        inp.oninput = onInp;
-        g.appendChild(inp);
-        return g;
-    }
-
-    function renderMonthly() {
-        const k = getKey();
-        const md = db.records[k] || {};
-        const list = document.getElementById('servicesList');
-        list.innerHTML = '';
-
-        SERVICES.forEach(s => {
-            const g = db.guide[s.id];
-            const sv = md[s.id] || {};
-            const c = el('div', 'service-card');
-            c.style.setProperty('--service-color', s.color);
-
-            const hdr = el('div', 'service-header');
-            const nw = el('div', 'service-name-wrap');
-            nw.appendChild(makeIconNode(s.icon));
-            nw.appendChild(el('span', '', s.name));
-            hdr.appendChild(nw);
-
-            const badge = el('div', 'account-badge', '📋 ' + (g.account || 'Немає о/р'));
-            badge.onclick = () => copyAcc(g.account);
-            hdr.appendChild(badge);
-            c.appendChild(hdr);
-
-            if (s.type === 'meter') {
-                const grid = el('div', 'inputs-grid');
-                grid.appendChild(makeInputGroup('Попередні (' + s.unit + ')', 'prev_' + s.id, sv.prev || '', recalc));
-                grid.appendChild(makeInputGroup('Поточні (' + s.unit + ')', 'curr_' + s.id, sv.curr || '', recalc));
-                c.appendChild(grid);
-            } else {
-                const grid = el('div', 'inputs-grid single');
-                const v = sv.amount !== undefined ? sv.amount : g.tariff;
-                grid.appendChild(makeInputGroup('Сума до сплати (грн)', 'fix_' + s.id, v, recalc));
-                c.appendChild(grid);
-            }
-
-            const ftr = el('div', 'service-footer');
-            const meta = el('span', 'service-meta', 'Тариф: ' + g.tariff + ' ₴');
-            meta.id = 'meta_' + s.id;
-            const sum = el('span', 'service-sum', '0.00 ₴');
-            sum.id = 'sum_' + s.id;
-            ftr.appendChild(meta);
-            ftr.appendChild(sum);
-            c.appendChild(ftr);
-
-            list.appendChild(c);
-        });
-        recalc();
-    }
-
-    function recalc() {
-        let tot = 0;
-        SERVICES.forEach(s => {
-            const g = db.guide[s.id];
-            let sum = 0;
-            if (s.type === 'meter') {
-                const p = parseFloat(document.getElementById('prev_' + s.id).value) || 0;
-                const c = parseFloat(document.getElementById('curr_' + s.id).value) || 0;
-                const d = c > p ? (c - p) : 0;
-                sum = d * (parseFloat(g.tariff) || 0);
-                document.getElementById('meta_' + s.id).textContent = 'Спожито: ' + d.toFixed(1) + ' ' + s.unit + ' × ' + g.tariff + ' ₴';
-            } else {
-                sum = parseFloat(document.getElementById('fix_' + s.id).value) || 0;
-                document.getElementById('meta_' + s.id).textContent = 'Фіксований платіж';
-            }
-            document.getElementById('sum_' + s.id).textContent = sum.toFixed(2) + ' ₴';
-            tot += sum;
-        });
-        document.getElementById('monthTotal').textContent = tot.toFixed(2) + ' ₴';
-        updAvg();
-    }
-
-    function updAvg() {
-        const ks = Object.keys(db.records);
-        let gs = 0;
-        let cnt = 0;
-        ks.forEach(k => {
-            let ms = 0;
-            SERVICES.forEach(s => {
-                if (db.records[k][s.id]) ms += (db.records[k][s.id].total || 0);
-            });
-            if (ms > 0) {
-                gs += ms;
-                cnt++;
-            }
-        });
-        document.getElementById('avgTotal').textContent = (cnt ? gs / cnt : 0).toFixed(2) + ' ₴';
-    }
-
-    function saveCurrentMonth() {
-        const k = getKey();
-        const rec = {};
-        SERVICES.forEach(s => {
-            const g = db.guide[s.id];
-            if (s.type === 'meter') {
-                const p = parseFloat(document.getElementById('prev_' + s.id).value) || 0;
-                const c = parseFloat(document.getElementById('curr_' + s.id).value) || 0;
-                const d = c > p ? (c - p) : 0;
-                rec[s.id] = { prev: p, curr: c, total: d * (parseFloat(g.tariff) || 0) };
-            } else {
-                const a = parseFloat(document.getElementById('fix_' + s.id).value) || 0;
-                rec[s.id] = { amount: a, total: a };
-            }
-        });
-        db.records[k] = rec;
-        localStorage.setItem('komunalka_v2', JSON.stringify(db));
-        updAvg();
-        toast('Дані за місяць збережено!');
-    }
-
-    function renderGuide() {
-        const box = document.getElementById('guideList');
-        box.innerHTML = '';
-        SERVICES.forEach(s => {
-            const g = db.guide[s.id];
-            const c = el('div', 'service-card');
-            c.style.setProperty('--service-color', s.color);
-
-            const hdr = el('div', 'service-header');
-            hdr.style.marginBottom = '6px';
-            const nw = el('div', 'service-name-wrap');
-            nw.appendChild(makeIconNode(s.icon));
-            nw.appendChild(el('span', '', s.name));
-            hdr.appendChild(nw);
-            c.appendChild(hdr);
-
-            const r1 = el('div', 'info-row');
-            r1.appendChild(el('span', '', 'Особовий рахунок:'));
-            const i1 = el('input', 'info-input');
-            i1.type = 'text';
-            i1.id = 'g_acc_' + s.id;
-            i1.value = g.account;
-            i1.placeholder = 'Введіть номер';
-            r1.appendChild(i1);
-            c.appendChild(r1);
-
-            const r2 = el('div', 'info-row');
-            r2.appendChild(el('span', '', s.type === 'meter' ? 'Тариф (грн/' + s.unit + '):' : 'Сума (грн):'));
-            const i2 = el('input', 'info-input');
-            i2.type = 'number';
-            i2.step = 'any';
-            i2.id = 'g_tar_' + s.id;
-            i2.value = g.tariff;
-            r2.appendChild(i2);
-            c.appendChild(r2);
-
-            box.appendChild(c);
-        });
-    }
-
-    function saveGuide() {
-        SERVICES.forEach(s => {
-            db.guide[s.id] = {
-                account: document.getElementById('g_acc_' + s.id).value.trim(),
-                tariff: parseFloat(document.getElementById('g_tar_' + s.id).value) || 0
+            const openBtn = el('button', 'acc-copy-btn', '✏️');
+            openBtn.onclick = () => {
+                document.getElementById('monthSelect').value = m;
+                loadMonthForm();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             };
-        });
-        localStorage.setItem('komunalka_v2', JSON.stringify(db));
-        toast('Довідку оновлено!');
-        renderMonthly();
-    }
-
-    function renderStats() {
-        const y = document.getElementById('yearSelect').value;
-        let ys = 0;
-        let mc = 0;
-        let ps = {};
-        SERVICES.forEach(s => ps[s.id] = 0);
-        for (let m = 0; m < 12; m++) {
-            const r = db.records[y + '-' + m];
-            if (r) {
-                let mt = 0;
-                SERVICES.forEach(s => {
-                    const v = r[s.id]?.total || 0;
-                    ps[s.id] += v;
-                    mt += v;
-                });
-                if (mt > 0) {
-                    ys += mt;
-                    mc++;
-                }
-            }
+            right.appendChild(openBtn);
+            row.appendChild(left);
+            row.appendChild(right);
+            list.appendChild(row);
         }
-        document.getElementById('yearTotal').textContent = ys.toFixed(2) + ' ₴';
-        document.getElementById('yearAvg').textContent = (mc ? ys / mc : 0).toFixed(2) + ' ₴';
-
-        const bd = document.getElementById('statsBreakdown');
-        bd.innerHTML = '';
-        SERVICES.forEach(s => {
-            const c = el('div', 'service-card');
-            c.style.setProperty('--service-color', s.color);
-            c.style.padding = '12px 14px';
-            const row = el('div');
-            row.style.cssText = 'display:flex;justify-content:space-between;align-items:center';
-            const nw = el('div', 'service-name-wrap');
-            nw.style.fontSize = '.98rem';
-            nw.appendChild(makeIconNode(s.icon));
-            nw.appendChild(el('span', '', s.name));
-            row.appendChild(nw);
-            row.appendChild(el('strong', '', ps[s.id].toFixed(2) + ' ₴'));
-            c.appendChild(row);
-            bd.appendChild(c);
-        });
     }
 
-    loadIcon();
-    init();
-    renderMonthly();
+    if (!hasAny) {
+        list.appendChild(el('p', '', 'Немає збережених місяців за ' + year + ' рік.'));
+    }
+}
+
+function renderStats() {
+    const year = document.getElementById('calcYear').value;
+    document.getElementById('statYearLabel').textContent = year;
+    const box = document.getElementById('yearStatsList');
+    box.innerHTML = '';
+
+    const sums = {};
+    const diffs = {};
+    SERVICES.forEach(s => { sums[s.id] = 0; diffs[s.id] = 0; });
+
+    let grandYear = 0;
+    let activeMonths = 0;
+
+    for (let m = 0; m < 12; m++) {
+        const rec = state.months[year + '-' + m];
+        if (rec && rec._total > 0) {
+            grandYear += rec._total;
+            activeMonths++;
+            SERVICES.forEach(s => {
+                if (rec[s.id]) {
+                    sums[s.id] += (rec[s.id].sum || 0);
+                    diffs[s.id] += (rec[s.id].diff || 0);
+                }
+            });
+        }
+    }
+
+    SERVICES.forEach(s => {
+        const row = el('div', 'stat-row');
+        const left = el('div', 'service-name-wrap');
+        left.style.fontSize = '0.95rem';
+        left.appendChild(makeIconNode(s.icon));
+        left.appendChild(el('span', '', s.guideName + ':'));
+
+        const valTxt = s.type === 'fixed'
+            ? sums[s.id].toFixed(2) + ' грн'
+            : diffs[s.id].toFixed(0) + ' ' + s.unit + ' / ' + sums[s.id].toFixed(2) + ' грн';
+
+        row.appendChild(left);
+        row.appendChild(el('strong', '', valTxt));
+        box.appendChild(row);
+    });
+
+    document.getElementById('yearTotalSum').textContent = grandYear.toFixed(2) + ' грн';
+    const avg = activeMonths > 0 ? (grandYear / activeMonths) : 0;
+    document.getElementById('yearAvgSum').textContent = 'В середньому: ' + avg.toFixed(2) + ' грн / міс';
+}
+
+function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'komunalka_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+}
+
+function importBackup(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const parsed = JSON.parse(e.target.result);
+            if (parsed && parsed.guide && parsed.months) {
+                state = parsed;
+                saveState();
+                initProfile();
+                renderStats();
+                showToast('✅ Дані відновлено!');
+            }
+        } catch {
+            showToast('Помилка читання файлу');
+        }
+    };
+    reader.readAsText(file);
+}
+
+function exportCSV() {
+    const year = document.getElementById('calcYear').value;
+    let csv = '\uFEFFМісяць;Електроенергія;Природний газ;Розподіл газу;Вода та стоки;Вивіз сміття;Разом\n';
+    for (let m = 0; m < 12; m++) {
+        const rec = state.months[year + '-' + m];
+        if (rec) {
+            const vals = SERVICES.map(s => (rec[s.id]?.sum || 0).toFixed(2));
+            csv += MONTHS[m] + ';' + vals.join(';') + ';' + (rec._total || 0).toFixed(2) + '\n';
+        }
+    }
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'komunalka_' + year + '.csv';
+    a.click();
+}
+
+loadDesktopIcon();
+initProfile();
+initMonthSelector();
+renderStats();
 </script>
 </body>
 </html>
