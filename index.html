@@ -1009,6 +1009,70 @@ function loadInitialData() {
 
 let appData = loadInitialData();
 let isFormLocked = false;
+let unlockedMonthIndex = -1;
+
+const MONTHS_ORDER = ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
+
+function monthOrderIdx(name) {
+  const i = MONTHS_ORDER.indexOf(name);
+  return i >= 0 ? i : 99;
+}
+
+function sortMonthsArray() {
+  appData.months.sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
+}
+
+function recalcMonthItem(m) {
+  const lUsed = (m.lightCurr !== "" && m.lightPrev !== "" && Number(m.lightCurr) >= Number(m.lightPrev))
+    ? Math.max(0, Number(m.lightCurr) - Number(m.lightPrev)) : 0;
+  const lSum = lUsed * (Number(m.lightTariff) || 0) + (Number(m.lightOther) || 0);
+
+  const gUsed = (m.gasCurr !== "" && m.gasPrev !== "" && Number(m.gasCurr) >= Number(m.gasPrev))
+    ? Math.max(0, Number(m.gasCurr) - Number(m.gasPrev)) : 0;
+  const gSum = gUsed * (Number(m.gasTariff) || 0) + (Number(m.gasOther) || 0);
+
+  const dSum = (Number(m.distTariff) || 0) + (Number(m.distOther) || 0);
+
+  const wUsed = (m.waterCurr !== "" && m.waterPrev !== "" && Number(m.waterCurr) >= Number(m.waterPrev))
+    ? Math.max(0, Number(m.waterCurr) - Number(m.waterPrev)) : 0;
+  const wSum = wUsed * (Number(m.waterTariff) || 0) + (Number(m.sewageTariff) || 0) + (Number(m.waterOther) || 0);
+
+  const garSum = (Number(m.garbageTariff) || 0) + (Number(m.garbageOther) || 0);
+
+  m.lightUsed = lUsed;
+  m.lightSum = lSum;
+  m.gasUsed = gUsed;
+  m.gasSum = gSum;
+  m.distSum = dSum;
+  m.waterUsed = wUsed;
+  m.waterSum = wSum;
+  m.garbageSum = garSum;
+  m.total = lSum + gSum + dSum + wSum + garSum;
+}
+
+function getEffectiveRateForMonth(code, monthName) {
+  const targetOrd = monthOrderIdx(monthName);
+  const sorted = [...appData.months].sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
+  const fieldMap = {
+    light: "lightTariff",
+    gas: "gasTariff",
+    dist: "distTariff",
+    water: "waterTariff",
+    sewage: "sewageTariff",
+    garbage: "garbageTariff"
+  };
+  const field = fieldMap[code];
+  if (!field) return getRate(code);
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    if (monthOrderIdx(sorted[i].name) < targetOrd) {
+      const val = sorted[i][field];
+      if (val !== undefined && val !== null && val !== "") {
+        return Number(val);
+      }
+    }
+  }
+  return getRate(code);
+}
 
 function formatTimeNow() {
   const d = new Date();
@@ -1304,17 +1368,19 @@ function fillFormWithMonth(m) {
 }
 
 function prepareNewMonthForm() {
+  unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = "-1";
   document.getElementById("monthFormCard").classList.remove("is-editing");
   document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
   document.getElementById("cancelEditBtn").style.display = "none";
 
-  const monthsOrder = ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
   const last = appData.months[appData.months.length - 1];
+  let chosenName = "Січень";
 
   if (last) {
-    const nextIdx = (monthsOrder.indexOf(last.name) + 1) % 12;
-    document.getElementById("mName").value = monthsOrder[nextIdx];
+    const nextIdx = (MONTHS_ORDER.indexOf(last.name) + 1) % 12;
+    chosenName = MONTHS_ORDER[nextIdx];
+    document.getElementById("mName").value = chosenName;
     document.getElementById("lightPrev").value = last.lightCurr !== "" ? last.lightCurr : "";
     document.getElementById("gasPrev").value = last.gasCurr !== "" ? last.gasCurr : "";
     document.getElementById("waterPrev").value = last.waterCurr !== "" ? last.waterCurr : "";
@@ -1329,12 +1395,12 @@ function prepareNewMonthForm() {
   document.getElementById("gasCurr").value = "";
   document.getElementById("waterCurr").value = "";
 
-  document.getElementById("lightTariff").value = getRate("light");
-  document.getElementById("gasTariff").value = getRate("gas");
-  document.getElementById("distTariff").value = getRate("dist");
-  document.getElementById("waterTariff").value = getRate("water");
-  document.getElementById("sewageTariff").value = getRate("sewage");
-  document.getElementById("garbageTariff").value = getRate("garbage");
+  document.getElementById("lightTariff").value = getEffectiveRateForMonth("light", chosenName);
+  document.getElementById("gasTariff").value = getEffectiveRateForMonth("gas", chosenName);
+  document.getElementById("distTariff").value = getEffectiveRateForMonth("dist", chosenName);
+  document.getElementById("waterTariff").value = getEffectiveRateForMonth("water", chosenName);
+  document.getElementById("sewageTariff").value = getEffectiveRateForMonth("sewage", chosenName);
+  document.getElementById("garbageTariff").value = getEffectiveRateForMonth("garbage", chosenName);
 
   document.getElementById("lightOther").value = "";
   document.getElementById("gasOther").value = "";
@@ -1446,26 +1512,61 @@ function saveMonth() {
   };
 
   let editIdx = parseInt(document.getElementById("editIndex").value);
+  let oldItem = null;
   if (editIdx >= 0 && appData.months[editIdx]) {
+    oldItem = appData.months[editIdx];
     appData.months[editIdx] = item;
     showToast("Місяць оновлено та заблоковано!");
   } else {
     const existingIdx = appData.months.findIndex(m => m.name === item.name);
     if (existingIdx >= 0) {
+      oldItem = appData.months[existingIdx];
       appData.months[existingIdx] = item;
       editIdx = existingIdx;
       showToast("Існуючий місяць оновлено та заблоковано!");
     } else {
       appData.months.push(item);
-      editIdx = appData.months.length - 1;
       showToast("Місяць збережено та заблоковано!");
     }
+  }
+
+  sortMonthsArray();
+  editIdx = appData.months.findIndex(m => m.name === item.name);
+  const curOrd = monthOrderIdx(item.name);
+
+  // 1) Якщо змінено тариф у цьому місяці — застосовуємо ТІЛЬКИ до наступних місяців (попередні не чіпаємо)
+  const tariffFields = ["lightTariff", "gasTariff", "distTariff", "waterTariff", "sewageTariff", "garbageTariff"];
+  const changedTariffs = {};
+  tariffFields.forEach(f => {
+    if (!oldItem || Number(oldItem[f]) !== Number(item[f])) {
+      changedTariffs[f] = item[f];
+    }
+  });
+  if (Object.keys(changedTariffs).length > 0) {
+    for (let i = 0; i < appData.months.length; i++) {
+      if (monthOrderIdx(appData.months[i].name) > curOrd) {
+        Object.keys(changedTariffs).forEach(f => {
+          appData.months[i][f] = changedTariffs[f];
+        });
+        recalcMonthItem(appData.months[i]);
+      }
+    }
+  }
+
+  // 2) Переносимо поточні показники на попередні БЕЗПОСЕРЕДНЬО наступного збереженого місяця
+  if (editIdx >= 0 && editIdx + 1 < appData.months.length) {
+    const nextM = appData.months[editIdx + 1];
+    nextM.lightPrev = item.lightCurr !== "" ? item.lightCurr : nextM.lightPrev;
+    nextM.gasPrev = item.gasCurr !== "" ? item.gasCurr : nextM.gasPrev;
+    nextM.waterPrev = item.waterCurr !== "" ? item.waterCurr : nextM.waterPrev;
+    recalcMonthItem(nextM);
   }
 
   saveLocal();
   renderMonthsList();
   renderStats();
 
+  unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = String(editIdx);
   document.getElementById("monthFormCard").classList.remove("is-editing");
   document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + item.name;
@@ -1480,6 +1581,7 @@ function saveMonth() {
 function editMonth(idx) {
   const m = appData.months[idx];
   if (!m) return;
+  unlockedMonthIndex = idx;
   document.getElementById("editIndex").value = String(idx);
   document.getElementById("monthFormCard").classList.add("is-editing");
   document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
@@ -1515,7 +1617,7 @@ function renderMonthsList() {
   const activeEditIdx = parseInt(document.getElementById("editIndex").value);
   list.innerHTML = appData.months.map((m, idx) => {
     const isLatest = idx === lastIdx;
-    const isEditingThis = !isFormLocked && idx === activeEditIdx;
+    const isEditingThis = !isFormLocked && unlockedMonthIndex === idx && idx === activeEditIdx;
     const otherTotal = (m.lightOther || 0) + (m.gasOther || 0) + (m.distOther || 0) + (m.waterOther || 0) + (m.garbageOther || 0);
     const otherHtml = otherTotal !== 0 ? '<div class="other-note">+ Інше/коригування: ' + otherTotal.toFixed(2) + ' грн</div>' : "";
     return `
@@ -1569,11 +1671,12 @@ function renderStats() {
 }
 
 function exportCSV() {
-  const lines = ["\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)"];
+  const lines = ["﻿Місяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)"];
   appData.months.forEach(m => {
     lines.push(`${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}`);
   });
-  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob([lines.join("
+")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `komunalka_${appData.profile.year}.csv`;
@@ -1600,7 +1703,13 @@ function importJSON(e) {
         const year = parsed.profile.year || "—";
         const count = parsed.months.length;
         const owner = parsed.profile.owner || "—";
-        const ok = confirm(`Відновити дані з резервної копії?\n\nВласник: ${owner}\nРік: ${year}\nЗбережено місяців: ${count}\n\nПоточні дані на пристрої буде замінено.`);
+        const ok = confirm(`Відновити дані з резервної копії?
+
+Власник: ${owner}
+Рік: ${year}
+Збережено місяців: ${count}
+
+Поточні дані на пристрої буде замінено.`);
         if (!ok) return;
         appData = {
           ...parsed,
@@ -1624,11 +1733,13 @@ function importJSON(e) {
 }
 
 function renderAll() {
+  sortMonthsArray();
   renderProfile();
   renderTariffs();
   renderMonthsList();
   renderStats();
   if (appData.months.length > 0) {
+    unlockedMonthIndex = -1;
     const lastIdx = appData.months.length - 1;
     const lastMonth = appData.months[lastIdx];
     document.getElementById("editIndex").value = String(lastIdx);
@@ -1669,21 +1780,32 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
     document.getElementById("cancelEditBtn").style.display = "none";
 
-    const last = appData.months[appData.months.length - 1];
-    document.getElementById("lightPrev").value = (last && last.lightCurr !== "") ? last.lightCurr : "";
-    document.getElementById("gasPrev").value = (last && last.gasCurr !== "") ? last.gasCurr : "";
-    document.getElementById("waterPrev").value = (last && last.waterCurr !== "") ? last.waterCurr : "";
+    const chosenOrd = monthOrderIdx(chosen);
+    let prevM = null;
+    for (let i = appData.months.length - 1; i >= 0; i--) {
+      if (monthOrderIdx(appData.months[i].name) < chosenOrd) {
+        prevM = appData.months[i];
+        break;
+      }
+    }
+    if (!prevM && appData.months.length > 0) {
+      prevM = appData.months[appData.months.length - 1];
+    }
+
+    document.getElementById("lightPrev").value = (prevM && prevM.lightCurr !== "") ? prevM.lightCurr : "";
+    document.getElementById("gasPrev").value = (prevM && prevM.gasCurr !== "") ? prevM.gasCurr : "";
+    document.getElementById("waterPrev").value = (prevM && prevM.waterCurr !== "") ? prevM.waterCurr : "";
 
     document.getElementById("lightCurr").value = "";
     document.getElementById("gasCurr").value = "";
     document.getElementById("waterCurr").value = "";
 
-    document.getElementById("lightTariff").value = getRate("light");
-    document.getElementById("gasTariff").value = getRate("gas");
-    document.getElementById("distTariff").value = getRate("dist");
-    document.getElementById("waterTariff").value = getRate("water");
-    document.getElementById("sewageTariff").value = getRate("sewage");
-    document.getElementById("garbageTariff").value = getRate("garbage");
+    document.getElementById("lightTariff").value = getEffectiveRateForMonth("light", chosen);
+    document.getElementById("gasTariff").value = getEffectiveRateForMonth("gas", chosen);
+    document.getElementById("distTariff").value = getEffectiveRateForMonth("dist", chosen);
+    document.getElementById("waterTariff").value = getEffectiveRateForMonth("water", chosen);
+    document.getElementById("sewageTariff").value = getEffectiveRateForMonth("sewage", chosen);
+    document.getElementById("garbageTariff").value = getEffectiveRateForMonth("garbage", chosen);
 
     document.getElementById("lightOther").value = "";
     document.getElementById("gasOther").value = "";
