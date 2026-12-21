@@ -90,7 +90,7 @@
     align-items: center;
   }
 
-  /* Картка «Дані споживача»: на всю ширину напис над коміркою у відтінках ярлика + синьо-смарагдова верхня смужка */
+  /* Картка «Дані споживача» */
   .consumer-card {
     position: relative;
     overflow: hidden;
@@ -147,6 +147,151 @@
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
   }
 
+  /* Оновлена картка «Синхронізація та копії» */
+  .sync-card {
+    position: relative;
+    overflow: hidden;
+    background: #f4f7fb;
+    border: 1.5px solid #cbd5e1;
+    border-top: none;
+    border-radius: 14px;
+    padding: 18px 14px 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+  .sync-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 45%, #0d9488 100%);
+  }
+  .sync-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .sync-section-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+  .btn-cloud-primary {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #1e3a8a 0%, #0d9488 100%);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn-cloud-primary:active { transform: scale(0.985); opacity: 0.94; }
+  .btn-cloud-primary .btn-main {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .btn-cloud-primary .btn-sub {
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .btn-cloud-outline {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #0d9488;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 14px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn-cloud-outline:active { transform: scale(0.985); background: #f0fdfa; }
+  .btn-cloud-outline .btn-main {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .btn-cloud-outline .btn-sub {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .sync-divider {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 4px 0 12px;
+  }
+
+  .local-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .local-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    min-height: 92px;
+  }
+  .local-tile:active { transform: scale(0.97); }
+  .local-tile .tile-ico { font-size: 22px; margin-bottom: 6px; line-height: 1; }
+  .local-tile .tile-title { font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.25; }
+  .local-tile .tile-sub { font-size: 11px; color: #475569; margin-top: 3px; line-height: 1.2; }
+
+  .tile-excel {
+    background: #ecfdf5;
+    border: 1.5px solid #34d399;
+  }
+  .tile-backup {
+    background: #eff6ff;
+    border: 1.5px solid #60a5fa;
+  }
+  .tile-restore {
+    background: #fef9c3;
+    border: 1.5px solid #fbbf24;
+  }
+
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
   .srv-gas { background: #fff7ed; border-left-color: #f97316; }
@@ -154,7 +299,6 @@
   .srv-water { background: #f0f9ff; border-left-color: #0ea5e9; }
   .srv-garbage { background: #f0fdf4; border-left-color: #22c55e; }
 
-  /* Нейтральний графітово-срібний відтінок (Slate) з назвою місяця по центру */
   .month-select-box {
     background: #e2e8f0;
     border: 1.5px solid #94a3b8;
@@ -361,32 +505,65 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">☁️ Синхронізація та копії</div>
-      <button class="btn btn-primary" onclick="pullFromCloud(false)">⬇️ Завантажити дані з Google Диску</button>
-      <button class="btn btn-outline" onclick="pushToCloud(true)">⬆️ Відправити дані в Google Таблицю</button>
-      <div class="grid-2" style="margin-top:6px;">
-        <button class="btn btn-outline" style="font-size:13px;" onclick="exportCSV()">📊 Експорт Excel</button>
-        <button class="btn btn-outline" style="font-size:13px;" onclick="exportJSON()">💾 Файл копії</button>
+    <!-- ОНОВЛЕНИЙ БЛОК «СИНХРОНІЗАЦІЯ ТА КОПІЇ» -->
+    <div class="card sync-card">
+      <div class="sync-card-title">
+        <span>☁️</span>
+        <span>Синхронізація та копії</span>
+      </div>
+
+      <div class="sync-section-label">
+        <span>☁️</span>
+        <span>ХМАРА GOOGLE</span>
+      </div>
+
+      <button type="button" class="btn-cloud-primary" onclick="pullFromCloud(false)">
+        <span class="btn-main">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+          <span>Завантажити з Google Диску</span>
+        </span>
+        <span class="btn-sub">Оновити дані на телефоні</span>
+      </button>
+
+      <button type="button" class="btn-cloud-outline" onclick="pushToCloud(true)">
+        <span class="btn-main">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 19h14"/></svg>
+          <span>Відправити в Google Таблицю</span>
+        </span>
+        <span class="btn-sub">Зберегти розрахунки у хмару</span>
+      </button>
+
+      <hr class="sync-divider">
+
+      <div class="sync-section-label">
+        <span>📁</span>
+        <span>ЛОКАЛЬНІ ФАЙЛИ</span>
+      </div>
+
+      <div class="local-tiles">
+        <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
+          <span class="tile-ico">📊</span>
+          <span class="tile-title">Експорт Excel</span>
+          <span class="tile-sub">.csv</span>
+        </button>
+
+        <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
+          <span class="tile-ico">💾</span>
+          <span class="tile-title">Файл копії</span>
+          <span class="tile-sub">.json</span>
+        </button>
+
+        <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
+          <span class="tile-ico">📂</span>
+          <span class="tile-title">Відновити з файлу</span>
+          <span class="tile-sub">з резервної копії</span>
+        </button>
       </div>
       <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
-      <button class="btn btn-outline" style="font-size:13px; margin-top:4px;" onclick="document.getElementById('importFile').click()">📂 Відновити з файлу</button>
     </div>
   </div>
 
-  <!-- ВКЛАДКА 2: ДОВІДНИК -->
-  <div id="tab-ref" class="tab-content">
-    <div class="card">
-      <div class="card-title">📖 Особові рахунки та тарифи</div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
-      </p>
-      <div id="refList"></div>
-      <button class="btn btn-success" style="margin-top:10px;" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
-    </div>
-  </div>
-
-  <!-- ВКЛАДКА 3: МІСЯЦІ -->
+  <!-- ВКЛАДКА 2: ПЛАТІЖКИ (МІСЯЦІ) -->
   <div id="tab-months" class="tab-content">
     <div class="card">
       <div class="card-title">
@@ -498,20 +675,33 @@
     <div id="monthsList"></div>
   </div>
 
+  <!-- ВКЛАДКА 3: ДОВІДНИК -->
+  <div id="tab-ref" class="tab-content">
+    <div class="card">
+      <div class="card-title">📖 Особові рахунки та тарифи</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
+      </p>
+      <div id="refList"></div>
+      <button class="btn btn-success" style="margin-top:10px;" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
+    </div>
+  </div>
+
 </div>
 
+<!-- ОНОВЛЕНА НИЖНЯ НАВІГАЦІЯ -->
 <nav>
   <button class="active" onclick="switchTab('title', this)">
     <span class="ico">🏠</span>
     <span>Титулка</span>
   </button>
+  <button onclick="switchTab('months', this)">
+    <span class="ico">🧾</span>
+    <span>Платіжки</span>
+  </button>
   <button onclick="switchTab('ref', this)">
     <span class="ico">📖</span>
     <span>Довідник</span>
-  </button>
-  <button onclick="switchTab('months', this)">
-    <span class="ico">🧮</span>
-    <span>Місяці</span>
   </button>
 </nav>
 
