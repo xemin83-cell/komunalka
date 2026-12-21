@@ -90,6 +90,76 @@
     align-items: center;
   }
 
+  /* Картка «Дані споживача» у формі таблиці з відтінками ярлика (синьо-смарагдова гама з будиночком) */
+  .consumer-card {
+    background: linear-gradient(145deg, #eff6ff 0%, #ecfdf5 100%);
+    border: 1.5px solid #93c5fd;
+    border-top: 5px solid #0d9488;
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+    padding: 12px;
+  }
+  .consumer-card .card-title {
+    color: #1e3a8a;
+    border-bottom: none;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .consumer-card-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #ffffff;
+    border: 1px solid #93c5fd;
+    flex-shrink: 0;
+  }
+  .consumer-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1.5px solid #93c5fd;
+    border-radius: 9px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .consumer-table tr:not(:last-child) th,
+  .consumer-table tr:not(:last-child) td {
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .consumer-table th {
+    width: 34%;
+    background: linear-gradient(135deg, #dbeafe 0%, #d1fae5 100%);
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 9px 10px;
+    border-right: 1px solid #93c5fd;
+    vertical-align: middle;
+  }
+  .consumer-table td {
+    padding: 4px 6px;
+    background: #ffffff;
+    vertical-align: middle;
+  }
+  .consumer-table input {
+    border: none;
+    background: transparent;
+    padding: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    border-radius: 6px;
+  }
+  .consumer-table input:focus {
+    background: #f0fdfa;
+    box-shadow: inset 0 0 0 1.5px #0d9488;
+  }
+
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
   .srv-gas { background: #fff7ed; border-left-color: #f97316; }
@@ -270,20 +340,25 @@
 
   <!-- ВКЛАДКА 1: ТИТУЛКА -->
   <div id="tab-title" class="tab-content active">
-    <div class="card">
-      <div class="card-title">📋 Дані споживача</div>
-      <div class="form-group">
-        <label>Розрахунковий рік</label>
-        <input type="number" id="profYear" onchange="saveProfile()">
+    <div class="card consumer-card">
+      <div class="card-title">
+        <img src="./icon.png.jpg" alt="" class="consumer-card-icon" onerror="this.style.display='none'">
+        <span>Дані споживача</span>
       </div>
-      <div class="form-group">
-        <label>Адреса об'єкта</label>
-        <input type="text" id="profAddress" onchange="saveProfile()">
-      </div>
-      <div class="form-group">
-        <label>ПІБ власника рахунку</label>
-        <input type="text" id="profOwner" onchange="saveProfile()">
-      </div>
+      <table class="consumer-table">
+        <tr>
+          <th>Розрахунковий рік</th>
+          <td><input type="number" id="profYear" onchange="saveProfile()"></td>
+        </tr>
+        <tr>
+          <th>Адреса об'єкта</th>
+          <td><input type="text" id="profAddress" onchange="saveProfile()"></td>
+        </tr>
+        <tr>
+          <th>ПІБ власника</th>
+          <td><input type="text" id="profOwner" onchange="saveProfile()"></td>
+        </tr>
+      </table>
     </div>
 
     <div class="card">
