@@ -26,7 +26,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
-  /* Табличні цифри для рівного вирівнювання сум і показників */
   input[type="number"],
   .calc-box strong,
   .stat-row strong,
@@ -116,6 +115,30 @@
     border-top: 5px solid #f59e0b;
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
   }
+  .card.is-locked {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+  .card.is-locked input:disabled,
+  .card.is-locked select:disabled {
+    background: #e2e8f0;
+    color: #0f172a;
+    -webkit-text-fill-color: #0f172a;
+    border-color: #94a3b8;
+    opacity: 1;
+    cursor: not-allowed;
+  }
+  .lock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    border-radius: 10px;
+    padding: 3px 8px;
+  }
   .card-title {
     font-size: 15px;
     font-weight: 700;
@@ -126,9 +149,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
 
-  /* Картка «Дані споживача» */
   .consumer-card {
     position: relative;
     overflow: hidden;
@@ -185,7 +208,6 @@
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
   }
 
-  /* Міні-шкали витрат у статистиці за рік */
   .stat-row {
     display: flex;
     flex-direction: column;
@@ -233,7 +255,6 @@
     margin-left: 4px;
   }
 
-  /* Оновлена картка «Синхронізація та копії» */
   .sync-card {
     position: relative;
     overflow: hidden;
@@ -407,7 +428,6 @@
     text-align-last: center;
   }
 
-  /* Валідація лічильників */
   input.input-error {
     border-color: var(--danger) !important;
     background: #fef2f2 !important;
@@ -426,7 +446,6 @@
   }
   .meter-warning.show { display: block; }
 
-  /* Швидкі чипи-підсумок по 5 послугах */
   .summary-chips {
     display: flex;
     flex-wrap: wrap;
@@ -505,6 +524,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-success { background: var(--success); color: #fff; }
   .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
@@ -537,6 +557,11 @@
     border-left: 5px solid #0d9488;
     background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
   }
+  .month-card.is-active-edit {
+    border: 2px solid #f59e0b;
+    border-left: 5px solid #f59e0b;
+    background: #fffbeb;
+  }
   .latest-badge {
     display: inline-block;
     font-size: 10px;
@@ -558,7 +583,6 @@
   .month-info p { font-size: 13px; color: var(--muted); }
   .month-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-  /* Оновлена нижня навігація з чітким індикатором */
   nav {
     position: fixed;
     bottom: 0;
@@ -716,7 +740,6 @@
       </div>
     </div>
 
-    <!-- ОНОВЛЕНИЙ БЛОК «СИНХРОНІЗАЦІЯ ТА КОПІЇ» -->
     <div class="card sync-card">
       <div class="sync-card-title">
         <span>☁️</span>
@@ -779,7 +802,10 @@
     <div id="monthFormCard" class="card">
       <div class="card-title">
         <span id="formHeaderTitle">➕ Додати розрахунок за місяць</span>
-        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
+          <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
+        </div>
       </div>
       <input type="hidden" id="editIndex" value="-1">
 
@@ -877,7 +903,6 @@
         </div>
       </div>
 
-      <!-- Компактний підсумок по 5 послугах -->
       <div class="summary-chips">
         <span class="sum-chip chip-light" id="chipLight">⚡ 0.00</span>
         <span class="sum-chip chip-gas" id="chipGas">🔥 0.00</span>
@@ -891,7 +916,8 @@
         <div class="val" id="monthTotal">0.00 грн</div>
       </div>
 
-      <button class="btn btn-success" onclick="saveMonth()">💾 Зберегти місяць</button>
+      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()">💾 Зберегти місяць</button>
+      <button class="btn btn-outline" id="newMonthBtn" style="display:none;" onclick="startNextMonth()">➕ Заповнити наступний місяць</button>
     </div>
 
     <div class="card-title" style="margin-top:16px;">📅 Збережені місяці</div>
@@ -912,7 +938,6 @@
 
 </div>
 
-<!-- НИЖНЯ НАВІГАЦІЯ -->
 <nav>
   <button class="active" onclick="switchTab('title', this)">
     <span class="ico">🏠</span>
@@ -983,6 +1008,7 @@ function loadInitialData() {
 }
 
 let appData = loadInitialData();
+let isFormLocked = false;
 
 function formatTimeNow() {
   const d = new Date();
@@ -1031,7 +1057,7 @@ function saveLocal() {
   } catch (e) {}
 }
 
-async function pushToCloud(manual = false) {
+async function pushToCloud(manual = false, deletedMonth = "") {
   if (!navigator.onLine) {
     appData.pendingSync = true;
     saveLocal();
@@ -1045,6 +1071,8 @@ async function pushToCloud(manual = false) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     const payload = JSON.stringify({
+      action: deletedMonth ? "sync_with_delete" : "sync",
+      deletedMonth: deletedMonth || "",
       profile: appData.profile,
       tariffs: appData.tariffs,
       months: appData.months
@@ -1134,7 +1162,7 @@ function switchTab(tab, btn) {
   const target = document.getElementById("tab-" + tab);
   if (target) target.classList.add("active");
   if (btn) btn.classList.add("active");
-  if (tab === "months" && document.getElementById("editIndex").value === "-1") {
+  if (tab === "months" && document.getElementById("editIndex").value === "-1" && !isFormLocked) {
     prepareNewMonthForm();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1228,6 +1256,50 @@ function getRate(code) {
   return f ? f.rate : 0;
 }
 
+function setFormLocked(locked, hasSavedMonth = false) {
+  isFormLocked = locked;
+  const card = document.getElementById("monthFormCard");
+  const badge = document.getElementById("formLockBadge");
+  const saveBtn = document.getElementById("saveMonthBtn");
+  const newBtn = document.getElementById("newMonthBtn");
+
+  card.classList.toggle("is-locked", locked);
+  badge.style.display = locked ? "inline-flex" : "none";
+  saveBtn.style.display = locked ? "none" : "flex";
+  newBtn.style.display = (locked && hasSavedMonth) ? "flex" : "none";
+
+  card.querySelectorAll("input, select").forEach(el => {
+    if (el.id === "editIndex") return;
+    el.disabled = locked;
+  });
+}
+
+function fillFormWithMonth(m) {
+  document.getElementById("mName").value = m.name;
+  document.getElementById("lightPrev").value = m.lightPrev;
+  document.getElementById("lightCurr").value = m.lightCurr;
+  document.getElementById("lightTariff").value = m.lightTariff;
+  document.getElementById("lightOther").value = m.lightOther || "";
+
+  document.getElementById("gasPrev").value = m.gasPrev;
+  document.getElementById("gasCurr").value = m.gasCurr;
+  document.getElementById("gasTariff").value = m.gasTariff;
+  document.getElementById("gasOther").value = m.gasOther || "";
+
+  document.getElementById("distTariff").value = m.distTariff;
+  document.getElementById("distOther").value = m.distOther || "";
+
+  document.getElementById("waterPrev").value = m.waterPrev;
+  document.getElementById("waterCurr").value = m.waterCurr;
+  document.getElementById("waterTariff").value = m.waterTariff;
+  document.getElementById("sewageTariff").value = m.sewageTariff;
+  document.getElementById("waterOther").value = m.waterOther || "";
+
+  document.getElementById("garbageTariff").value = m.garbageTariff;
+  document.getElementById("garbageOther").value = m.garbageOther || "";
+  recalc();
+}
+
 function prepareNewMonthForm() {
   document.getElementById("editIndex").value = "-1";
   document.getElementById("monthFormCard").classList.remove("is-editing");
@@ -1267,7 +1339,14 @@ function prepareNewMonthForm() {
   document.getElementById("waterOther").value = "";
   document.getElementById("garbageOther").value = "";
 
+  setFormLocked(false, false);
   recalc();
+  renderMonthsList();
+}
+
+function startNextMonth() {
+  prepareNewMonthForm();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function val(id) {
@@ -1363,64 +1442,63 @@ function saveMonth() {
     total: c.total
   };
 
-  const editIdx = parseInt(document.getElementById("editIndex").value);
-  if (editIdx >= 0) {
+  let editIdx = parseInt(document.getElementById("editIndex").value);
+  if (editIdx >= 0 && appData.months[editIdx]) {
     appData.months[editIdx] = item;
-    showToast("Місяць оновлено!");
+    showToast("Місяць оновлено та заблоковано!");
   } else {
-    appData.months.push(item);
-    showToast("Місяць збережено!");
+    const existingIdx = appData.months.findIndex(m => m.name === item.name);
+    if (existingIdx >= 0) {
+      appData.months[existingIdx] = item;
+      editIdx = existingIdx;
+      showToast("Існуючий місяць оновлено та заблоковано!");
+    } else {
+      appData.months.push(item);
+      editIdx = appData.months.length - 1;
+      showToast("Місяць збережено та заблоковано!");
+    }
   }
 
   saveLocal();
   renderMonthsList();
   renderStats();
-  prepareNewMonthForm();
+
+  document.getElementById("editIndex").value = String(editIdx);
+  document.getElementById("monthFormCard").classList.remove("is-editing");
+  document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + item.name;
+  document.getElementById("cancelEditBtn").style.display = "none";
+  fillFormWithMonth(item);
+  setFormLocked(true, true);
+  renderMonthsList();
+
   pushToCloud(false);
 }
 
 function editMonth(idx) {
   const m = appData.months[idx];
-  document.getElementById("editIndex").value = idx;
+  if (!m) return;
+  document.getElementById("editIndex").value = String(idx);
   document.getElementById("monthFormCard").classList.add("is-editing");
   document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
   document.getElementById("cancelEditBtn").style.display = "inline-block";
 
-  document.getElementById("mName").value = m.name;
-  document.getElementById("lightPrev").value = m.lightPrev;
-  document.getElementById("lightCurr").value = m.lightCurr;
-  document.getElementById("lightTariff").value = m.lightTariff;
-  document.getElementById("lightOther").value = m.lightOther || "";
-
-  document.getElementById("gasPrev").value = m.gasPrev;
-  document.getElementById("gasCurr").value = m.gasCurr;
-  document.getElementById("gasTariff").value = m.gasTariff;
-  document.getElementById("gasOther").value = m.gasOther || "";
-
-  document.getElementById("distTariff").value = m.distTariff;
-  document.getElementById("distOther").value = m.distOther || "";
-
-  document.getElementById("waterPrev").value = m.waterPrev;
-  document.getElementById("waterCurr").value = m.waterCurr;
-  document.getElementById("waterTariff").value = m.waterTariff;
-  document.getElementById("sewageTariff").value = m.sewageTariff;
-  document.getElementById("waterOther").value = m.waterOther || "";
-
-  document.getElementById("garbageTariff").value = m.garbageTariff;
-  document.getElementById("garbageOther").value = m.garbageOther || "";
-
-  recalc();
+  setFormLocked(false, false);
+  fillFormWithMonth(m);
+  renderMonthsList();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function deleteMonth(idx) {
-  if (!confirm("Видалити запис за " + appData.months[idx].name + "?")) return;
+  const target = appData.months[idx];
+  if (!target) return;
+  if (!confirm("Видалити запис за " + target.name + "?")) return;
+  const deletedName = target.name;
   appData.months.splice(idx, 1);
   saveLocal();
   renderMonthsList();
   renderStats();
   prepareNewMonthForm();
-  pushToCloud(false);
+  pushToCloud(false, deletedName);
   showToast("Запис видалено");
 }
 
@@ -1431,20 +1509,22 @@ function renderMonthsList() {
     return;
   }
   const lastIdx = appData.months.length - 1;
+  const activeEditIdx = parseInt(document.getElementById("editIndex").value);
   list.innerHTML = appData.months.map((m, idx) => {
     const isLatest = idx === lastIdx;
+    const isEditingThis = !isFormLocked && idx === activeEditIdx;
     const otherTotal = (m.lightOther || 0) + (m.gasOther || 0) + (m.distOther || 0) + (m.waterOther || 0) + (m.garbageOther || 0);
     const otherHtml = otherTotal !== 0 ? `<div class="other-note">+ Інше/коригування: ${otherTotal.toFixed(2)} грн</div>` : "";
     return `
-      <div class="card month-card ${isLatest ? "latest-month" : ""}">
+      <div class="card month-card ${isLatest ? "latest-month" : ""} ${isEditingThis ? "is-active-edit" : ""}">
         <div class="month-info">
           <h3>${m.name} ${appData.profile.year}${isLatest ? '<span class="latest-badge">Останній</span>' : ''}</h3>
-          <p>Разом: <strong style="color:var(--primary);">${m.total.toFixed(2)} грн</strong></p>
+          <p>Разом: <strong style="color:var(--primary);">${Number(m.total || 0).toFixed(2)} грн</strong></p>
           <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
           ${otherHtml}
         </div>
         <div class="month-actions">
-          <button class="btn btn-edit" onclick="editMonth(${idx})">Змінити</button>
+          <button class="btn btn-edit" onclick="editMonth(${idx})">${isEditingThis ? "Редагується" : "Змінити"}</button>
           <button class="btn btn-danger" onclick="deleteMonth(${idx})" title="Видалити">✕</button>
         </div>
       </div>
@@ -1486,9 +1566,11 @@ function renderStats() {
 }
 
 function exportCSV() {
-  let csv = "\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)\n";
+  let csv = "﻿Місяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)
+";
   appData.months.forEach(m => {
-    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}\n`;
+    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}
+`;
   });
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
@@ -1517,7 +1599,13 @@ function importJSON(e) {
         const year = parsed.profile.year || "—";
         const count = parsed.months.length;
         const owner = parsed.profile.owner || "—";
-        const ok = confirm(`Відновити дані з резервної копії?\n\nВласник: ${owner}\nРік: ${year}\nЗбережено місяців: ${count}\n\nПоточні дані на пристрої буде замінено.`);
+        const ok = confirm(`Відновити дані з резервної копії?
+
+Власник: ${owner}
+Рік: ${year}
+Збережено місяців: ${count}
+
+Поточні дані на пристрої буде замінено.`);
         if (!ok) return;
         appData = {
           ...parsed,
@@ -1545,7 +1633,19 @@ function renderAll() {
   renderTariffs();
   renderMonthsList();
   renderStats();
-  prepareNewMonthForm();
+  if (appData.months.length > 0) {
+    const lastIdx = appData.months.length - 1;
+    const lastMonth = appData.months[lastIdx];
+    document.getElementById("editIndex").value = String(lastIdx);
+    document.getElementById("monthFormCard").classList.remove("is-editing");
+    document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + lastMonth.name;
+    document.getElementById("cancelEditBtn").style.display = "none";
+    fillFormWithMonth(lastMonth);
+    setFormLocked(true, true);
+    renderMonthsList();
+  } else {
+    prepareNewMonthForm();
+  }
 }
 
 renderAll();
