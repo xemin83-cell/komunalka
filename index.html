@@ -12,12 +12,12 @@
 <style>
   :root {
     --primary: #1e3a8a;
-    --primary-light: #3b82f6;
-    --bg: #f1f5f9;
+    --primary-light: #2563eb;
+    --bg: #eef2f6;
     --card: #ffffff;
     --text: #0f172a;
     --muted: #64748b;
-    --border: #e2e8f0;
+    --border: #cbd5e1;
     --success: #10b981;
     --warning: #f59e0b;
     --danger: #ef4444;
@@ -25,30 +25,32 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
   header {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #fff;
     padding: 14px 16px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  header h1 { font-size: 18px; font-weight: 700; }
+  header h1 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
   .sync-badge {
     font-size: 11px;
-    padding: 4px 10px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.18);
+    padding: 5px 11px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(4px);
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     cursor: pointer;
+    font-weight: 600;
   }
-  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-  .sync-dot.offline { background: var(--warning); }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+  .sync-dot.offline { background: var(--warning); box-shadow: none; }
   .sync-dot.syncing { background: #38bdf8; animation: pulse 1s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
 
@@ -58,63 +60,103 @@
 
   .card {
     background: var(--card);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 14px;
+    padding: 15px;
     margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
   }
   .card-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--primary);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
+  .year-pill {
+    background: #dbeafe;
+    color: var(--primary);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
 
   .form-group { margin-bottom: 10px; }
-  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
   input, select {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
     font-size: 15px;
-    background: #fff;
+    font-weight: 500;
+    background: #ffffff;
     color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  input:focus, select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
+  /* Кольорові акценти для карток послуг */
+  .srv-card {
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e8f0;
+    border-left-width: 5px;
+  }
+  .srv-light { background: #fefce8; border-left-color: #eab308; }
+  .srv-gas { background: #fff7ed; border-left-color: #f97316; }
+  .srv-dist { background: #f5f3ff; border-left-color: #8b5cf6; }
+  .srv-water { background: #f0f9ff; border-left-color: #0ea5e9; }
+  .srv-garbage { background: #f0fdf4; border-left-color: #22c55e; }
+
+  .srv-header {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .calc-box {
-    background: #f8fafc;
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
-    padding: 8px 10px;
-    margin-top: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 13px;
   }
-  .calc-box strong { font-size: 15px; color: var(--primary); }
+  .calc-box strong { font-size: 15px; color: var(--primary); font-weight: 800; }
 
   .total-banner {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #fff;
-    border-radius: 12px;
-    padding: 16px;
+    border-radius: 14px;
+    padding: 18px 16px;
     text-align: center;
     margin: 14px 0;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
   }
-  .total-banner .lbl { font-size: 13px; opacity: 0.9; }
-  .total-banner .val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+  .total-banner .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; font-weight: 600; }
+  .total-banner .val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+  .total-banner .sub-val { font-size: 13px; opacity: 0.9; margin-top: 6px; background: rgba(255,255,255,0.15); display: inline-block; padding: 3px 12px; border-radius: 12px; }
 
   .btn {
     width: 100%;
@@ -129,38 +171,59 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
+    transition: transform 0.1s;
   }
+  .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success { background: var(--success); color: #fff; }
-  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-success { background: var(--success); color: #fff; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
   .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 12px; width: auto; margin: 0; }
-  .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 10px; font-size: 12px; width: auto; margin: 0; }
+  .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 12px; font-size: 12px; width: auto; margin: 0; }
+  .btn-copy {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-copy:active { background: #dbeafe; }
+
+  .acc-row { display: flex; gap: 6px; align-items: stretch; }
+  .acc-row input { flex: 1; }
 
   .stat-row {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e2e8f0;
     font-size: 14px;
   }
   .stat-row:last-child { border-bottom: none; }
-  .stat-row strong { color: var(--text); }
+  .stat-row strong { color: var(--text); text-align: right; }
 
   .tariff-item {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
   }
-  .tariff-item:last-child { border-bottom: none; }
-  .tariff-head { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-  .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .tariff-item:last-child { margin-bottom: 0; }
+  .tariff-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 4px; color: #1e293b; }
+  .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
 
   .month-card {
-    border-left: 4px solid var(--primary);
+    border-left: 5px solid var(--primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .month-info h3 { font-size: 16px; margin-bottom: 4px; }
+  .month-info h3 { font-size: 16px; margin-bottom: 4px; color: #0f172a; }
   .month-info p { font-size: 13px; color: var(--muted); }
   .month-actions { display: flex; gap: 6px; }
 
@@ -169,11 +232,11 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: #fff;
-    border-top: 1px solid var(--border);
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
     display: flex;
     z-index: 100;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
   }
   nav button {
     flex: 1;
@@ -190,10 +253,10 @@
     font-weight: 600;
   }
   nav button.active { color: var(--primary); }
-  nav button span.ico { font-size: 19px; }
+  nav button span.ico { font-size: 20px; }
   .toast {
     position: fixed;
-    bottom: 75px;
+    bottom: 78px;
     left: 50%;
     transform: translateX(-50%);
     background: #1e293b;
@@ -201,11 +264,13 @@
     padding: 10px 18px;
     border-radius: 20px;
     font-size: 13px;
+    font-weight: 500;
     z-index: 200;
     opacity: 0;
     transition: opacity 0.3s;
     pointer-events: none;
     white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
   .toast.show { opacity: 1; }
 </style>
@@ -241,15 +306,19 @@
     </div>
 
     <div class="card">
-      <div class="card-title">📊 Статистика за весь рік (<span id="statYearLabel">2027</span>)</div>
+      <div class="card-title">
+        <span>📊 Статистика за весь рік</span>
+        <span class="year-pill" id="statYearLabel">2027</span>
+      </div>
       <div class="stat-row"><span>⚡ Електроенергія:</span> <strong id="statLight">0 кВт·год / 0.00 грн</strong></div>
       <div class="stat-row"><span>🔥 Природний газ:</span> <strong id="statGas">0 м³ / 0.00 грн</strong></div>
       <div class="stat-row"><span>🚚 Розподіл газу:</span> <strong id="statDist">0.00 грн</strong></div>
       <div class="stat-row"><span>💧 Вода та стоки:</span> <strong id="statWater">0 м³ / 0.00 грн</strong></div>
       <div class="stat-row"><span>🗑️ Вивіз сміття:</span> <strong id="statGarbage">0.00 грн</strong></div>
       <div class="total-banner" style="margin-bottom:0;">
-        <div class="lbl">РАЗОМ СПЛАЧЕНО ЗА РІК</div>
+        <div class="lbl">Разом сплачено за рік</div>
         <div class="val" id="statTotalYear">0.00 грн</div>
+        <div class="sub-val" id="statAvgMonth">В середньому: 0.00 грн / міс</div>
       </div>
     </div>
 
@@ -270,11 +339,11 @@
   <div id="tab-ref" class="tab-content">
     <div class="card">
       <div class="card-title">📖 Особові рахунки та базові тарифи</div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Зміна тарифу тут застосується до всіх нових місяців і не змінить уже збережені розрахунки.
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Натисніть <b>«Копіювати»</b> біля особового рахунку для швидкої оплати в банку. Зміна тарифу діє лише для нових місяців.
       </p>
       <div id="refList"></div>
-      <button class="btn btn-success" style="margin-top:10px;" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
+      <button class="btn btn-success" style="margin-top:12px;" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
     </div>
   </div>
 
@@ -305,14 +374,13 @@
         </select>
       </div>
 
-      <!-- 1. Електроенергія -->
-      <div class="card" style="background:#f8fafc; padding:10px;">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1e3a8a;">1. ⚡ Електроенергія</div>
+      <div class="srv-card srv-light">
+        <div class="srv-header">1. ⚡ Електроенергія</div>
         <div class="grid-2">
           <div><label>Попередні (кВт·год)</label><input type="number" step="any" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (кВт·год)</label><input type="number" step="any" id="lightCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
-        <div class="grid-2" style="margin-top:6px;">
+        <div class="grid-2" style="margin-top:8px;">
           <div><label>Тариф (грн)</label><input type="number" step="any" id="lightTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="lightOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
@@ -322,14 +390,13 @@
         </div>
       </div>
 
-      <!-- 2. Природний газ -->
-      <div class="card" style="background:#f8fafc; padding:10px;">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1e3a8a;">2. 🔥 Природний газ (постачання)</div>
+      <div class="srv-card srv-gas">
+        <div class="srv-header">2. 🔥 Природний газ (постачання)</div>
         <div class="grid-2">
           <div><label>Попередні (м³)</label><input type="number" step="any" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="gasCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
-        <div class="grid-2" style="margin-top:6px;">
+        <div class="grid-2" style="margin-top:8px;">
           <div><label>Тариф (грн)</label><input type="number" step="any" id="gasTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="gasOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
@@ -339,9 +406,8 @@
         </div>
       </div>
 
-      <!-- 3. Розподіл газу -->
-      <div class="card" style="background:#f8fafc; padding:10px;">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1e3a8a;">3. 🚚 Розподіл (доставка) газу</div>
+      <div class="srv-card srv-dist">
+        <div class="srv-header">3. 🚚 Розподіл (доставка) газу</div>
         <div class="grid-2">
           <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="distTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="distOther" placeholder="0.00" oninput="recalc()"></div>
@@ -352,14 +418,13 @@
         </div>
       </div>
 
-      <!-- 4. Вода та водовідведення -->
-      <div class="card" style="background:#f8fafc; padding:10px;">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1e3a8a;">4. 💧 Холодна вода та водовідведення</div>
+      <div class="srv-card srv-water">
+        <div class="srv-header">4. 💧 Холодна вода та водовідведення</div>
         <div class="grid-2">
           <div><label>Попередні (м³)</label><input type="number" step="any" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="waterCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
-        <div class="grid-3" style="margin-top:6px;">
+        <div class="grid-3" style="margin-top:8px;">
           <div><label>Вода тариф</label><input type="number" step="any" id="waterTariff" oninput="recalc()"></div>
           <div><label>Стоки фікс.</label><input type="number" step="any" id="sewageTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="waterOther" placeholder="0.00" oninput="recalc()"></div>
@@ -370,9 +435,8 @@
         </div>
       </div>
 
-      <!-- 5. Сміття -->
-      <div class="card" style="background:#f8fafc; padding:10px;">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#1e3a8a;">5. 🗑️ Вивіз побутових відходів (сміття)</div>
+      <div class="srv-card srv-garbage">
+        <div class="srv-header">5. 🗑️ Вивіз побутових відходів (сміття)</div>
         <div class="grid-2">
           <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="garbageTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="garbageOther" placeholder="0.00" oninput="recalc()"></div>
@@ -384,14 +448,14 @@
       </div>
 
       <div class="total-banner">
-        <div class="lbl">ВСЬОГО ДО СПЛАТИ ЗА МІСЯЦЬ</div>
+        <div class="lbl">Всього до сплати за місяць</div>
         <div class="val" id="monthTotal">0.00 грн</div>
       </div>
 
       <button class="btn btn-success" onclick="saveMonth()">💾 Зберегти місяць</button>
     </div>
 
-    <div class="card-title" style="margin-top:16px;">📅 Збережені місяці</div>
+    <div class="card-title" style="margin-top:16px; border:none; padding-bottom:4px;">📅 Збережені місяці</div>
     <div id="monthsList"></div>
   </div>
 
@@ -425,12 +489,12 @@ const DEFAULT_DATA = {
     owner: "ДРИЩАН Наталія Іванівна"
   },
   tariffs: [
-    { code: "light", name: "Електроенергія", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)" },
-    { code: "gas", name: "Природний газ (постачання)", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)" },
-    { code: "dist", name: "Розподіл (доставка) газу", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж" },
-    { code: "water", name: "Холодна вода (водопостачання)", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)" },
-    { code: "sewage", name: "Водовідведення (фікс. платіж)", rate: 36.58, account: "4198", hint: "Фіксована складова до води" },
-    { code: "garbage", name: "Вивіз побутових відходів (сміття)", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
+    { code: "light", name: "⚡ Електроенергія", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)" },
+    { code: "gas", name: "🔥 Природний газ (постачання)", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)" },
+    { code: "dist", name: "🚚 Розподіл (доставка) газу", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж" },
+    { code: "water", name: "💧 Холодна вода (водопостачання)", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)" },
+    { code: "sewage", name: "🚰 Водовідведення (фікс. платіж)", rate: 36.58, account: "4198", hint: "Фіксована складова до води" },
+    { code: "garbage", name: "🗑️ Вивіз побутових відходів (сміття)", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
   ],
   months: [],
   pendingSync: false
@@ -559,6 +623,19 @@ function saveProfile() {
   showToast("Дані титулки збережено");
 }
 
+function copyAccount(idx) {
+  const val = document.getElementById(`t_acc_${idx}`).value;
+  if (!val) return;
+  navigator.clipboard.writeText(val).then(() => {
+    showToast("Рахунок " + val + " скопійовано!");
+  }).catch(() => {
+    const inp = document.getElementById(`t_acc_${idx}`);
+    inp.select();
+    document.execCommand("copy");
+    showToast("Рахунок " + val + " скопійовано!");
+  });
+}
+
 function renderTariffs() {
   const container = document.getElementById("refList");
   container.innerHTML = appData.tariffs.map((t, idx) => `
@@ -572,7 +649,10 @@ function renderTariffs() {
         </div>
         <div>
           <label>Особовий рахунок</label>
-          <input type="text" id="t_acc_${idx}" value="${t.account}">
+          <div class="acc-row">
+            <input type="text" id="t_acc_${idx}" value="${t.account}">
+            <button type="button" class="btn-copy" onclick="copyAccount(${idx})">📋</button>
+          </div>
         </div>
       </div>
     </div>
@@ -783,7 +863,7 @@ function renderMonthsList() {
       <div class="month-info">
         <h3>${m.name} ${appData.profile.year}</h3>
         <p>Разом: <strong style="color:var(--primary);">${m.total.toFixed(2)} грн</strong></p>
-        <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
+        <p style="font-size:11px; margin-top:2px;">⚡${m.lightUsed} кВт · 🔥${m.gasUsed} м³ · 💧${m.waterUsed} м³</p>
       </div>
       <div class="month-actions">
         <button class="btn btn-edit" onclick="editMonth(${idx})">Змінити</button>
@@ -809,6 +889,10 @@ function renderStats() {
   document.getElementById("statWater").textContent = `${wU} м³ / ${wS.toFixed(2)} грн`;
   document.getElementById("statGarbage").textContent = `${garS.toFixed(2)} грн`;
   document.getElementById("statTotalYear").textContent = `${tot.toFixed(2)} грн`;
+  
+  const count = appData.months.length;
+  const avg = count > 0 ? (tot / count) : 0;
+  document.getElementById("statAvgMonth").textContent = `В середньому: ${avg.toFixed(2)} грн / міс`;
 }
 
 function exportCSV() {
@@ -866,10 +950,11 @@ if (navigator.onLine) {
   else pullFromCloud(true);
 } else {
   setSyncStatus("offline", "Офлайн режим");
-}if ('serviceWorker' in navigator) {
+}
+
+if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
 </script>
 </body>
 </html>
-
