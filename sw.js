@@ -1,8 +1,9 @@
-const CACHE_NAME = 'komunalka-cache-v10';
+const CACHE_NAME = 'komunalka-cache-v11';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.png.jpg'
 ];
 
 self.addEventListener('install', event => {
