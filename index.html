@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,6 +13,7 @@
   :root {
     --primary: #1e3a8a;
     --primary-light: #3b82f6;
+    --teal: #0d9488;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -23,18 +24,20 @@
     --danger: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
   header {
     background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
     color: #fff;
-    padding: 14px 16px;
+    padding: 12px 16px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
   }
   header h1 {
     font-size: 18px;
@@ -54,14 +57,28 @@
   .sync-badge {
     font-size: 11px;
     padding: 5px 10px;
-    border-radius: 12px;
+    border-radius: 14px;
     background: rgba(255,255,255,0.2);
     display: flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
+    text-align: right;
+    line-height: 1.2;
+    transition: background 0.15s ease;
   }
-  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+  .sync-badge:active { background: rgba(255,255,255,0.32); }
+  .sync-badge-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .sync-time {
+    font-size: 9.5px;
+    opacity: 0.85;
+    font-weight: 400;
+  }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
   .sync-dot.offline { background: var(--warning); }
   .sync-dot.syncing { background: #38bdf8; animation: pulse 1s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
@@ -206,7 +223,13 @@
     box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
     transition: transform 0.12s ease, opacity 0.15s ease;
   }
-  .btn-cloud-primary:active { transform: scale(0.985); opacity: 0.94; }
+  .btn-cloud-primary:active:not(:disabled) { transform: scale(0.985); opacity: 0.94; }
+  .btn-cloud-primary:disabled,
+  .btn-cloud-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
   .btn-cloud-primary .btn-main {
     display: flex;
     align-items: center;
@@ -236,7 +259,7 @@
     margin-bottom: 14px;
     transition: transform 0.12s ease, background 0.15s ease;
   }
-  .btn-cloud-outline:active { transform: scale(0.985); background: #f0fdfa; }
+  .btn-cloud-outline:active:not(:disabled) { transform: scale(0.985); background: #f0fdfa; }
   .btn-cloud-outline .btn-main {
     display: flex;
     align-items: center;
@@ -279,18 +302,9 @@
   .local-tile .tile-title { font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.25; }
   .local-tile .tile-sub { font-size: 11px; color: #475569; margin-top: 3px; line-height: 1.2; }
 
-  .tile-excel {
-    background: #ecfdf5;
-    border: 1.5px solid #34d399;
-  }
-  .tile-backup {
-    background: #eff6ff;
-    border: 1.5px solid #60a5fa;
-  }
-  .tile-restore {
-    background: #fef9c3;
-    border: 1.5px solid #fbbf24;
-  }
+  .tile-excel { background: #ecfdf5; border: 1.5px solid #34d399; }
+  .tile-backup { background: #eff6ff; border: 1.5px solid #60a5fa; }
+  .tile-restore { background: #fef9c3; border: 1.5px solid #fbbf24; }
 
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
@@ -323,6 +337,48 @@
     text-align: center;
     text-align-last: center;
   }
+
+  /* Валідація лічильників */
+  input.input-error {
+    border-color: var(--danger) !important;
+    background: #fef2f2 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16) !important;
+  }
+  .meter-warning {
+    display: none;
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .meter-warning.show { display: block; }
+
+  /* Швидкі чипи-підсумок по 5 послугах */
+  .summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 6px;
+    justify-content: center;
+  }
+  .sum-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+  }
+  .sum-chip.chip-light { background: #fefce8; border-color: #fde047; color: #854d0e; }
+  .sum-chip.chip-gas { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .sum-chip.chip-dist { background: #faf5ff; border-color: #d8b4fe; color: #6b21a8; }
+  .sum-chip.chip-water { background: #f0f9ff; border-color: #7dd3fc; color: #075985; }
+  .sum-chip.chip-garbage { background: #f0fdf4; border-color: #86efac; color: #166534; }
 
   .form-group { margin-bottom: 10px; }
   .form-group:last-child { margin-bottom: 0; }
@@ -360,7 +416,7 @@
     border-radius: 12px;
     padding: 16px;
     text-align: center;
-    margin: 14px 0;
+    margin: 10px 0 14px;
   }
   .total-banner .lbl { font-size: 12px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
   .total-banner .val { font-size: 26px; font-weight: 800; margin-top: 4px; }
@@ -403,42 +459,89 @@
   .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .acc-wrap { display: flex; gap: 6px; }
 
-  .month-card { border-left: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+  .month-card {
+    border-left: 5px solid var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .month-card.latest-month {
+    border: 1.5px solid #60a5fa;
+    border-left: 5px solid #0d9488;
+    background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+  }
+  .latest-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f766e;
+    background: #ccfbf1;
+    border-radius: 10px;
+    padding: 2px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .other-note {
+    font-size: 11px;
+    color: #b45309;
+    font-weight: 600;
+    margin-top: 2px;
+  }
   .month-info h3 { font-size: 16px; margin-bottom: 4px; }
   .month-info p { font-size: 13px; color: var(--muted); }
-  .month-actions { display: flex; gap: 6px; }
+  .month-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
+  /* Оновлена нижня навігація з чітким індикатором */
   nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: #fff;
+    background: #ffffff;
     border-top: 1px solid #cbd5e1;
     display: flex;
     z-index: 100;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.07);
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
   }
   nav button {
+    position: relative;
     flex: 1;
     border: none;
     background: none;
-    padding: 10px 4px;
+    padding: 8px 4px;
+    border-radius: 10px;
     font-size: 12px;
     color: var(--muted);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     cursor: pointer;
     font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  nav button.active { color: var(--primary); }
-  nav button span.ico { font-size: 19px; }
+  nav button.active {
+    color: var(--primary);
+    background: #eff6ff;
+    font-weight: 700;
+  }
+  nav button.active::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 24%;
+    right: 24%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, #1e3a8a, #0d9488);
+  }
+  nav button span.ico { font-size: 19px; line-height: 1.1; }
 
   .toast {
     position: fixed;
-    bottom: 75px;
+    bottom: 80px;
     left: 50%;
     transform: translateX(-50%);
     background: #1e293b;
@@ -451,6 +554,9 @@
     transition: opacity 0.3s;
     pointer-events: none;
     white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; }
 </style>
@@ -462,9 +568,12 @@
     <img src="./icon.png.jpg" alt="Ярлик" class="header-app-icon" onerror="this.style.display='none'">
     <span>Комуналка</span>
   </h1>
-  <div class="sync-badge" onclick="manualSync()">
+  <div class="sync-badge" onclick="manualSync()" title="Натисніть для синхронізації">
     <div id="syncDot" class="sync-dot"></div>
-    <span id="syncText">Готово</span>
+    <div class="sync-badge-text">
+      <span id="syncText">Готово</span>
+      <span id="syncTime" class="sync-time"></span>
+    </div>
   </div>
 </header>
 
@@ -517,18 +626,18 @@
         <span>ХМАРА GOOGLE</span>
       </div>
 
-      <button type="button" class="btn-cloud-primary" onclick="pullFromCloud(false)">
+      <button type="button" id="btnPullCloud" class="btn-cloud-primary" onclick="pullFromCloud(false)">
         <span class="btn-main">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
-          <span>Завантажити з Google Диску</span>
+          <span id="btnPullText">Завантажити з Google Диску</span>
         </span>
         <span class="btn-sub">Оновити дані на телефоні</span>
       </button>
 
-      <button type="button" class="btn-cloud-outline" onclick="pushToCloud(true)">
+      <button type="button" id="btnPushCloud" class="btn-cloud-outline" onclick="pushToCloud(true)">
         <span class="btn-main">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 19h14"/></svg>
-          <span>Відправити в Google Таблицю</span>
+          <span id="btnPushText">Відправити в Google Таблицю</span>
         </span>
         <span class="btn-sub">Зберегти розрахунки у хмару</span>
       </button>
@@ -596,6 +705,7 @@
           <div><label>Попередні (кВт·год)</label><input type="number" step="any" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (кВт·год)</label><input type="number" step="any" id="lightCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
+        <div id="lightWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
         <div class="grid-2" style="margin-top:6px;">
           <div><label>Тариф (грн)</label><input type="number" step="any" id="lightTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="lightOther" placeholder="0.00" oninput="recalc()"></div>
@@ -612,6 +722,7 @@
           <div><label>Попередні (м³)</label><input type="number" step="any" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="gasCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
+        <div id="gasWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
         <div class="grid-2" style="margin-top:6px;">
           <div><label>Тариф (грн)</label><input type="number" step="any" id="gasTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="gasOther" placeholder="0.00" oninput="recalc()"></div>
@@ -640,6 +751,7 @@
           <div><label>Попередні (м³)</label><input type="number" step="any" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="waterCurr" placeholder="Введіть" oninput="recalc()"></div>
         </div>
+        <div id="waterWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
         <div class="grid-3" style="margin-top:6px;">
           <div><label>Вода тариф</label><input type="number" step="any" id="waterTariff" oninput="recalc()"></div>
           <div><label>Стоки фікс.</label><input type="number" step="any" id="sewageTariff" oninput="recalc()"></div>
@@ -661,6 +773,15 @@
           <span>До сплати:</span>
           <strong id="garbageSum">0.00 грн</strong>
         </div>
+      </div>
+
+      <!-- Компактний підсумок по 5 послугах -->
+      <div class="summary-chips">
+        <span class="sum-chip chip-light" id="chipLight">⚡ 0.00</span>
+        <span class="sum-chip chip-gas" id="chipGas">🔥 0.00</span>
+        <span class="sum-chip chip-dist" id="chipDist">Розп. 0.00</span>
+        <span class="sum-chip chip-water" id="chipWater">💧 0.00</span>
+        <span class="sum-chip chip-garbage" id="chipGarbage">Сміття 0.00</span>
       </div>
 
       <div class="total-banner">
@@ -689,7 +810,7 @@
 
 </div>
 
-<!-- ОНОВЛЕНА НИЖНЯ НАВІГАЦІЯ -->
+<!-- НИЖНЯ НАВІГАЦІЯ -->
 <nav>
   <button class="active" onclick="switchTab('title', this)">
     <span class="ico">🏠</span>
@@ -730,7 +851,8 @@ const DEFAULT_DATA = {
     { code: "garbage", name: "Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
   ],
   months: [],
-  pendingSync: false
+  pendingSync: false,
+  lastSyncAt: ""
 };
 
 function loadInitialData() {
@@ -750,7 +872,8 @@ function loadInitialData() {
         ? parsed.tariffs
         : JSON.parse(JSON.stringify(DEFAULT_DATA.tariffs)),
       months: (parsed && Array.isArray(parsed.months)) ? parsed.months : [],
-      pendingSync: Boolean(parsed && parsed.pendingSync)
+      pendingSync: Boolean(parsed && parsed.pendingSync),
+      lastSyncAt: (parsed && parsed.lastSyncAt) ? parsed.lastSyncAt : ""
     };
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -758,6 +881,11 @@ function loadInitialData() {
 }
 
 let appData = loadInitialData();
+
+function formatTimeNow() {
+  const d = new Date();
+  return d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
+}
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -767,11 +895,30 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-function setSyncStatus(state, text) {
+function setSyncStatus(state, text, updateTime = false) {
   const dot = document.getElementById("syncDot");
   const txt = document.getElementById("syncText");
+  const timeEl = document.getElementById("syncTime");
   if (dot) dot.className = "sync-dot" + (state === "offline" ? " offline" : state === "syncing" ? " syncing" : "");
   if (txt) txt.textContent = text;
+  if (updateTime) {
+    appData.lastSyncAt = formatTimeNow();
+    saveLocal();
+  }
+  if (timeEl) {
+    timeEl.textContent = appData.lastSyncAt ? `о ${appData.lastSyncAt}` : "";
+  }
+}
+
+function setCloudButtonsBusy(busy, activeAction) {
+  const pullBtn = document.getElementById("btnPullCloud");
+  const pushBtn = document.getElementById("btnPushCloud");
+  const pullTxt = document.getElementById("btnPullText");
+  const pushTxt = document.getElementById("btnPushText");
+  if (pullBtn) pullBtn.disabled = busy;
+  if (pushBtn) pushBtn.disabled = busy;
+  if (pullTxt) pullTxt.textContent = (busy && activeAction === "pull") ? "Завантаження..." : "Завантажити з Google Диску";
+  if (pushTxt) pushTxt.textContent = (busy && activeAction === "push") ? "Відправка..." : "Відправити в Google Таблицю";
 }
 
 function saveLocal() {
@@ -788,6 +935,7 @@ async function pushToCloud(manual = false) {
     if (manual) showToast("Немає інтернету. Дані збережено локально.");
     return;
   }
+  setCloudButtonsBusy(true, "push");
   setSyncStatus("syncing", "Збереження...");
   try {
     const controller = new AbortController();
@@ -806,14 +954,15 @@ async function pushToCloud(manual = false) {
     });
     clearTimeout(timer);
     appData.pendingSync = false;
-    saveLocal();
-    setSyncStatus("online", "Збережено в хмарі");
+    setSyncStatus("online", "Збережено", true);
     if (manual) showToast("Успішно збережено в Google Таблицю!");
   } catch (e) {
     appData.pendingSync = true;
     saveLocal();
     setSyncStatus("offline", "Помилка мережі");
     if (manual) showToast("Не вдалося з'єднатися з Google Диском.");
+  } finally {
+    setCloudButtonsBusy(false, "");
   }
 }
 
@@ -823,6 +972,7 @@ async function pullFromCloud(silent = false) {
     if (!silent) showToast("Немає підключення до інтернету");
     return;
   }
+  setCloudButtonsBusy(true, "pull");
   setSyncStatus("syncing", "Оновлення...");
   try {
     const controller = new AbortController();
@@ -845,17 +995,18 @@ async function pullFromCloud(silent = false) {
         appData.months = data.months;
       }
       appData.pendingSync = false;
-      saveLocal();
       renderAll();
-      setSyncStatus("online", "Синхронізовано");
+      setSyncStatus("online", "Оновлено", true);
       if (!silent) showToast("Дані оновлено з Google Диску!");
     } else {
-      setSyncStatus("online", "Хмара готова");
+      setSyncStatus("online", "Хмара готова", true);
       if (!silent) showToast("У хмарі ще немає записів — збережіть перший!");
     }
   } catch (e) {
     setSyncStatus("offline", "Локальний режим");
     if (!silent) showToast("Не вдалося оновити з хмари");
+  } finally {
+    setCloudButtonsBusy(false, "");
   }
 }
 
@@ -882,6 +1033,7 @@ function switchTab(tab, btn) {
   if (tab === "months" && document.getElementById("editIndex").value === "-1") {
     prepareNewMonthForm();
   }
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderProfile() {
@@ -1018,15 +1170,28 @@ function val(id) {
   return isNaN(v) ? 0 : v;
 }
 
+function checkMeterOrder(prevId, currId, warnId) {
+  const prevEl = document.getElementById(prevId);
+  const currEl = document.getElementById(currId);
+  const warnEl = document.getElementById(warnId);
+  const hasBoth = prevEl.value !== "" && currEl.value !== "";
+  const isInvalid = hasBoth && (parseFloat(currEl.value) < parseFloat(prevEl.value));
+  currEl.classList.toggle("input-error", isInvalid);
+  if (warnEl) warnEl.classList.toggle("show", isInvalid);
+  return isInvalid;
+}
+
 function recalc() {
+  const lInvalid = checkMeterOrder("lightPrev", "lightCurr", "lightWarn");
   const lPrev = val("lightPrev"), lCurr = val("lightCurr"), lTar = val("lightTariff"), lOth = val("lightOther");
-  const lUsed = document.getElementById("lightCurr").value !== "" ? Math.max(0, lCurr - lPrev) : 0;
+  const lUsed = (document.getElementById("lightCurr").value !== "" && !lInvalid) ? Math.max(0, lCurr - lPrev) : 0;
   const lSum = lUsed * lTar + lOth;
   document.getElementById("lightUsed").textContent = lUsed.toFixed(2).replace(/\.00$/, "");
   document.getElementById("lightSum").textContent = lSum.toFixed(2) + " грн";
 
+  const gInvalid = checkMeterOrder("gasPrev", "gasCurr", "gasWarn");
   const gPrev = val("gasPrev"), gCurr = val("gasCurr"), gTar = val("gasTariff"), gOth = val("gasOther");
-  const gUsed = document.getElementById("gasCurr").value !== "" ? Math.max(0, gCurr - gPrev) : 0;
+  const gUsed = (document.getElementById("gasCurr").value !== "" && !gInvalid) ? Math.max(0, gCurr - gPrev) : 0;
   const gSum = gUsed * gTar + gOth;
   document.getElementById("gasUsed").textContent = gUsed.toFixed(2).replace(/\.00$/, "");
   document.getElementById("gasSum").textContent = gSum.toFixed(2) + " грн";
@@ -1034,14 +1199,21 @@ function recalc() {
   const dSum = val("distTariff") + val("distOther");
   document.getElementById("distSum").textContent = dSum.toFixed(2) + " грн";
 
+  const wInvalid = checkMeterOrder("waterPrev", "waterCurr", "waterWarn");
   const wPrev = val("waterPrev"), wCurr = val("waterCurr"), wTar = val("waterTariff"), sTar = val("sewageTariff"), wOth = val("waterOther");
-  const wUsed = document.getElementById("waterCurr").value !== "" ? Math.max(0, wCurr - wPrev) : 0;
+  const wUsed = (document.getElementById("waterCurr").value !== "" && !wInvalid) ? Math.max(0, wCurr - wPrev) : 0;
   const wSum = wUsed * wTar + sTar + wOth;
   document.getElementById("waterUsed").textContent = wUsed.toFixed(2).replace(/\.00$/, "");
   document.getElementById("waterSum").textContent = wSum.toFixed(2) + " грн";
 
   const garSum = val("garbageTariff") + val("garbageOther");
   document.getElementById("garbageSum").textContent = garSum.toFixed(2) + " грн";
+
+  document.getElementById("chipLight").textContent = `⚡ ${lSum.toFixed(2)}`;
+  document.getElementById("chipGas").textContent = `🔥 ${gSum.toFixed(2)}`;
+  document.getElementById("chipDist").textContent = `Розп. ${dSum.toFixed(2)}`;
+  document.getElementById("chipWater").textContent = `💧 ${wSum.toFixed(2)}`;
+  document.getElementById("chipGarbage").textContent = `Сміття ${garSum.toFixed(2)}`;
 
   const total = lSum + gSum + dSum + wSum + garSum;
   document.getElementById("monthTotal").textContent = total.toFixed(2) + " грн";
@@ -1152,19 +1324,26 @@ function renderMonthsList() {
     list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">Ще немає збережених місяців</div>`;
     return;
   }
-  list.innerHTML = appData.months.map((m, idx) => `
-    <div class="card month-card">
-      <div class="month-info">
-        <h3>${m.name} ${appData.profile.year}</h3>
-        <p>Разом: <strong style="color:var(--primary);">${m.total.toFixed(2)} грн</strong></p>
-        <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
+  const lastIdx = appData.months.length - 1;
+  list.innerHTML = appData.months.map((m, idx) => {
+    const isLatest = idx === lastIdx;
+    const otherTotal = (m.lightOther || 0) + (m.gasOther || 0) + (m.distOther || 0) + (m.waterOther || 0) + (m.garbageOther || 0);
+    const otherHtml = otherTotal !== 0 ? `<div class="other-note">+ Інше/коригування: ${otherTotal.toFixed(2)} грн</div>` : "";
+    return `
+      <div class="card month-card ${isLatest ? "latest-month" : ""}">
+        <div class="month-info">
+          <h3>${m.name} ${appData.profile.year}${isLatest ? '<span class="latest-badge">Останній</span>' : ''}</h3>
+          <p>Разом: <strong style="color:var(--primary);">${m.total.toFixed(2)} грн</strong></p>
+          <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
+          ${otherHtml}
+        </div>
+        <div class="month-actions">
+          <button class="btn btn-edit" onclick="editMonth(${idx})">Змінити</button>
+          <button class="btn btn-danger" onclick="deleteMonth(${idx})">✕</button>
+        </div>
       </div>
-      <div class="month-actions">
-        <button class="btn btn-edit" onclick="editMonth(${idx})">Змінити</button>
-        <button class="btn btn-danger" onclick="deleteMonth(${idx})">✕</button>
-      </div>
-    </div>
-  `).reverse().join("");
+    `;
+  }).reverse().join("");
 }
 
 function renderStats() {
@@ -1208,21 +1387,35 @@ function exportJSON() {
 }
 
 function importJSON(e) {
-  const file = e.target.files[0];
+  const input = e.target;
+  const file = input.files && input.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(evt) {
     try {
       const parsed = JSON.parse(evt.target.result);
-      if (parsed && parsed.profile && parsed.months) {
-        appData = parsed;
+      if (parsed && parsed.profile && Array.isArray(parsed.months)) {
+        const year = parsed.profile.year || "—";
+        const count = parsed.months.length;
+        const owner = parsed.profile.owner || "—";
+        const ok = confirm(`Відновити дані з резервної копії?\n\nВласник: ${owner}\nРік: ${year}\nЗбережено місяців: ${count}\n\nПоточні дані на пристрої буде замінено.`);
+        if (!ok) return;
+        appData = {
+          ...parsed,
+          pendingSync: false,
+          lastSyncAt: formatTimeNow()
+        };
         saveLocal();
         renderAll();
         pushToCloud(false);
         showToast("Дані успішно відновлено!");
+      } else {
+        showToast("Невірний формат файлу копії");
       }
     } catch (err) {
       showToast("Помилка читання файлу");
+    } finally {
+      input.value = "";
     }
   };
   reader.readAsText(file);
@@ -1237,6 +1430,10 @@ function renderAll() {
 }
 
 renderAll();
+
+if (appData.lastSyncAt) {
+  document.getElementById("syncTime").textContent = `о ${appData.lastSyncAt}`;
+}
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
