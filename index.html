@@ -1653,6 +1653,29 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("monthFormCard").classList.remove("is-editing");
     document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
     document.getElementById("cancelEditBtn").style.display = "none";
+
+    const last = appData.months[appData.months.length - 1];
+    document.getElementById("lightPrev").value = (last && last.lightCurr !== "") ? last.lightCurr : "";
+    document.getElementById("gasPrev").value = (last && last.gasCurr !== "") ? last.gasCurr : "";
+    document.getElementById("waterPrev").value = (last && last.waterCurr !== "") ? last.waterCurr : "";
+
+    document.getElementById("lightCurr").value = "";
+    document.getElementById("gasCurr").value = "";
+    document.getElementById("waterCurr").value = "";
+
+    document.getElementById("lightTariff").value = getRate("light");
+    document.getElementById("gasTariff").value = getRate("gas");
+    document.getElementById("distTariff").value = getRate("dist");
+    document.getElementById("waterTariff").value = getRate("water");
+    document.getElementById("sewageTariff").value = getRate("sewage");
+    document.getElementById("garbageTariff").value = getRate("garbage");
+
+    document.getElementById("lightOther").value = "";
+    document.getElementById("gasOther").value = "";
+    document.getElementById("distOther").value = "";
+    document.getElementById("waterOther").value = "";
+    document.getElementById("garbageOther").value = "";
+
     setFormLocked(false, false);
     recalc();
     renderMonthsList();
