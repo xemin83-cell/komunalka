@@ -1,16 +1,33 @@
 {
   "name": "Комунальні послуги",
   "short_name": "Комуналка",
+  "description": "Облік показників лічильників та розрахунок комунальних послуг",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#f1f5f9",
   "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "./icon.png.jpg",
-      "sizes": "1024x1024",
-      "type": "image/jpeg",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
 }
+```[cite: 7, 8, 9]
+
+### Запасний варіант (якщо редактор у браузері незручний)
+Натисніть **Add file → Upload files**, перетягніть готовий файл `manifest.json` (з такою ж назвою) у корінь репозиторію і натисніть **Commit changes** — GitHub перезапише старий файл.
+
+<ElicitationsGroup message="Якщо виникне затримка під час оновлення:">
+  <Elicitation label="Немає кнопки олівця" query="У мене на GitHub немає іконки редагування для manifest.json. Що робити?"/>
+  <Elicitation label="Помилка синтаксису JSON" query="GitHub або PWABuilder каже, що manifest.json невалідний. Як перевірити?"/>
+  <Elicitation label="З телефону не виділяється" query="У мобільному Chrome складно замінити весь текст manifest.json. Як простіше?"/>
+</ElicitationsGroup>
