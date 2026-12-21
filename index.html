@@ -1647,8 +1647,23 @@ document.getElementById("mName").addEventListener("change", function () {
   const chosen = this.value;
   const idx = appData.months.findIndex(m => m.name === chosen);
   if (idx >= 0) {
-    editMonth(idx);
+    const m = appData.months[idx];
+    document.getElementById("editIndex").value = String(idx);
+    fillFormWithMonth(m);
+    if (unlockedMonthIndex === idx) {
+      document.getElementById("monthFormCard").classList.add("is-editing");
+      document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      setFormLocked(false, false);
+    } else {
+      document.getElementById("monthFormCard").classList.remove("is-editing");
+      document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + m.name;
+      document.getElementById("cancelEditBtn").style.display = "none";
+      setFormLocked(true, true);
+    }
+    renderMonthsList();
   } else {
+    unlockedMonthIndex = -1;
     document.getElementById("editIndex").value = "-1";
     document.getElementById("monthFormCard").classList.remove("is-editing");
     document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
