@@ -1566,11 +1566,9 @@ function renderStats() {
 }
 
 function exportCSV() {
-  let csv = "﻿Місяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)
-";
+  let csv = "\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)\n";
   appData.months.forEach(m => {
-    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}
-`;
+    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}\n`;
   });
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
@@ -1599,13 +1597,7 @@ function importJSON(e) {
         const year = parsed.profile.year || "—";
         const count = parsed.months.length;
         const owner = parsed.profile.owner || "—";
-        const ok = confirm(`Відновити дані з резервної копії?
-
-Власник: ${owner}
-Рік: ${year}
-Збережено місяців: ${count}
-
-Поточні дані на пристрої буде замінено.`);
+        const ok = confirm(`Відновити дані з резервної копії?\n\nВласник: ${owner}\nРік: ${year}\nЗбережено місяців: ${count}\n\nПоточні дані на пристрої буде замінено.`);
         if (!ok) return;
         appData = {
           ...parsed,
