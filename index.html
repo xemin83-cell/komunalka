@@ -1675,8 +1675,7 @@ function exportCSV() {
   appData.months.forEach(m => {
     lines.push(`${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}`);
   });
-  const blob = new Blob([lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `komunalka_${appData.profile.year}.csv`;
