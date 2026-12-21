@@ -81,7 +81,6 @@
   .srv-gas { background: #fff7ed; border-left-color: #f97316; }
   .srv-dist { background: #faf5ff; border-left-color: #a855f7; }
   .srv-water { background: #f0f9ff; border-left-color: #0ea5e9; }
-  .srv-sewage { background: #ecfeff; border-left-color: #06b6d4; }
   .srv-garbage { background: #f0fdf4; border-left-color: #22c55e; }
 
   .form-group { margin-bottom: 10px; }
@@ -154,7 +153,7 @@
     border-radius: 8px;
     margin-bottom: 8px;
     font-size: 14px;
-    border-left: 5px solid var(--primary);
+    border-left: 4px solid var(--primary);
   }
   .stat-row strong { color: var(--text); text-align: right; }
 
@@ -172,11 +171,11 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: #ffffff;
+    background: #fff;
     border-top: 1px solid #cbd5e1;
     display: flex;
-    z-index: 9999;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    z-index: 100;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
   }
   nav button {
     flex: 1;
@@ -194,6 +193,7 @@
   }
   nav button.active { color: var(--primary); }
   nav button span.ico { font-size: 19px; }
+
   .toast {
     position: fixed;
     bottom: 75px;
@@ -204,7 +204,7 @@
     padding: 10px 18px;
     border-radius: 20px;
     font-size: 13px;
-    z-index: 10000;
+    z-index: 200;
     opacity: 0;
     transition: opacity 0.3s;
     pointer-events: none;
@@ -275,7 +275,7 @@
     <div class="card">
       <div class="card-title">📖 Особові рахунки та тарифи</div>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Зміна тарифу застосується до нових місяців і не змінить збережені розрахунки.
+        Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
       </p>
       <div id="refList"></div>
       <button class="btn btn-success" style="margin-top:10px;" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
@@ -287,7 +287,7 @@
     <div class="card">
       <div class="card-title">
         <span id="formHeaderTitle">➕ Додати розрахунок за місяць</span>
-        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="resetMonthForm()">Скасувати</button>
+        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
       </div>
       <input type="hidden" id="editIndex" value="-1">
 
@@ -424,12 +424,12 @@ const DEFAULT_DATA = {
     owner: "ДРИЩАН Наталія Іванівна"
   },
   tariffs: [
-    { code: "light", css: "srv-light", name: "⚡ Електроенергія", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)" },
-    { code: "gas", css: "srv-gas", name: "🔥 Природний газ (постачання)", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)" },
-    { code: "dist", css: "srv-dist", name: "🚚 Розподіл (доставка) газу", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж" },
-    { code: "water", css: "srv-water", name: "💧 Холодна вода (водопостачання)", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)" },
-    { code: "sewage", css: "srv-sewage", name: "🌊 Водовідведення (фікс. платіж)", rate: 36.58, account: "4198", hint: "Фіксована складова до води" },
-    { code: "garbage", css: "srv-garbage", name: "🗑️ Вивіз побутових відходів (сміття)", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
+    { code: "light", name: "⚡ Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)" },
+    { code: "gas", name: "🔥 Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)" },
+    { code: "dist", name: "🚚 Розподіл (доставка) газу", style: "srv-dist", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж" },
+    { code: "water", name: "💧 Холодна вода (водопостачання)", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)" },
+    { code: "sewage", name: "💧 Водовідведення (фікс. платіж)", style: "srv-water", rate: 36.58, account: "4198", hint: "Фіксована складова до води" },
+    { code: "garbage", name: "🗑️ Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
   ],
   months: [],
   pendingSync: false
@@ -441,14 +441,18 @@ function loadInitialData() {
     if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
     const parsed = JSON.parse(raw);
     return {
-      profile: {
-        year: (parsed.profile && parsed.profile.year) ? parsed.profile.year : DEFAULT_DATA.profile.year,
-        address: (parsed.profile && parsed.profile.address) ? parsed.profile.address : DEFAULT_DATA.profile.address,
-        owner: (parsed.profile && parsed.profile.owner) ? parsed.profile.owner : DEFAULT_DATA.profile.owner
-      },
-      tariffs: (Array.isArray(parsed.tariffs) && parsed.tariffs.length > 0) ? parsed.tariffs : JSON.parse(JSON.stringify(DEFAULT_DATA.tariffs)),
-      months: Array.isArray(parsed.months) ? parsed.months : [],
-      pendingSync: !!parsed.pendingSync
+      profile: (parsed && parsed.profile && typeof parsed.profile === "object")
+        ? {
+            year: parsed.profile.year || DEFAULT_DATA.profile.year,
+            address: parsed.profile.address || DEFAULT_DATA.profile.address,
+            owner: parsed.profile.owner || DEFAULT_DATA.profile.owner
+          }
+        : JSON.parse(JSON.stringify(DEFAULT_DATA.profile)),
+      tariffs: (parsed && Array.isArray(parsed.tariffs) && parsed.tariffs.length > 0)
+        ? parsed.tariffs
+        : JSON.parse(JSON.stringify(DEFAULT_DATA.tariffs)),
+      months: (parsed && Array.isArray(parsed.months)) ? parsed.months : [],
+      pendingSync: Boolean(parsed && parsed.pendingSync)
     };
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -488,6 +492,8 @@ async function pushToCloud(manual = false) {
   }
   setSyncStatus("syncing", "Збереження...");
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     const payload = JSON.stringify({
       profile: appData.profile,
       tariffs: appData.tariffs,
@@ -497,8 +503,10 @@ async function pushToCloud(manual = false) {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: payload
+      body: payload,
+      signal: controller.signal
     });
+    clearTimeout(timer);
     appData.pendingSync = false;
     saveLocal();
     setSyncStatus("online", "Збережено в хмарі");
@@ -518,17 +526,19 @@ async function pullFromCloud(silent = false) {
     return;
   }
   setSyncStatus("syncing", "Оновлення...");
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     const res = await fetch(SCRIPT_URL, { signal: controller.signal });
-    clearTimeout(timeoutId);
+    clearTimeout(timer);
     const data = await res.json();
     if (data && data.status !== "empty") {
-      if (data.profile) {
-        if (data.profile.year) appData.profile.year = data.profile.year;
-        if (data.profile.address) appData.profile.address = data.profile.address;
-        if (data.profile.owner) appData.profile.owner = data.profile.owner;
+      if (data.profile && (data.profile.owner || data.profile.address)) {
+        appData.profile = {
+          year: data.profile.year || appData.profile.year,
+          address: data.profile.address || appData.profile.address,
+          owner: data.profile.owner || appData.profile.owner
+        };
       }
       if (Array.isArray(data.tariffs) && data.tariffs.length > 0) {
         appData.tariffs = data.tariffs;
@@ -543,18 +553,20 @@ async function pullFromCloud(silent = false) {
       if (!silent) showToast("Дані оновлено з Google Диску!");
     } else {
       setSyncStatus("online", "Хмара готова");
-      if (!silent) showToast("У хмарі ще немає записів");
+      if (!silent) showToast("У хмарі ще немає записів — збережіть перший!");
     }
   } catch (e) {
-    clearTimeout(timeoutId);
     setSyncStatus("offline", "Локальний режим");
-    if (!silent) showToast("Хмара не відповідає, працює локальна база");
+    if (!silent) showToast("Не вдалося оновити з хмари");
   }
 }
 
 function manualSync() {
-  if (appData.pendingSync) pushToCloud(true);
-  else pullFromCloud(false);
+  if (appData.pendingSync) {
+    pushToCloud(true);
+  } else {
+    pullFromCloud(false);
+  }
 }
 
 window.addEventListener("online", () => {
@@ -571,15 +583,6 @@ function switchTab(tab, btn) {
   if (btn) btn.classList.add("active");
   if (tab === "months" && document.getElementById("editIndex").value === "-1") {
     prepareNewMonthForm();
-  }
-}
-
-function copyAcc(idx) {
-  const val = document.getElementById(`t_acc_${idx}`).value;
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(val).then(() => showToast("Рахунок скопійовано: " + val));
-  } else {
-    showToast("Рахунок: " + val);
   }
 }
 
@@ -600,35 +603,50 @@ function saveProfile() {
   showToast("Дані титулки збережено");
 }
 
+function copyAccount(idx) {
+  const val = document.getElementById("t_acc_" + idx).value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => showToast("Рахунок " + val + " скопійовано!"));
+  } else {
+    const inp = document.getElementById("t_acc_" + idx);
+    inp.select();
+    document.execCommand("copy");
+    showToast("Рахунок " + val + " скопійовано!");
+  }
+}
+
 function renderTariffs() {
-  const container = document.getElementById("refList");
-  const cssMap = {
+  const styleMap = {
     light: "srv-light",
     gas: "srv-gas",
     dist: "srv-dist",
     water: "srv-water",
-    sewage: "srv-sewage",
+    sewage: "srv-water",
     garbage: "srv-garbage"
   };
-  container.innerHTML = appData.tariffs.map((t, idx) => `
-    <div class="srv-card ${t.css || cssMap[t.code] || 'srv-light'}">
-      <div class="tariff-head">${t.name}</div>
-      <div class="tariff-sub">🕒 ${t.hint || ''}</div>
-      <div class="grid-2">
-        <div>
-          <label>Тариф / платіж (грн)</label>
-          <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}">
-        </div>
-        <div>
-          <label>Особовий рахунок</label>
-          <div class="acc-wrap">
-            <input type="text" id="t_acc_${idx}" value="${t.account}">
-            <button type="button" class="btn-copy" onclick="copyAcc(${idx})" title="Копіювати">📋</button>
+  const container = document.getElementById("refList");
+  container.innerHTML = appData.tariffs.map((t, idx) => {
+    const cls = t.style || styleMap[t.code] || "srv-light";
+    return `
+      <div class="srv-card ${cls}">
+        <div class="tariff-head">${t.name}</div>
+        <div class="tariff-sub">🕒 ${t.hint}</div>
+        <div class="grid-2">
+          <div>
+            <label>Тариф / платіж (грн)</label>
+            <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}">
+          </div>
+          <div>
+            <label>Особовий рахунок</label>
+            <div class="acc-wrap">
+              <input type="text" id="t_acc_${idx}" value="${t.account}">
+              <button type="button" class="btn-copy" onclick="copyAccount(${idx})" title="Копіювати">📋</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function saveTariffs() {
@@ -809,10 +827,6 @@ function editMonth(idx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function resetMonthForm() {
-  prepareNewMonthForm();
-}
-
 function deleteMonth(idx) {
   if (!confirm("Видалити запис за " + appData.months[idx].name + "?")) return;
   appData.months.splice(idx, 1);
@@ -826,7 +840,7 @@ function deleteMonth(idx) {
 
 function renderMonthsList() {
   const list = document.getElementById("monthsList");
-  if (!appData.months || appData.months.length === 0) {
+  if (appData.months.length === 0) {
     list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">Ще немає збережених місяців</div>`;
     return;
   }
@@ -834,8 +848,8 @@ function renderMonthsList() {
     <div class="card month-card">
       <div class="month-info">
         <h3>${m.name} ${appData.profile.year}</h3>
-        <p>Разом: <strong style="color:var(--primary);">${(m.total || 0).toFixed(2)} грн</strong></p>
-        <p style="font-size:11px;">⚡${m.lightUsed || 0} кВт | 🔥${m.gasUsed || 0} м³ | 💧${m.waterUsed || 0} м³</p>
+        <p>Разом: <strong style="color:var(--primary);">${m.total.toFixed(2)} грн</strong></p>
+        <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
       </div>
       <div class="month-actions">
         <button class="btn btn-edit" onclick="editMonth(${idx})">Змінити</button>
@@ -855,8 +869,7 @@ function renderStats() {
     garS += m.garbageSum || 0;
     tot += m.total || 0;
   });
-  const count = appData.months.length;
-  const avg = count > 0 ? (tot / count) : 0;
+  const avg = appData.months.length > 0 ? (tot / appData.months.length) : 0;
   document.getElementById("statLight").textContent = `${lU} кВт·год / ${lS.toFixed(2)} грн`;
   document.getElementById("statGas").textContent = `${gU} м³ / ${gS.toFixed(2)} грн`;
   document.getElementById("statDist").textContent = `${dS.toFixed(2)} грн`;
@@ -867,11 +880,9 @@ function renderStats() {
 }
 
 function exportCSV() {
-  let csv = "﻿Місяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)
-";
+  let csv = "\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)\n";
   appData.months.forEach(m => {
-    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}
-`;
+    csv += `${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}\n`;
   });
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
@@ -895,7 +906,7 @@ function importJSON(e) {
   reader.onload = function(evt) {
     try {
       const parsed = JSON.parse(evt.target.result);
-      if (parsed.profile && parsed.months) {
+      if (parsed && parsed.profile && parsed.months) {
         appData = parsed;
         saveLocal();
         renderAll();
@@ -918,15 +929,16 @@ function renderAll() {
 }
 
 renderAll();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
 if (navigator.onLine) {
   if (appData.pendingSync) pushToCloud(false);
   else pullFromCloud(true);
 } else {
   setSyncStatus("offline", "Офлайн режим");
-}
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js');
 }
 </script>
 </body>
