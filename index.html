@@ -1066,7 +1066,7 @@
       </div>
 
       <div class="srv-card srv-light">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#854d0e;">1. ⚡ Електроенергія</div>
+        <div class="tariff-head" style="margin-bottom:8px;"><span>⚡</span><span>Електроенергія</span></div>
         <div class="grid-2">
           <div><label>Попередні (кВт·год)</label><input type="number" step="any" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (кВт·год)</label><input type="number" step="any" id="lightCurr" placeholder="Введіть" oninput="recalc()"></div>
@@ -1083,7 +1083,7 @@
       </div>
 
       <div class="srv-card srv-gas">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#9a3412;">2. 🔥 Природний газ (постачання)</div>
+        <div class="tariff-head" style="margin-bottom:8px;"><span>🔥</span><span>Природний газ (постачання)</span></div>
         <div class="grid-2">
           <div><label>Попередні (м³)</label><input type="number" step="any" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="gasCurr" placeholder="Введіть" oninput="recalc()"></div>
@@ -1100,7 +1100,7 @@
       </div>
 
       <div class="srv-card srv-dist">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#6b21a8;">3. <svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg> Розподіл (доставка) газу</div>
+        <div class="tariff-head" style="margin-bottom:8px;"><span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg></span><span>Розподіл (доставка) газу</span></div>
         <div class="grid-2">
           <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="distTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="distOther" placeholder="0.00" oninput="recalc()"></div>
@@ -1112,7 +1112,7 @@
       </div>
 
       <div class="srv-card srv-water">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#075985;">4. 💧<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:2px;margin-right:3px;display:inline-block"><rect x="2" y="10" width="20" height="6" rx="1" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/><rect x="1" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><rect x="20.5" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><path d="M12 16C12 16 14.5 18.8 14.5 20.3C14.5 21.6 13.4 22.6 12 22.6C10.6 22.6 9.5 21.6 9.5 20.3C9.5 18.8 12 16 12 16Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="1"/></svg> Холодна вода та водовідведення</div>
+        <div class="tariff-head" style="margin-bottom:8px;"><span>💧<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:2px;margin-right:3px;display:inline-block"><rect x="2" y="10" width="20" height="6" rx="1" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/><rect x="1" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><rect x="20.5" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><path d="M12 16C12 16 14.5 18.8 14.5 20.3C14.5 21.6 13.4 22.6 12 22.6C10.6 22.6 9.5 21.6 9.5 20.3C9.5 18.8 12 16 12 16Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="1"/></svg></span><span>Холодна вода та водовідведення</span></div>
         <div class="grid-2">
           <div><label>Попередні (м³)</label><input type="number" step="any" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div><label>Поточні (м³)</label><input type="number" step="any" id="waterCurr" placeholder="Введіть" oninput="recalc()"></div>
@@ -1130,7 +1130,7 @@
       </div>
 
       <div class="srv-card srv-garbage">
-        <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:#166534;">5. <svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg> Вивіз побутових відходів (сміття)</div>
+        <div class="tariff-head" style="margin-bottom:8px;"><span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg></span><span>Вивіз побутових відходів (сміття)</span></div>
         <div class="grid-2">
           <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="garbageTariff" oninput="recalc()"></div>
           <div><label>Інше (грн)</label><input type="number" step="any" id="garbageOther" placeholder="0.00" oninput="recalc()"></div>
@@ -1540,24 +1540,50 @@ function renderTariffs() {
     light: "⚡",
     gas: "🔥",
     dist: PIPE_SVG_HTML,
-    water: "💧",
+    water: "💧" + BLUE_PIPE_SVG_HTML,
     sewage: BLUE_PIPE_SVG_HTML,
     garbage: BIN_SVG_HTML
   };
+  const sewageIdx = appData.tariffs.findIndex(item => item.code === "sewage");
+  const sewageObj = sewageIdx >= 0 ? appData.tariffs[sewageIdx] : null;
   const container = document.getElementById("refList");
   container.innerHTML = appData.tariffs.map((t, idx) => {
+    if (t.code === "sewage") return "";
     const cls = t.style || styleMap[t.code] || "srv-light";
-    const cleanName = t.name.replace(/^[\s⚡🔥🚚💧🗑️]+/, "");
+    const cleanName = t.code === "water"
+      ? "Холодна вода та водовідведення"
+      : t.name.replace(/^[\s⚡🔥🚚💧🗑️]+/, "");
     const icoHtml = iconMap[t.code] || "";
     const safeUrl = (t.url || "").trim();
     const isValidHttp = /^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(safeUrl);
+    const linkLabel = (t.code === "dist" || t.code === "garbage")
+      ? "🔗 Інформація рахунку"
+      : "🔗 Подати показники";
     const linkBtn = isValidHttp
-      ? `<a class="btn-portal" href="${safeUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">🔗 Подати показники</a>`
+      ? `<a class="btn-portal" href="${safeUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
       : `<span class="tariff-sub" style="margin:0;align-self:center;">Посилання не задано</span>`;
-    return `
-      <div class="srv-card ${cls}">
-        <div class="tariff-head"><span>${icoHtml}</span><span>${cleanName}</span></div>
-        <div class="tariff-sub">🕒 ${t.hint}</div>
+
+    const fieldsHtml = (t.code === "water" && sewageObj)
+      ? `
+        <div class="grid-3">
+          <div>
+            <label>Вода тариф (грн)</label>
+            <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}">
+          </div>
+          <div>
+            <label>Водовідвед. (грн)</label>
+            <input type="number" step="any" id="t_rate_${sewageIdx}" value="${sewageObj.rate}">
+          </div>
+          <div>
+            <label>Особовий рахунок</label>
+            <div class="acc-wrap">
+              <input type="text" id="t_acc_${idx}" value="${t.account}">
+              <button type="button" class="btn-copy" onclick="copyAccount(${idx})" title="Копіювати">📋</button>
+            </div>
+          </div>
+        </div>
+      `
+      : `
         <div class="grid-2">
           <div>
             <label>Тариф / платіж (грн)</label>
@@ -1571,6 +1597,13 @@ function renderTariffs() {
             </div>
           </div>
         </div>
+      `;
+
+    return `
+      <div class="srv-card ${cls}">
+        <div class="tariff-head"><span>${icoHtml}</span><span>${cleanName}</span></div>
+        <div class="tariff-sub">🕒 ${t.hint}</div>
+        ${fieldsHtml}
         <div class="tariff-actions">
           ${linkBtn}
           <button type="button" class="btn-portal btn-portal-edit" onclick="editPortalUrl(${idx})">✏️ Посилання</button>
@@ -1581,9 +1614,16 @@ function renderTariffs() {
 }
 
 function saveTariffs() {
+  const waterObj = appData.tariffs.find(item => item.code === "water");
   appData.tariffs.forEach((t, idx) => {
-    t.rate = parseFloat(document.getElementById("t_rate_" + idx).value) || 0;
-    t.account = document.getElementById("t_acc_" + idx).value;
+    const rateEl = document.getElementById("t_rate_" + idx);
+    if (rateEl) t.rate = parseFloat(rateEl.value) || 0;
+    const accEl = document.getElementById("t_acc_" + idx);
+    if (accEl) {
+      t.account = accEl.value;
+    } else if (t.code === "sewage" && waterObj) {
+      t.account = waterObj.account;
+    }
   });
   saveLocal();
   pushToCloud(false);
