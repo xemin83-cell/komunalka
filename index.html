@@ -1621,9 +1621,26 @@ function renderTariffs() {
 
 function saveTariffs() {
   const waterObj = appData.tariffs.find(item => item.code === "water");
+  const codeToField = {
+    light: "lightTariff",
+    gas: "gasTariff",
+    dist: "distTariff",
+    water: "waterTariff",
+    sewage: "sewageTariff",
+    garbage: "garbageTariff"
+  };
+  const changedFields = {};
+
   appData.tariffs.forEach((t, idx) => {
+    const oldRate = Number(t.rate);
     const rateEl = document.getElementById("t_rate_" + idx);
-    if (rateEl) t.rate = parseFloat(rateEl.value) || 0;
+    if (rateEl) {
+      const newRate = parseFloat(rateEl.value) || 0;
+      t.rate = newRate;
+      if (newRate !== oldRate && codeToField[t.code]) {
+        changedFields[codeToField[t.code]] = newRate;
+      }
+    }
     const accEl = document.getElementById("t_acc_" + idx);
     if (accEl) {
       t.account = accEl.value;
@@ -1631,9 +1648,38 @@ function saveTariffs() {
       t.account = waterObj.account;
     }
   });
+
+  // Застосувати змінені тарифи до вибраного місяця на сторінці "Платіжки"
+  // та всіх наступних місяців (попередні збережені місяці не чіпаємо)
+  if (Object.keys(changedFields).length > 0) {
+    const mNameEl = document.getElementById("mName");
+    const selectedMonth = mNameEl ? mNameEl.value : "";
+    const selectedOrd = monthOrderIdx(selectedMonth);
+
+    appData.months.forEach(m => {
+      if (monthOrderIdx(m.name) >= selectedOrd) {
+        Object.keys(changedFields).forEach(f => {
+          m[f] = changedFields[f];
+        });
+        recalcMonthItem(m);
+      }
+    });
+
+    // Оновити поля тарифів у формі поточного вибраного місяця на "Платіжки"
+    Object.keys(changedFields).forEach(f => {
+      const inputEl = document.getElementById(f);
+      if (inputEl) inputEl.value = changedFields[f];
+    });
+    recalc();
+    renderMonthsList();
+    renderStats();
+  }
+
   saveLocal();
   pushToCloud(false);
-  showToast("Тарифи та рахунки оновлено");
+  showToast(Object.keys(changedFields).length > 0
+    ? "Тарифи оновлено з місяця «" + document.getElementById("mName").value + "» і далі"
+    : "Тарифи та рахунки оновлено");
 }
 
 function editPortalUrl(idx) {
@@ -2076,20 +2122,7 @@ function renderAll() {
   renderTariffs();
   renderMonthsList();
   renderStats();
-  if (appData.months.length > 0) {
-    unlockedMonthIndex = -1;
-    const lastIdx = appData.months.length - 1;
-    const lastMonth = appData.months[lastIdx];
-    document.getElementById("editIndex").value = String(lastIdx);
-    document.getElementById("monthFormCard").classList.remove("is-editing");
-    document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + lastMonth.name;
-    document.getElementById("cancelEditBtn").style.display = "none";
-    fillFormWithMonth(lastMonth);
-    setFormLocked(true, true);
-    renderMonthsList();
-  } else {
-    prepareNewMonthForm();
-  }
+  prepareNewMonthForm();
 }
 
 document.getElementById("mName").addEventListener("change", function () {
