@@ -1928,6 +1928,7 @@ function saveMonth() {
     }
   });
   if (Object.keys(changedTariffs).length > 0) {
+    // Оновлюємо тарифи у наступних місяцях
     for (let i = 0; i < appData.months.length; i++) {
       if (monthOrderIdx(appData.months[i].name) > curOrd) {
         Object.keys(changedTariffs).forEach(f => {
@@ -1936,15 +1937,32 @@ function saveMonth() {
         recalcMonthItem(appData.months[i]);
       }
     }
+    // Автоматично оновлюємо тарифи на сторінці "Довідник"
+    const fieldToCode = {
+      lightTariff: "light",
+      gasTariff: "gas",
+      distTariff: "dist",
+      waterTariff: "water",
+      sewageTariff: "sewage",
+      garbageTariff: "garbage"
+    };
+    Object.keys(changedTariffs).forEach(f => {
+      const code = fieldToCode[f];
+      const tObj = appData.tariffs.find(t => t.code === code);
+      if (tObj) tObj.rate = changedTariffs[f];
+    });
+    renderTariffs();
   }
 
-  // 2) Переносимо поточні показники на попередні БЕЗПОСЕРЕДНЬО наступного збереженого місяця
+  // 2) Переносимо поточні показники ТІЛЬКИ у попередні показники наступного календарного місяця (curOrd + 1)
   if (editIdx >= 0 && editIdx + 1 < appData.months.length) {
     const nextM = appData.months[editIdx + 1];
-    nextM.lightPrev = item.lightCurr !== "" ? item.lightCurr : nextM.lightPrev;
-    nextM.gasPrev = item.gasCurr !== "" ? item.gasCurr : nextM.gasPrev;
-    nextM.waterPrev = item.waterCurr !== "" ? item.waterCurr : nextM.waterPrev;
-    recalcMonthItem(nextM);
+    if (monthOrderIdx(nextM.name) === curOrd + 1) {
+      nextM.lightPrev = item.lightCurr !== "" ? item.lightCurr : nextM.lightPrev;
+      nextM.gasPrev = item.gasCurr !== "" ? item.gasCurr : nextM.gasPrev;
+      nextM.waterPrev = item.waterCurr !== "" ? item.waterCurr : nextM.waterPrev;
+      recalcMonthItem(nextM);
+    }
   }
 
   saveLocal();
@@ -2152,16 +2170,7 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("cancelEditBtn").style.display = "none";
 
     const chosenOrd = monthOrderIdx(chosen);
-    let prevM = null;
-    for (let i = appData.months.length - 1; i >= 0; i--) {
-      if (monthOrderIdx(appData.months[i].name) < chosenOrd) {
-        prevM = appData.months[i];
-        break;
-      }
-    }
-    if (!prevM && appData.months.length > 0) {
-      prevM = appData.months[appData.months.length - 1];
-    }
+    const prevM = appData.months.find(m => monthOrderIdx(m.name) === chosenOrd - 1) || null;
 
     document.getElementById("lightPrev").value = (prevM && prevM.lightCurr !== "") ? prevM.lightCurr : "";
     document.getElementById("gasPrev").value = (prevM && prevM.gasCurr !== "") ? prevM.gasCurr : "";
