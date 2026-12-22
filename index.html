@@ -661,6 +661,229 @@
     text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; }
+
+  /* Кнопка перемикання теми в шапці */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .theme-toggle {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .theme-toggle:active {
+    transform: scale(0.92);
+    background: rgba(255,255,255,0.28);
+  }
+
+  /* Темна тема: мокрий асфальт з ціановим відтінком */
+  body.theme-dark {
+    --primary: #22d3ee;
+    --primary-light: #06b6d4;
+    --teal: #14b8a6;
+    --bg: #1e242b;
+    --card: #272f38;
+    --text: #e6edf3;
+    --muted: #9aa7b4;
+    --border: #3d4854;
+    background: var(--bg);
+    color: var(--text);
+  }
+  body.theme-dark header {
+    background: linear-gradient(135deg, #11161c 0%, #15343b 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  }
+  body.theme-dark .card {
+    background: #272f38;
+    border-color: #38434f;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  body.theme-dark .card-title {
+    color: #67e8f9;
+    border-bottom-color: #38434f;
+  }
+  body.theme-dark .card.is-locked {
+    background: #232a32;
+    border-color: #465361;
+  }
+  body.theme-dark .card.is-locked input:disabled,
+  body.theme-dark .card.is-locked select:disabled:not(#mName) {
+    background: #1b2128;
+    color: #cbd5e1;
+    -webkit-text-fill-color: #cbd5e1;
+    border-color: #3a4652;
+  }
+  body.theme-dark .lock-pill {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  body.theme-dark .consumer-card {
+    background: linear-gradient(145deg, #212a33 0%, #1d2e32 100%);
+    border-color: #2e5d66;
+  }
+  body.theme-dark .consumer-card .card-title {
+    color: #67e8f9;
+    border-bottom-color: #2e5d66;
+  }
+  body.theme-dark .consumer-card label {
+    color: #5eead4;
+  }
+  body.theme-dark .consumer-card input,
+  body.theme-dark input,
+  body.theme-dark select {
+    background: #1c2229;
+    color: #e6edf3;
+    border-color: #3d4854;
+  }
+  body.theme-dark input:focus,
+  body.theme-dark select:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+  }
+  body.theme-dark label {
+    color: #b0bcc8;
+  }
+  body.theme-dark .srv-card {
+    border-color: #38434f;
+  }
+  body.theme-dark .srv-light { background: #2c2d25; border-left-color: #eab308; }
+  body.theme-dark .srv-gas { background: #2f2825; border-left-color: #f97316; }
+  body.theme-dark .srv-dist { background: #2b2733; border-left-color: #a855f7; }
+  body.theme-dark .srv-water { background: #212d36; border-left-color: #0ea5e9; }
+  body.theme-dark .srv-garbage { background: #222e29; border-left-color: #22c55e; }
+  body.theme-dark .srv-card .tariff-head {
+    color: #f1f5f9;
+  }
+  body.theme-dark .calc-box {
+    background: #1c2229;
+    border-color: #38434f;
+    color: #cbd5e1;
+  }
+  body.theme-dark .calc-box strong {
+    color: #67e8f9;
+  }
+  body.theme-dark .month-select-box {
+    background: #222931;
+    border-color: #465361;
+    border-left-color: #22d3ee;
+  }
+  body.theme-dark .month-select-box label {
+    color: #cbd5e1;
+  }
+  body.theme-dark .month-select-box select {
+    background: #1a2026;
+    color: #f1f5f9;
+    border-color: #465361;
+  }
+  body.theme-dark .total-banner {
+    background: linear-gradient(135deg, #0f3a44 0%, #0e7490 100%);
+  }
+  body.theme-dark .sync-card {
+    background: #232a32;
+    border-color: #38434f;
+  }
+  body.theme-dark .sync-card-title {
+    color: #e6edf3;
+    border-bottom-color: #38434f;
+  }
+  body.theme-dark .sync-section-label {
+    color: #9aa7b4;
+  }
+  body.theme-dark .btn-cloud-primary {
+    background: linear-gradient(90deg, #0e7490 0%, #0f766e 100%);
+  }
+  body.theme-dark .btn-cloud-outline {
+    background: #1c2229;
+    border-color: #14b8a6;
+    color: #e6edf3;
+  }
+  body.theme-dark .btn-cloud-outline .btn-main {
+    color: #e6edf3;
+  }
+  body.theme-dark .local-tile .tile-title { color: #e6edf3; }
+  body.theme-dark .local-tile .tile-sub { color: #9aa7b4; }
+  body.theme-dark .tile-excel { background: #1f2e29; border-color: #10b981; }
+  body.theme-dark .tile-backup { background: #202b36; border-color: #38bdf8; }
+  body.theme-dark .tile-restore { background: #2e2a20; border-color: #f59e0b; }
+  body.theme-dark .btn-copy {
+    background: #334155;
+    color: #e2e8f0;
+  }
+  body.theme-dark .btn-portal {
+    background: #1c2229;
+    color: #67e8f9;
+    border-color: #2e6d7a;
+  }
+  body.theme-dark .btn-portal-edit {
+    background: #232a32;
+    color: #b0bcc8;
+    border-color: #465361;
+  }
+  body.theme-dark .btn-outline {
+    background: #1c2229;
+    color: #67e8f9;
+    border-color: #06b6d4;
+  }
+  body.theme-dark .btn-edit {
+    background: #164e63;
+    color: #cffafe;
+  }
+  body.theme-dark .month-card.latest-month {
+    background: linear-gradient(145deg, #272f38 0%, #1e2d33 100%);
+    border-color: #0e7490;
+    border-left-color: #22d3ee;
+  }
+  body.theme-dark .month-card.is-active-edit {
+    background: #2f2a1f;
+    border-color: #f59e0b;
+  }
+  body.theme-dark .latest-badge {
+    background: #134e4a;
+    color: #99f6e4;
+  }
+  body.theme-dark nav {
+    background: #181e24;
+    border-top-color: #33404c;
+  }
+  body.theme-dark nav button {
+    color: #9aa7b4;
+  }
+  body.theme-dark nav button.active {
+    background: #1e2f36;
+    color: #67e8f9;
+  }
+  body.theme-dark .sum-chip {
+    background: #1c2229;
+    border-color: #3d4854;
+    color: #e2e8f0;
+  }
+  body.theme-dark .sum-chip.chip-light { background: #2c2d25; border-color: #a16207; color: #fde047; }
+  body.theme-dark .sum-chip.chip-gas { background: #2f2825; border-color: #c2410c; color: #fdba74; }
+  body.theme-dark .sum-chip.chip-dist { background: #2b2733; border-color: #7e22ce; color: #d8b4fe; }
+  body.theme-dark .sum-chip.chip-water { background: #212d36; border-color: #0369a1; color: #7dd3fc; }
+  body.theme-dark .sum-chip.chip-garbage { background: #222e29; border-color: #15803d; color: #86efac; }
+  body.theme-dark .stat-row strong {
+    color: #f1f5f9;
+  }
+  body.theme-dark .stat-bar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  body.theme-dark .toast {
+    background: #0f172a;
+    border: 1px solid #22d3ee;
+  }
 </style>
 </head>
 <body>
@@ -670,11 +893,14 @@
     <img src="./icon.png.jpg" alt="Ярлик" class="header-app-icon" onerror="this.style.display='none'">
     <span>Комуналка</span>
   </h1>
-  <div id="syncBadge" class="sync-badge" onclick="manualSync()" title="Натисніть для синхронізації">
-    <div id="syncDot" class="sync-dot"></div>
-    <div class="sync-badge-text">
-      <span id="syncText">Готово</span>
-      <span id="syncTime" class="sync-time"></span>
+  <div class="header-right">
+    <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">🌙</button>
+    <div id="syncBadge" class="sync-badge" onclick="manualSync()" title="Натисніть для синхронізації">
+      <div id="syncDot" class="sync-dot"></div>
+      <div class="sync-badge-text">
+        <span id="syncText">Готово</span>
+        <span id="syncTime" class="sync-time"></span>
+      </div>
     </div>
   </div>
 </header>
@@ -968,6 +1194,34 @@
 <div id="toast" class="toast">Повідомлення</div>
 
 <script>
+
+const THEME_KEY = "komunalka_theme_v1";
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("theme-dark", isDark);
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = isDark ? "☀️" : "🌙";
+    btn.title = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute("content", isDark ? "#11161c" : "#1e3a8a");
+  }
+}
+
+function toggleTheme() {
+  const next = document.body.classList.contains("theme-dark") ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  applyTheme(next);
+}
+
+try {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === "dark") applyTheme("dark");
+} catch (e) {}
+
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwenNKBB5_7sgxLy2qzxu8m0mru7Q6eNmZc4ezH6ZHthbIgtrdqm4PLo37etEPZgEXW/exec";
 const STORAGE_KEY = "komunalka_cloud_v1";
 
@@ -1296,7 +1550,7 @@ function renderTariffs() {
     const cleanName = t.name.replace(/^[\s⚡🔥🚚💧🗑️]+/, "");
     const icoHtml = iconMap[t.code] || "";
     const safeUrl = (t.url || "").trim();
-    const isValidHttp = /^https?:\/\//i.test(safeUrl);
+    const isValidHttp = /^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(safeUrl);
     const linkBtn = isValidHttp
       ? `<a class="btn-portal" href="${safeUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">🔗 Подати показники</a>`
       : `<span class="tariff-sub" style="margin:0;align-self:center;">Посилання не задано</span>`;
@@ -1343,8 +1597,8 @@ function editPortalUrl(idx) {
   const next = prompt("Введіть посилання на кабінет або бот для " + t.name + ":", current);
   if (next === null) return;
   const trimmed = next.trim();
-  if (trimmed && !/^https?:\/\//i.test(trimmed)) {
-    showToast("Посилання має починатися з https://");
+  if (trimmed && !/^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(trimmed)) {
+    showToast("Посилання має починатися з https://, intent:// або tg://");
     return;
   }
   t.url = trimmed;
