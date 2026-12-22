@@ -484,6 +484,12 @@
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid-water-ref { display: grid; grid-template-columns: 0.72fr 0.72fr 1.36fr; gap: 6px; align-items: end; }
+  .grid-water-ref > div { display: flex; flex-direction: column; justify-content: flex-end; }
+  .grid-water-ref label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+  .grid-water-ref input { padding: 10px 8px; font-size: 14px; }
+  .grid-water-ref .acc-wrap { gap: 4px; }
+  .grid-water-ref .btn-copy { padding: 0 9px; font-size: 15px; }
 
   .calc-box {
     background: #ffffff;
@@ -1565,13 +1571,13 @@ function renderTariffs() {
 
     const fieldsHtml = (t.code === "water" && sewageObj)
       ? `
-        <div class="grid-3">
+        <div class="grid-water-ref">
           <div>
-            <label>Вода тариф (грн)</label>
+            <label>Вода (грн)</label>
             <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}">
           </div>
           <div>
-            <label>Водовідвед. (грн)</label>
+            <label>Стоки (грн)</label>
             <input type="number" step="any" id="t_rate_${sewageIdx}" value="${sewageObj.rate}">
           </div>
           <div>
