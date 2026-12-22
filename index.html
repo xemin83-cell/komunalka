@@ -544,6 +544,18 @@
   .tariff-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--text); display: flex; align-items: center; gap: 6px; }
   .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
   .acc-wrap { display: flex; gap: 6px; }
+  .tariff-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .btn-portal {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    text-decoration: none; background: #ffffff; color: #0f172a;
+    border: 1.5px solid #94a3b8; cursor: pointer;
+  }
+  .btn-portal:active { background: #e2e8f0; }
+  .btn-portal-edit {
+    background: #f8fafc; color: #475569; border-style: dashed;
+  }
+
 
   .month-card {
     border-left: 5px solid var(--primary);
@@ -970,12 +982,12 @@ const DEFAULT_DATA = {
     owner: "ДРИЩАН Наталія Іванівна"
   },
   tariffs: [
-    { code: "light", name: "⚡ Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)" },
-    { code: "gas", name: "🔥 Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)" },
-    { code: "dist", name: "Розподіл (доставка) газу", style: "srv-dist", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж" },
-    { code: "water", name: "💧 Холодна вода (водопостачання)", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)" },
-    { code: "sewage", name: "Водовідведення (фікс. платіж)", style: "srv-water", rate: 36.58, account: "4198", hint: "Фіксована складова до води" },
-    { code: "garbage", name: "Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж" }
+    { code: "light", name: "⚡ Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)", url: "https://my.soe.com.ua/" },
+    { code: "gas", name: "🔥 Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)", url: "https://my.gas.ua/" },
+    { code: "dist", name: "Розподіл (доставка) газу", style: "srv-dist", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж", url: "" },
+    { code: "water", name: "💧 Холодна вода (водопостачання)", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)", url: "https://vodokanal.cv.ua/" },
+    { code: "sewage", name: "Водовідведення (фікс. платіж)", style: "srv-water", rate: 36.58, account: "4198", hint: "Фіксована складова до води", url: "" },
+    { code: "garbage", name: "Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж", url: "" }
   ],
   months: [],
   pendingSync: false,
@@ -1283,6 +1295,11 @@ function renderTariffs() {
     const cls = t.style || styleMap[t.code] || "srv-light";
     const cleanName = t.name.replace(/^[\s⚡🔥🚚💧🗑️]+/, "");
     const icoHtml = iconMap[t.code] || "";
+    const safeUrl = (t.url || "").trim();
+    const isValidHttp = /^https?:\/\//i.test(safeUrl);
+    const linkBtn = isValidHttp
+      ? `<a class="btn-portal" href="${safeUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">🔗 Подати показники</a>`
+      : `<span class="tariff-sub" style="margin:0;align-self:center;">Посилання не задано</span>`;
     return `
       <div class="srv-card ${cls}">
         <div class="tariff-head"><span>${icoHtml}</span><span>${cleanName}</span></div>
@@ -1300,6 +1317,10 @@ function renderTariffs() {
             </div>
           </div>
         </div>
+        <div class="tariff-actions">
+          ${linkBtn}
+          <button type="button" class="btn-portal btn-portal-edit" onclick="editPortalUrl(${idx})">✏️ Посилання</button>
+        </div>
       </div>
     `;
   }).join("");
@@ -1313,6 +1334,24 @@ function saveTariffs() {
   saveLocal();
   pushToCloud(false);
   showToast("Тарифи та рахунки оновлено");
+}
+
+function editPortalUrl(idx) {
+  const t = appData.tariffs[idx];
+  if (!t) return;
+  const current = t.url || "";
+  const next = prompt("Введіть посилання на кабінет або бот для " + t.name + ":", current);
+  if (next === null) return;
+  const trimmed = next.trim();
+  if (trimmed && !/^https?:\/\//i.test(trimmed)) {
+    showToast("Посилання має починатися з https://");
+    return;
+  }
+  t.url = trimmed;
+  saveLocal();
+  renderTariffs();
+  pushToCloud(false);
+  showToast(trimmed ? "Посилання збережено" : "Посилання видалено");
 }
 
 function getRate(code) {
