@@ -1,29 +1,29 @@
 {
-  "name": "Комунальні послуги",
-  "short_name": "Комуналка",
+  "name": "ДіМій — Комунальні послуги",
+  "short_name": "ДіМій",
   "description": "Облік показників лічильників та розрахунок комунальних послуг",
   "id": "/komunalka/",
   "start_url": "/komunalka/index.html",
   "scope": "/komunalka/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f5f9",
-  "theme_color": "#1e3a8a",
+  "background_color": "#0b1517",
+  "theme_color": "#0b1517",
   "icons": [
     {
-      "src": "/komunalka/icon-192.png",
+      "src": "/komunalka/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/komunalka/icon-512.png",
+      "src": "/komunalka/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/komunalka/icon-512.png",
+      "src": "/komunalka/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
