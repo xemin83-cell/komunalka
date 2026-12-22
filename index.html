@@ -1323,26 +1323,7 @@ function recalcMonthItem(m) {
 }
 
 function getEffectiveRateForMonth(code, monthName) {
-  const targetOrd = monthOrderIdx(monthName);
-  const sorted = [...appData.months].sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
-  const fieldMap = {
-    light: "lightTariff",
-    gas: "gasTariff",
-    dist: "distTariff",
-    water: "waterTariff",
-    sewage: "sewageTariff",
-    garbage: "garbageTariff"
-  };
-  const field = fieldMap[code];
-  if (!field) return getRate(code);
-  for (let i = sorted.length - 1; i >= 0; i--) {
-    if (monthOrderIdx(sorted[i].name) < targetOrd) {
-      const val = sorted[i][field];
-      if (val !== undefined && val !== null && val !== "") {
-        return Number(val);
-      }
-    }
-  }
+  // Для незбережених місяців завжди беремо актуальний тариф із «Довідника»
   return getRate(code);
 }
 
@@ -1413,14 +1394,28 @@ async function pushToCloud(manual = false, deletedMonth = "") {
       tariffs: appData.tariffs,
       months: appData.months
     });
-    await fetch(SCRIPT_URL, {
+    const res = await fetch(SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: payload,
       signal: controller.signal
     });
     clearTimeout(timer);
+    if (!res.ok) {
+      throw new Error("HTTP " + res.status);
+    }
+    let serverOk = true;
+    try {
+      const result = await res.json();
+      if (result && (result.status === "error" || result.ok === false)) {
+        serverOk = false;
+      }
+    } catch (_) {
+      // Якщо Apps Script повернув текст замість JSON, але статус 200 OK — вважаємо успіхом
+    }
+    if (!serverOk) {
+      throw new Error("Server returned error status");
+    }
     appData.pendingSync = false;
     setSyncStatus("online", "Збережено", true);
     if (manual) showToast("Успішно збережено в Google Таблицю!");
@@ -2215,7 +2210,7 @@ if ("serviceWorker" in navigator) {
 
 if (navigator.onLine) {
   if (appData.pendingSync) pushToCloud(false);
-  else pullFromCloud(true);
+  else setSyncStatus("online", "Онлайн");
 } else {
   setSyncStatus("offline", "Офлайн режим");
 }
