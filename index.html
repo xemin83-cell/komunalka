@@ -1,400 +1,591 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1e3a8a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Комунальні послуги</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon.png.jpg">
-<style>
-  :root {
-    --primary: #1e3a8a;
-    --primary-light: #3b82f6;
-    --teal: #0d9488;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ДіМій — Комунальні послуги</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.png.jpg" />
+  <link rel="apple-touch-icon" href="./icon.png.jpg" />
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0b1619;
+      --card: #122227;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e353d;
+      --primary: #2dd4bf;
+      --primary-hover: #14b8a6;
+      --warn-bg: #451a03;
+      --warn-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 80px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .sync-badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    body.dark .sync-badge { background: #14332d; color: #6ee7b7; border: 1px solid #1f4e45; }
+    .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 12px 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    h3 { margin: 0 0 8px 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .id-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #2dd4bf;
+      flex-shrink: 0;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+    input[readonly] { opacity: 0.7; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #0b1619;
+      margin-bottom: 8px;
+    }
+    body:not(.dark) .btn { color: #ffffff; }
+    .btn:active { transform: scale(0.99); }
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    body:not(.dark) .btn-secondary { color: var(--text); }
+    .btn-success { background: var(--success); color: #fff !important; }
+    .btn-danger { background: var(--danger); color: #fff !important; }
+    .btn-sm { padding: 7px 10px; font-size: 13px; width: auto; margin: 0; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 8px;
+      font-size: 14px;
+      border-left: 3px solid var(--primary);
+    }
+    .stat-row.light { border-left-color: #eab308; }
+    .stat-row.gas { border-left-color: #f97316; }
+    .stat-row.dist { border-left-color: #a855f7; }
+    .stat-row.water { border-left-color: #06b6d4; }
+    .stat-row.garbage { border-left-color: #22c55e; }
+    .total-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .total-amount { font-size: 24px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .sub-sum {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .sub-sum strong { color: var(--text); font-size: 14px; }
+    .warn {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .warn.show { display: block; }
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--bg);
+    }
+    .tariff-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+    .tariff-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
+    .tariff-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 6px 0;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 20px; }
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      max-width: 90%;
+      text-align: center;
+    }
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: space-between;
+      background: var(--bg);
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body class="dark">
 
-  input[type="number"],
-  .calc-box strong,
-  .stat-row strong,
-  .stat-pct,
-  .total-banner .val,
-  .sum-chip,
-  .month-info strong,
-  .sync-time {
-    font-variant-numeric: tabular-nums;
-  }
+<header>
+  <div class="brand">
+    <img src="./icon.png.jpg" alt="Ярлик" onerror="this.style.display='none'" />
+    <span>ДіМій</span>
+  </div>
+  <div class="header-actions">
+    <span id="syncStatus" class="sync-badge"><span class="sync-dot"></span><span id="syncStatusText">Онлайн</span></span>
+    <button class="icon-btn" id="themeBtn" title="Тема">☀️</button>
+  </div>
+</header>
 
-  header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
-    color: #fff;
-    padding: 12px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  header h1 {
-    font-size: 18px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .header-app-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    object-fit: cover;
-    background: #ffffff;
-    flex-shrink: 0;
-  }
-  .sync-badge {
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 14px;
-    background: rgba(255,255,255,0.2);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    text-align: right;
-    line-height: 1.2;
-    transition: background 0.15s ease;
-  }
-  .sync-badge.is-offline {
-    background: rgba(245, 158, 11, 0.35);
-    border: 1px solid rgba(254, 243, 199, 0.5);
-  }
-  .sync-badge:active { background: rgba(255,255,255,0.32); }
-  .sync-badge-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-  .sync-time {
-    font-size: 9.5px;
-    opacity: 0.85;
-    font-weight: 400;
-  }
-  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
-  .sync-dot.offline { background: var(--warning); }
-  .sync-dot.syncing { background: #38bdf8; animation: pulse 1s infinite; }
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+<div class="container">
 
-  .container { max-width: 600px; margin: 0 auto; padding: 12px; }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
+  <!-- СТОРІНКА 1: ТИТУЛКА -->
+  <div id="page-title" class="page active">
+    <div class="card">
+      <h2>
+        <span class="id-badge" aria-hidden="true">
+          <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="1" width="22" height="16" rx="2.5"></rect>
+            <circle cx="7.5" cy="7.5" r="2.2"></circle>
+            <path d="M4.2 13.5c.6-1.8 2-2.6 3.3-2.6s2.7.8 3.3 2.6"></path>
+            <line x1="14" y1="6.5" x2="19.5" y2="6.5"></line>
+            <line x1="14" y1="10" x2="19.5" y2="10"></line>
+            <line x1="14" y1="13.5" x2="17.5" y2="13.5"></line>
+          </svg>
+        </span>
+        <span>Дані споживача</span>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <label>Розрахунковий рік</label>
+          <input type="number" id="profYear" value="2027" />
+        </div>
+        <div>
+          <label>ПІБ власника рахунку</label>
+          <input type="text" id="profOwner" placeholder="ПІБ власника" />
+        </div>
+      </div>
+      <div>
+        <label>Адреса об'єкта</label>
+        <input type="text" id="profAddress" placeholder="Адреса" />
+      </div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-secondary" onclick="saveProfile()">💾 Зберегти дані споживача</button>
+      </div>
+    </div>
 
-  .card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    border: 1px solid #e2e8f0;
-  }
-  .card.is-editing {
-    border: 1.5px solid #3b82f6;
-    border-top: 5px solid #f59e0b;
-    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
-  }
-  .card.is-locked {
-    border-color: #94a3b8;
-    background: #f8fafc;
-  }
-  .card.is-locked input:disabled,
-  .card.is-locked select:disabled:not(#mName) {
-    background: #e2e8f0;
-    color: #0f172a;
-    -webkit-text-fill-color: #0f172a;
-    border-color: #94a3b8;
-    opacity: 1;
-    cursor: not-allowed;
-  }
-  .lock-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #334155;
-    background: #e2e8f0;
-    border-radius: 10px;
-    padding: 3px 8px;
-  }
-  .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e2e8f0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
+    <div class="card">
+      <h2>📊 Статистика за рік (<span id="statYearLabel">2027</span>)</h2>
+      <div class="stat-row light">
+        <span>⚡ Електроенергія <small id="pctLight" style="color:var(--muted)">0%</small></span>
+        <strong id="statLight">0 кВт·год / 0.00 грн</strong>
+      </div>
+      <div class="stat-row gas">
+        <span>🔥 Природний газ <small id="pctGas" style="color:var(--muted)">0%</small></span>
+        <strong id="statGas">0 м³ / 0.00 грн</strong>
+      </div>
+      <div class="stat-row dist">
+        <span>🚚 Розподіл газу <small id="pctDist" style="color:var(--muted)">0%</small></span>
+        <strong id="statDist">0.00 грн</strong>
+      </div>
+      <div class="stat-row water">
+        <span>💧 Вода та стоки <small id="pctWater" style="color:var(--muted)">0%</small></span>
+        <strong id="statWater">0 м³ / 0.00 грн</strong>
+      </div>
+      <div class="stat-row garbage">
+        <span>🗑️ Вивіз сміття <small id="pctGarbage" style="color:var(--muted)">0%</small></span>
+        <strong id="statGarbage">0.00 грн</strong>
+      </div>
+      <div class="total-box">
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">РАЗОМ СПЛАЧЕНО ЗА РІК</div>
+        <div class="total-amount" id="statTotalYear">0.00 грн</div>
+        <div style="font-size:12px;color:var(--muted);" id="statAvgMonth">В середньому: 0.00 грн / міс</div>
+      </div>
+    </div>
 
-  .consumer-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(145deg, #eff6ff 0%, #ecfdf5 100%);
-    border: 1.5px solid #93c5fd;
-    border-top: none;
-    padding-top: 18px;
-    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
-  }
-  .consumer-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #10b981 100%);
-  }
-  .consumer-card .card-title {
-    color: #1e3a8a;
-    border-bottom-color: #bfdbfe;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-  .consumer-card-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    object-fit: cover;
-    background: #ffffff;
-    border: 1px solid #93c5fd;
-    flex-shrink: 0;
-  }
-  .consumer-card label {
-    color: #0f766e;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .consumer-card input {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1.5px solid #93c5fd;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #0f172a;
-  }
-  .consumer-card input:focus {
-    border-color: #0d9488;
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
-  }
+    <div class="card">
+      <h2>☁ Синхронізація та копії</h2>
+      <h3>☁ ХМАРА GOOGLE</h3>
+      <div class="grid-2">
+        <button class="btn btn-secondary" onclick="loadFromCloud()">📥 Завантажити з Google Диску</button>
+        <button class="btn" onclick="syncToCloud('sync', '')">📤 Відправити в Google Таблицю</button>
+      </div>
+      <h3 style="margin-top:10px;">📁 ЛОКАЛЬНІ ФАЙЛИ</h3>
+      <div class="grid-2">
+        <button class="btn btn-secondary" onclick="exportJSON()">💾 Файл копії .json</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 Відновити з файлу</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+    </div>
+  </div>
 
-  .stat-row {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 9px 11px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    font-size: 13.5px;
-    border-left: 4px solid var(--primary);
-  }
-  .stat-row-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-  }
-  .stat-row strong {
-    color: var(--text);
-    text-align: right;
-    font-size: 13px;
-  }
-  .stat-bar-track {
-    width: 100%;
-    height: 6px;
-    border-radius: 99px;
-    background: rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-  .stat-bar-fill {
-    height: 100%;
-    border-radius: 99px;
-    width: 0%;
-    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .bar-light { background: linear-gradient(90deg, #eab308, #facc15); }
-  .bar-gas { background: linear-gradient(90deg, #ea580c, #fb923c); }
-  .bar-dist { background: linear-gradient(90deg, #9333ea, #c084fc); }
-  .bar-water { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-  .bar-garbage { background: linear-gradient(90deg, #16a34a, #4ade80); }
-  .stat-pct {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-left: 4px;
-  }
+  <!-- СТОРІНКА 2: ПЛАТІЖКИ -->
+  <div id="page-bills" class="page">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">📅 Розрахунковий місяць</h2>
+        <button class="btn btn-secondary btn-sm" id="lockBtn" onclick="toggleLock()">🔓 Редагування</button>
+      </div>
+      <select id="monthSelect" onchange="onSelectMonth()">
+        <option value="Січень">Січень</option>
+        <option value="Лютий">Лютий</option>
+        <option value="Березень">Березень</option>
+        <option value="Квітень">Квітень</option>
+        <option value="Травень">Травень</option>
+        <option value="Червень">Червень</option>
+        <option value="Липень">Липень</option>
+        <option value="Серпень">Серпень</option>
+        <option value="Вересень">Вересень</option>
+        <option value="Жовтень">Жовтень</option>
+        <option value="Листопад">Листопад</option>
+        <option value="Грудень">Грудень</option>
+      </select>
+    </div>
 
-  .sync-card {
-    position: relative;
-    overflow: hidden;
-    background: #f4f7fb;
-    border: 1.5px solid #cbd5e1;
-    border-top: none;
-    border-radius: 14px;
-    padding: 18px 14px 16px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-  }
-  .sync-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 45%, #0d9488 100%);
-  }
-  .sync-card-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0f172a;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #cbd5e1;
-  }
-  .sync-section-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #64748b;
-    margin-bottom: 10px;
-  }
-  .btn-cloud-primary {
-    width: 100%;
-    padding: 12px 14px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #1e3a8a 0%, #0d9488 100%);
-    color: #ffffff;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    margin-bottom: 10px;
-    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.22);
-    transition: transform 0.12s ease, opacity 0.15s ease;
-  }
-  .btn-cloud-primary:active:not(:disabled) { transform: scale(0.985); opacity: 0.94; }
-  .btn-cloud-primary:disabled,
-  .btn-cloud-outline:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-  }
-  .btn-cloud-primary .btn-main {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .btn-cloud-primary .btn-sub {
-    font-size: 12px;
-    font-weight: 400;
-    opacity: 0.9;
-  }
+    <!-- Електроенергія -->
+    <div class="card">
+      <h2>⚡ Електроенергія</h2>
+      <div class="grid-2">
+        <div>
+          <label>Попередні (кВт·год)</label>
+          <input type="number" step="any" id="lightPrev" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Поточні (кВт·год)</label>
+          <input type="number" step="any" id="lightCurr" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div id="warnLight" class="warn">⚠ Поточні показники менші за попередні — перевірте цифру!</div>
+      <div class="grid-2">
+        <div>
+          <label>Тариф (грн)</label>
+          <input type="number" step="any" id="lightTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Інше (грн)</label>
+          <input type="number" step="any" id="lightOther" value="0" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div class="sub-sum">
+        <span>Спожито: <strong id="lightUsedOut">0</strong> кВт·год</span>
+        <strong id="lightSumOut">0.00 грн</strong>
+      </div>
+    </div>
 
-  .btn-cloud-outline {
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid #0d9488;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #0f172a;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    margin-bottom: 14px;
-    transition: transform 0.12s ease, background 0.15s ease;
-  }
-  .btn-cloud-outline:active:not(:disabled) { transform: scale(0.985); background: #f0fdfa; }
-  .btn-cloud-outline .btn-main {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .btn-cloud-outline .btn-sub {
-    font-size: 12px;
-    font-weight: 500;
-    color: #64748b;
-  }
+    <!-- Газ -->
+    <div class="card">
+      <h2>🔥 Природний газ (постачання)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Попередні (м³)</label>
+          <input type="number" step="any" id="gasPrev" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Поточні (м³)</label>
+          <input type="number" step="any" id="gasCurr" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div id="warnGas" class="warn">⚠ Поточні показники менші за попередні — перевірте цифру!</div>
+      <div class="grid-2">
+        <div>
+          <label>Тариф (грн)</label>
+          <input type="number" step="any" id="gasTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Інше (грн)</label>
+          <input type="number" step="any" id="gasOther" value="0" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div class="sub-sum">
+        <span>Спожито: <strong id="gasUsedOut">0</strong> м³</span>
+        <strong id="gasSumOut">0.00 грн</strong>
+      </div>
+    </div>
 
-  .sync-divider {
-    border: none;
-    border-top: 1px dashed #cbd5e1;
-    margin: 4px 0 12px;
-  }
+    <!-- Розподіл газу -->
+    <div class="card">
+      <h2>🚚 Розподіл (доставка) газу</h2>
+      <div class="grid-2">
+        <div>
+          <label>Фікс. платіж (грн)</label>
+          <input type="number" step="any" id="distTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Інше (грн)</label>
+          <input type="number" step="any" id="distOther" value="0" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div class="sub-sum">
+        <span>До сплати:</span>
+        <strong id="distSumOut">0.00 грн</strong>
+      </div>
+    </div>
 
-  .local-tiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .local-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px 6px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: transform 0.12s ease;
-    min-height: 92px;
-  }
-  .local-tile:active { transform: scale(0.97); }
-  .local-tile .tile-ico { font-size: 22px; margin-bottom: 6px; line-height: 1; }
-  .local-tile .tile-title { font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.25; }
-  .local-tile .tile-sub { font-size: 11px; color: #475569; margin-top: 3px; line-height: 1.2; }
+    <!-- Вода і стоки -->
+    <div class="card">
+      <h2>💧 Холодна вода та водовідведення</h2>
+      <div class="grid-2">
+        <div>
+          <label>Попередні (м³)</label>
+          <input type="number" step="any" id="waterPrev" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Поточні (м³)</label>
+          <input type="number" step="any" id="waterCurr" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div id="warnWater" class="warn">⚠ Поточні показники менші за попередні — перевірте цифру!</div>
+      <div class="grid-3">
+        <div>
+          <label>Вода тариф</label>
+          <input type="number" step="any" id="waterTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Стоки фікс.</label>
+          <input type="number" step="any" id="sewageTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Інше (грн)</label>
+          <input type="number" step="any" id="waterOther" value="0" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div class="sub-sum">
+        <span>Спожито: <strong id="waterUsedOut">0</strong> м³</span>
+        <strong id="waterSumOut">0.00 грн</strong>
+      </div>
+    </div>
 
-  .tile-excel { background: #ecfdf5; border: 1.5px solid #34d399; }
-  .tile-backup { background: #eff6ff; border: 1.5px solid #60a5fa; }
-  .tile-restore { background: #fef9c3; border: 1.5px solid #fbbf24; }
+    <!-- Сміття -->
+    <div class="card">
+      <h2>🗑️ Вивіз побутових відходів (сміття)</h2>
+      <div class="grid-2">
+        <div>
+          <label>Фікс. платіж (грн)</label>
+          <input type="number" step="any" id="garbageTariff" oninput="recalcForm()" />
+        </div>
+        <div>
+          <label>Інше (грн)</label>
+          <input type="number" step="any" id="garbageOther" value="0" oninput="recalcForm()" />
+        </div>
+      </div>
+      <div class="sub-sum">
+        <span>До сплати:</span>
+        <strong id="garbageSumOut">0.00 грн</strong>
+      </div>
+    </div>
+
+    <!-- Підсумок місяця -->
+    <div class="card">
+      <div class="pill-strip">
+        <span>⚡ <span id="pillLight">0.00</span></span>
+        <span>🔥 <span id="pillGas">0.00</span></span>
+        <span>Розп. <span id="pillDist">0.00</span></span>
+        <span>💧 <span id="pillWater">0.00</span></span>
+        <span>Сміття <span id="pillGarbage">0.00</span></span>
+      </div>
+      <div class="total-box" style="margin-top:0;margin-bottom:10px;">
+        <div style="font-size:12px;color:var(--muted);font-weight:700;">ВСЬОГО ДО СПЛАТИ ЗА МІСЯЦЬ</div>
+        <div class="total-amount" id="monthTotalOut">0.00 грн</div>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-success" onclick="saveCurrentMonth()">💾 Зберегти місяць</button>
+        <button class="btn btn-secondary" onclick="nextMonth()">➕ Наступний місяць</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📅 Збережені місяці</h2>
+      <div id="savedMonthsList"></div>
+    </div>
+  </div>
+
+  <!-- СТОРІНКА 3: ДОВІДНИК -->
+  <div id="page-guide" class="page">
+    <div class="card">
+      <h2>📖 Особові рахунки та тарифи</h2>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;">
+        Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
+      </p>
+      <div id="tariffsContainer"></div>
+      <button class="btn btn-success" onclick="saveTariffs()">✅ Зберегти тарифи та О/Р</button>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-title" onclick="switchPage('title')">
+    <span class="nav-icon">🏠</span>
+    <span>Титулка</span>
+  </button>
+  <button class="nav-item" id="nav-bills" onclick="switchPage('bills')">
+    <span class="nav-icon">🧾</span>
+    <span>Платіжки</span>
+  </button>
+  <button class="nav-item" id="nav-guide" onclick="switchPage('guide')">
+    <span class="nav-icon">📖</span>
+    <span>Довідник</span>
+  </button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script #fbbf24; }
 
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
