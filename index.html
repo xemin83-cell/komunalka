@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>ДіМій — Комунальні послуги</title>
+<title>ДіМій</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png.jpg">
 <style>
@@ -64,6 +64,25 @@
     object-fit: cover;
     background: #ffffff;
     flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+    line-height: 1;
+  }
+  .brand-accent {
+    background: linear-gradient(90deg, #99f6e4 0%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  body.theme-dark .brand-accent {
+    background: linear-gradient(90deg, #22d3ee 0%, #5eead4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .sync-badge {
     font-size: 11px;
@@ -176,8 +195,6 @@
   }
   .consumer-card .card-title {
     color: #1e3a8a;
-    font-size: 17px;
-    font-weight: 800;
     border-bottom-color: #bfdbfe;
     display: flex;
     align-items: center;
@@ -188,11 +205,6 @@
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-  .consumer-title-left .id-badge svg {
-    width: 21px;
-    height: 16px;
-    flex-shrink: 0;
   }
   .card-edit-btn {
     background: rgba(255, 255, 255, 0.88);
@@ -460,7 +472,6 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    align-items: stretch;
   }
   .local-tile {
     display: flex;
@@ -468,50 +479,20 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 14px 6px;
-    border-radius: 12px;
+    padding: 12px 6px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-    min-height: 114px;
-    width: 100%;
-    border-width: 1.5px;
-    border-style: solid;
+    transition: transform 0.12s ease;
+    min-height: 92px;
   }
   .local-tile:active { transform: scale(0.97); }
-  .local-tile .tile-ico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-    line-height: 1;
-  }
-  .local-tile .tile-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #0f172a;
-    line-height: 1.2;
-  }
-  .local-tile .tile-sub {
-    font-size: 11px;
-    color: #475569;
-    margin-top: 3px;
-    line-height: 1.2;
-  }
-  .tile-excel {
-    background: #ecfdf5;
-    border-color: #10b981;
-    color: #10b981;
-  }
-  .tile-backup {
-    background: #eff6ff;
-    border-color: #38bdf8;
-    color: #38bdf8;
-  }
-  .tile-restore {
-    background: #fef9c3;
-    border-color: #f59e0b;
-    color: #f59e0b;
-  }
+  .local-tile .tile-ico { font-size: 22px; margin-bottom: 6px; line-height: 1; }
+  .local-tile .tile-title { font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.25; }
+  .local-tile .tile-sub { font-size: 11px; color: #475569; margin-top: 3px; line-height: 1.2; }
+
+  .tile-excel { background: #ecfdf5; border: 1.5px solid #34d399; }
+  .tile-backup { background: #eff6ff; border: 1.5px solid #60a5fa; }
+  .tile-restore { background: #fef9c3; border: 1.5px solid #fbbf24; }
 
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
@@ -520,108 +501,29 @@
   .srv-water { background: #f0f9ff; border-left-color: #0ea5e9; }
   .srv-garbage { background: #f0fdf4; border-left-color: #22c55e; }
 
-
-  /* Оновлений стиль «Розрахунок за місяць» */
-  .month-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #1e3a8a;
-    font-size: 17px;
-    font-weight: 800;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1.5px solid #cbd5e1;
-  }
-  .month-card-header svg {
-    width: 21px;
-    height: 21px;
-    flex-shrink: 0;
-  }
-  #tab-ref .card-title {
-    justify-content: center;
-    font-size: 17px;
-    font-weight: 800;
-  }
   .month-select-box {
-    position: relative;
-    background: #f8fafc;
+    background: #e2e8f0;
     border: 1.5px solid #94a3b8;
-    border-left: 5px solid #0d9488;
-    border-radius: 12px;
-    padding: 14px 14px;
+    border-left: 5px solid #475569;
+    border-radius: 10px;
+    padding: 10px 12px;
     margin-bottom: 12px;
   }
-  .month-select-box .month-select-wrap {
-    position: relative;
-    width: 100%;
+  .month-select-box label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
   }
   .month-select-box select {
-    appearance: none;
-    -webkit-appearance: none;
-    background: #ffffff;
+    background: #f8fafc;
     border: 1.5px solid #64748b;
-    border-radius: 10px;
-    padding: 12px 40px 12px 14px;
     font-weight: 800;
-    font-size: 19px;
+    font-size: 16px;
     color: #0f172a;
     text-align: center;
     text-align-last: center;
-    cursor: pointer;
-  }
-  .month-select-chevron {
-    pointer-events: none;
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #475569;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  /* Секція «ЗБЕРЕЖЕНІ МІСЯЦІ» у стилі «ЛОКАЛЬНІ ФАЙЛИ» */
-  .saved-months-header {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 16px 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #cbd5e1;
-    color: #64748b;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-  }
-  .saved-months-header svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-  }
-
-  body.theme-dark .month-card-header {
-    color: #67e8f9;
-    border-bottom-color: #38434f;
-  }
-  body.theme-dark .month-select-box {
-    background: #1b222a;
-    border-color: #3d4854;
-    border-left-color: #14b8a6;
-  }
-  body.theme-dark .month-select-box select {
-    background: #151b21;
-    color: #f1f5f9;
-    border-color: #465361;
-  }
-  body.theme-dark .month-select-chevron {
-    color: #9aa7b4;
-  }
-  body.theme-dark .saved-months-header {
-    color: #9aa7b4;
-    border-bottom-color: #38434f;
   }
 
   input.input-error {
@@ -728,21 +630,7 @@
   }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  }
-  .btn-success:active:not(:disabled) {
-    transform: scale(0.985);
-    filter: brightness(0.96);
-  }
-  body.theme-dark .btn-success {
-    background: linear-gradient(135deg, #047857 0%, #059669 100%);
-    color: #ecfdf5;
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
-  }
+  .btn-success { background: var(--success); color: #fff; }
   .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
   .btn-danger {
     background: transparent;
@@ -857,23 +745,6 @@
     height: 3px;
     border-radius: 0 0 3px 3px;
     background: linear-gradient(90deg, #1e3a8a, #0d9488);
-  }
-  nav button .ico {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  nav button.active .ico::after {
-    content: "";
-    position: absolute;
-    top: -2px;
-    right: -4px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #f59e0b;
-    box-shadow: 0 0 0 2px #eff6ff;
   }
   nav button span.ico { font-size: 19px; line-height: 1.1; }
 
@@ -1048,23 +919,11 @@
   body.theme-dark .btn-cloud-outline .btn-main {
     color: #e6edf3;
   }
-  body.theme-dark .tile-excel {
-    background: #132822;
-    border-color: #10b981;
-    color: #34d399;
-  }
-  body.theme-dark .tile-backup {
-    background: #132433;
-    border-color: #38bdf8;
-    color: #38bdf8;
-  }
-  body.theme-dark .tile-restore {
-    background: #282112;
-    border-color: #f59e0b;
-    color: #fbbf24;
-  }
-  body.theme-dark .local-tile .tile-title { color: #f1f5f9; }
-  body.theme-dark .local-tile .tile-sub { color: #94a3b8; }
+  body.theme-dark .local-tile .tile-title { color: #e6edf3; }
+  body.theme-dark .local-tile .tile-sub { color: #9aa7b4; }
+  body.theme-dark .tile-excel { background: #1f2e29; border-color: #10b981; }
+  body.theme-dark .tile-backup { background: #202b36; border-color: #38bdf8; }
+  body.theme-dark .tile-restore { background: #2e2a20; border-color: #f59e0b; }
   body.theme-dark .btn-copy {
     background: #334155;
     color: #e2e8f0;
@@ -1109,16 +968,9 @@
     color: #9aa7b4;
   }
   body.theme-dark nav button.active {
-    background: #1e353d;
-    color: #38bdf8;
-    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
-  }
-  body.theme-dark nav button.active::before {
-    background: #22d3ee;
-  }
-  body.theme-dark nav button.active .ico::after {
-    background: #fb923c;
-    box-shadow: 0 0 0 2px #1e353d;
+    background: #1e2f36;
+    color: #67e8f9;
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.28);
   }
   body.theme-dark .sum-chip {
     background: #1c2229;
@@ -1148,7 +1000,7 @@
   <h1>
     <img src="./icon.png.jpg" alt="Ярлик" class="header-app-icon" onerror="this.style.display='none'">
     <span class="app-brand-name" style="display: inline-flex; align-items: baseline; gap: 0.045em; font-weight: 800; letter-spacing: -0.02em;">
-      <span style="color: #ffffff;">Д</span><span style="position: relative; display: inline-block; color: #ffffff;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#2dd4bf"/></svg></span><span style="color: #2dd4bf;">М</span><span style="position: relative; display: inline-block; color: #2dd4bf;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5.4 0.5C5.7 2.4 4.4 3.6 4.1 4.9C5.1 4.5 5.8 3.8 6.1 2.9C7.5 4.4 8.8 6.1 8.8 8.3C8.8 10.7 7.2 12.5 5 12.5C2.8 12.5 1.2 10.8 1.2 8.5C1.2 6.8 2.1 5.3 3.4 4.1C3.4 5.5 3.9 6.1 4.3 6.5C4.7 4.5 4.2 2.2 5.4 0.5Z" fill="#fbbf24"/></svg></span><span style="color: #2dd4bf;">й</span>
+      <span style="color: #ffffff;">Д</span><span style="position: relative; display: inline-block; color: #ffffff;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#2dd4bf"/></svg></span><span style="color: #2dd4bf;">М</span><span style="position: relative; display: inline-block; color: #2dd4bf;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5.2 0.5C6.8 3.2 9 5.8 9 8.3C9 10.7 7.2 12.5 5 12.5C2.8 12.5 1 10.7 1 8.3C1 5.7 3.4 3.2 5.2 0.5Z" fill="#fbbf24"/><path d="M5.1 5.8C5.9 7.1 6.8 8.2 6.8 9.4C6.8 10.5 6 11.2 5 11.2C4 11.2 3.2 10.5 3.2 9.4C3.2 8.2 4.2 7.1 5.1 5.8Z" fill="#fef08a" opacity="0.9"/></svg></span><span style="color: #2dd4bf;">й</span>
     </span>
   </h1>
   <div class="header-right">
@@ -1278,47 +1130,25 @@
       <hr class="sync-divider">
 
       <div class="sync-section-label">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-        </svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         <span>ЛОКАЛЬНІ ФАЙЛИ</span>
       </div>
 
       <div class="local-tiles">
         <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="9" y1="17" x2="9" y2="13"/>
-              <line x1="12" y1="17" x2="12" y2="11"/>
-              <line x1="15" y1="17" x2="15" y2="14"/>
-            </svg>
-          </span>
+          <span class="tile-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="17" x2="8" y2="13"/><line x1="12" y1="17" x2="12" y2="11"/><line x1="16" y1="17" x2="16" y2="14"/></svg></span>
           <span class="tile-title">Експорт Excel</span>
           <span class="tile-sub">.csv</span>
         </button>
 
         <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-              <polyline points="17 21 17 13 7 13 7 21"/>
-              <polyline points="7 3 7 8 15 8"/>
-            </svg>
-          </span>
+          <span class="tile-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
           <span class="tile-title">Файл копії</span>
           <span class="tile-sub">.json</span>
         </button>
 
         <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-              <line x1="12" y1="17" x2="12" y2="11"/>
-              <polyline points="9 14 12 11 15 14"/>
-            </svg>
-          </span>
+          <span class="tile-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 17v-6"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/></svg></span>
           <span class="tile-title">Відновити з файлу</span>
           <span class="tile-sub">з резервної копії</span>
         </button>
@@ -1330,22 +1160,18 @@
   <!-- ВКЛАДКА 2: ПЛАТІЖКИ (МІСЯЦІ) -->
   <div id="tab-months" class="tab-content">
     <div id="monthFormCard" class="card">
-      <div class="month-card-header">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="3"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <span id="formHeaderTitle">Розрахунок за місяць</span>
-        <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
-        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
+      <div class="card-title">
+        <span id="formHeaderTitle">➕ Додати розрахунок за місяць</span>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
+          <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
+        </div>
       </div>
       <input type="hidden" id="editIndex" value="-1">
 
       <div class="month-select-box">
-        <div class="month-select-wrap">
-          <select id="mName" aria-label="Вибір місяця">
+        <label>📅 Розрахунковий місяць</label>
+        <select id="mName">
           <option value="Січень">Січень</option>
           <option value="Лютий">Лютий</option>
           <option value="Березень">Березень</option>
@@ -1358,11 +1184,7 @@
           <option value="Жовтень">Жовтень</option>
           <option value="Листопад">Листопад</option>
           <option value="Грудень">Грудень</option>
-          </select>
-          <span class="month-select-chevron" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </div>
+        </select>
       </div>
 
       <div class="srv-card srv-light">
@@ -1454,23 +1276,18 @@
         <div class="val" id="monthTotal">0.00 грн</div>
       </div>
 
-      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.8-5"/></svg><span>Зберегти місяць</span></button>
+      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()">💾 Зберегти місяць</button>
       <button class="btn btn-outline" id="newMonthBtn" style="display:none;" onclick="startNextMonth()">➕ Заповнити наступний місяць</button>
     </div>
 
-    <div class="saved-months-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-      <span>ЗБЕРЕЖЕНІ МІСЯЦІ</span>
-    </div>
+    <div class="card-title" style="margin-top:16px;">📅 Збережені місяці</div>
     <div id="monthsList"></div>
   </div>
 
   <!-- ВКЛАДКА 3: ДОВІДНИК -->
   <div id="tab-ref" class="tab-content">
     <div class="card">
-      <div class="card-title">Особові рахунки та тарифи</div>
+      <div class="card-title">Дані · Особові рахунки та тарифи</div>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
         Натисніть <span style="display:inline-flex;vertical-align:-3px;color:var(--primary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
       </p>
@@ -1541,9 +1358,9 @@ const NAV_ICONS_SVG = {
   ref: '<svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
 };
 const TAB_META = {
-  title: { label: 'Огляд', pageTitle: 'Огляд — ДіМій' },
-  months: { label: 'Платіж', pageTitle: 'Платіж — ДіМій' },
-  ref: { label: 'Дані', pageTitle: 'Дані — ДіМій' }
+  title: { label: 'Огляд', pageTitle: 'ДіМій' },
+  months: { label: 'Платіж', pageTitle: 'ДіМій' },
+  ref: { label: 'Дані', pageTitle: 'ДіМій' }
 };
 
 const DEFAULT_DATA = {
@@ -2182,7 +1999,7 @@ function prepareNewMonthForm() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = "-1";
   document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+  document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
   document.getElementById("cancelEditBtn").style.display = "none";
 
   const last = appData.months[appData.months.length - 1];
@@ -2394,7 +2211,7 @@ function saveMonth() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = String(editIdx);
   document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+  document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + item.name;
   document.getElementById("cancelEditBtn").style.display = "none";
   fillFormWithMonth(item);
   setFormLocked(true, true);
@@ -2409,7 +2226,7 @@ function editMonth(idx) {
   unlockedMonthIndex = idx;
   document.getElementById("editIndex").value = String(idx);
   document.getElementById("monthFormCard").classList.add("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+  document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
   document.getElementById("cancelEditBtn").style.display = "inline-block";
 
   setFormLocked(false, false);
@@ -2575,12 +2392,12 @@ document.getElementById("mName").addEventListener("change", function () {
     fillFormWithMonth(m);
     if (unlockedMonthIndex === idx) {
       document.getElementById("monthFormCard").classList.add("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+      document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
       document.getElementById("cancelEditBtn").style.display = "inline-block";
       setFormLocked(false, false);
     } else {
       document.getElementById("monthFormCard").classList.remove("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+      document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + m.name;
       document.getElementById("cancelEditBtn").style.display = "none";
       setFormLocked(true, true);
     }
@@ -2589,7 +2406,7 @@ document.getElementById("mName").addEventListener("change", function () {
     unlockedMonthIndex = -1;
     document.getElementById("editIndex").value = "-1";
     document.getElementById("monthFormCard").classList.remove("is-editing");
-    document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
+    document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
     document.getElementById("cancelEditBtn").style.display = "none";
 
     const chosenOrd = monthOrderIdx(chosen);
