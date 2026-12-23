@@ -1140,13 +1140,110 @@
     background: #0f172a;
     border: 1px solid #22d3ee;
   }
+
+  /* Візуальні покращення: резервний логотип, підказка блокування, кастомний діалог */
+  .header-app-icon-fallback {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #2dd4bf 0%, #3b82f6 100%);
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
+
+  .lock-hint {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .card.is-locked .lock-hint { display: flex; }
+
+  /* Кастомне модальне вікно підтвердження */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 300;
+  }
+  .modal-backdrop.open { display: flex; animation: tabFadeIn 0.16s ease; }
+  .modal-dialog {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .modal-body {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    white-space: pre-line;
+    margin-bottom: 16px;
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .modal-actions .btn { margin-bottom: 0; padding: 10px 12px; font-size: 14px; }
+  .btn-modal-danger {
+    background: var(--danger);
+    color: #ffffff;
+  }
+
+  /* Приглушені, контрастніші картки сервісів у темній темі */
+  body.theme-dark .srv-light { background: #262722; border-color: #3a3d33; border-left-color: #ca8a04; }
+  body.theme-dark .srv-gas { background: #282321; border-color: #3f3430; border-left-color: #ea580c; }
+  body.theme-dark .srv-dist { background: #25222b; border-color: #3a3445; border-left-color: #9333ea; }
+  body.theme-dark .srv-water { background: #1f272e; border-color: #2f3e4a; border-left-color: #0284c7; }
+  body.theme-dark .srv-garbage { background: #1f2824; border-color: #2f4038; border-left-color: #16a34a; }
+  body.theme-dark .lock-hint {
+    background: #1b2833;
+    border-color: #2e4d63;
+    color: #93c5fd;
+  }
+  body.theme-dark .modal-dialog {
+    background: #232a32;
+    border-color: #3d4854;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+  }
+  body.theme-dark .modal-body { color: #b0bcc8; }
 </style>
 </head>
 <body>
 
 <header>
   <h1>
-    <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon">
+    <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="header-app-icon-fallback" style="display:none;" aria-hidden="true">ДМ</span>
     <span class="app-brand-name" style="display: inline-flex; align-items: baseline; gap: 0.045em; font-weight: 800; letter-spacing: -0.02em;">
       <span style="color: #ffffff;">Д</span><span style="position: relative; display: inline-block; color: #ffffff;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#2dd4bf"/></svg></span><span style="color: #2dd4bf;">М</span><span style="position: relative; display: inline-block; color: #2dd4bf;">ı<svg width="8" height="10" viewBox="0 0 10 13" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -3px; left: 50%; transform: translateX(-50%);"><path d="M5 0.5C5.6 2.8 8.6 5.2 8.6 8.3C8.6 10.6 7 12.5 5 12.5C3 12.5 1.4 10.6 1.4 8.3C1.4 5.2 4.4 2.8 5 0.5Z" fill="#fbbf24"/><path d="M5 5.4C5.4 6.8 6.8 8 6.8 9.6C6.8 10.7 6 11.6 5 11.6C4 11.6 3.2 10.7 3.2 9.6C3.2 8 4.6 6.8 5 5.4Z" fill="#fef3c7"/></svg></span><span style="color: #2dd4bf;">й</span>
     </span>
@@ -1350,6 +1447,7 @@
         <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
       </div>
       <input type="hidden" id="editIndex" value="-1">
+      <div class="lock-hint"><span>ℹ️</span><span>Цей місяць уже збережено. Щоб змінити показники чи тарифи, натисніть <b>«Змінити»</b> у списку нижче.</span></div>
 
       <div class="month-select-box">
         <div class="month-select-wrap">
@@ -1505,7 +1603,54 @@
 
 <div id="toast" class="toast">Повідомлення</div>
 
+
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="modal-dialog">
+    <div id="confirmModalTitle" class="modal-title">Підтвердження</div>
+    <div id="confirmModalBody" class="modal-body"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="confirmModalCancel">Скасувати</button>
+      <button type="button" class="btn btn-modal-danger" id="confirmModalOk">Підтвердити</button>
+    </div>
+  </div>
+</div>
+
 <script>
+
+
+function showConfirmDialog({ title = "Підтвердження", message = "", okText = "Підтвердити", danger = false } = {}) {
+  return new Promise(resolve => {
+    const backdrop = document.getElementById("confirmModal");
+    const titleEl = document.getElementById("confirmModalTitle");
+    const bodyEl = document.getElementById("confirmModalBody");
+    const okBtn = document.getElementById("confirmModalOk");
+    const cancelBtn = document.getElementById("confirmModalCancel");
+
+    titleEl.textContent = title;
+    bodyEl.textContent = message;
+    okBtn.textContent = okText;
+    okBtn.className = "btn " + (danger ? "btn-modal-danger" : "btn-primary");
+    backdrop.classList.add("open");
+
+    const close = (result) => {
+      backdrop.classList.remove("open");
+      okBtn.removeEventListener("click", onOk);
+      cancelBtn.removeEventListener("click", onCancel);
+      backdrop.removeEventListener("click", onBackdrop);
+      document.removeEventListener("keydown", onKey);
+      resolve(result);
+    };
+    const onOk = () => close(true);
+    const onCancel = () => close(false);
+    const onBackdrop = (e) => { if (e.target === backdrop) close(false); };
+    const onKey = (e) => { if (e.key === "Escape") close(false); };
+
+    okBtn.addEventListener("click", onOk);
+    cancelBtn.addEventListener("click", onCancel);
+    backdrop.addEventListener("click", onBackdrop);
+    document.addEventListener("keydown", onKey);
+  });
+}
 
 const THEME_KEY = "komunalka_theme_v1";
 
@@ -2426,10 +2571,16 @@ function editMonth(idx) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function deleteMonth(idx) {
+async function deleteMonth(idx) {
   const target = appData.months[idx];
   if (!target) return;
-  if (!confirm("Видалити запис за " + target.name + "?")) return;
+  const ok = await showConfirmDialog({
+    title: "Видалення запису",
+    message: `Видалити запис за ${target.name}?`,
+    okText: "Видалити",
+    danger: true
+  });
+  if (!ok) return;
   const deletedName = target.name;
   appData.months.splice(idx, 1);
   saveLocal();
@@ -2528,20 +2679,19 @@ function importJSON(e) {
   const file = input.files && input.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = function(evt) {
+  reader.onload = async function(evt) {
     try {
       const parsed = JSON.parse(evt.target.result);
       if (parsed && parsed.profile && Array.isArray(parsed.months)) {
         const year = parsed.profile.year || "—";
         const count = parsed.months.length;
         const owner = parsed.profile.owner || "—";
-        const ok = confirm(`Відновити дані з резервної копії?
-
-Власник: ${owner}
-Рік: ${year}
-Збережено місяців: ${count}
-
-Поточні дані на пристрої буде замінено.`);
+        const ok = await showConfirmDialog({
+          title: "Відновлення з копії",
+          message: `Власник: ${owner}\nРік: ${year}\nЗбережено місяців: ${count}\n\nПоточні дані на пристрої буде замінено.`,
+          okText: "Відновити",
+          danger: false
+        });
         if (!ok) return;
         appData = {
           ...parsed,
