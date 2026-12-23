@@ -620,7 +620,8 @@
   }
   .btn-danger:active { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
   .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 10px; font-size: 12px; width: auto; margin: 0; }
-  .btn-copy { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0 12px; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+  .btn-copy { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 0 12px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s ease, color 0.15s ease; }
+  .btn-copy.is-copied { background: #10b981 !important; color: #ffffff !important; }
 
   .tariff-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--text); display: flex; align-items: center; gap: 6px; }
   .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
@@ -1259,7 +1260,7 @@
     <div class="card">
       <div class="card-title">📖 Особові рахунки та тарифи</div>
       <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Натисніть 📋, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
+        Натисніть <span style="display:inline-flex;vertical-align:-3px;color:var(--primary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
       </p>
       <div id="refList"></div>
     </div>
@@ -1321,6 +1322,7 @@ const BLUE_PIPE_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" styl
 const BIN_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg>';
 const EDIT_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
 const SAVE_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+const COPY_ICON_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 
 const DEFAULT_DATA = {
   profile: {
@@ -1670,13 +1672,26 @@ function saveProfile() {
 
 function copyAccount(idx) {
   const val = document.getElementById("t_acc_" + idx).value;
+  const flashCopied = () => {
+    showToast("Рахунок " + val + " скопійовано!");
+    const btn = document.getElementById("btn_copy_" + idx);
+    if (btn) {
+      btn.classList.add("is-copied");
+      btn.innerHTML = SAVE_ICON_SVG;
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        btn.innerHTML = COPY_ICON_SVG;
+      }, 1300);
+    }
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(val).then(() => showToast("Рахунок " + val + " скопійовано!"));
+    navigator.clipboard.writeText(val).then(flashCopied).catch(flashCopied);
   } else {
     const inp = document.getElementById("t_acc_" + idx);
     inp.select();
     document.execCommand("copy");
-    showToast("Рахунок " + val + " скопійовано!");
+    flashCopied();
   }
 }
 
@@ -1758,7 +1773,7 @@ function renderTariffs() {
             <label>Особовий рахунок</label>
             <div class="acc-wrap">
               <input type="text" id="t_acc_${idx}" value="${t.account}" ${disabledAttr}>
-              <button type="button" class="btn-copy" onclick="copyAccount(${idx})" title="Копіювати">📋</button>
+              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" title="Копіювати">${COPY_ICON_SVG}</button>
             </div>
           </div>
         </div>
@@ -1773,7 +1788,7 @@ function renderTariffs() {
             <label>Особовий рахунок</label>
             <div class="acc-wrap">
               <input type="text" id="t_acc_${idx}" value="${t.account}" ${disabledAttr}>
-              <button type="button" class="btn-copy" onclick="copyAccount(${idx})" title="Копіювати">📋</button>
+              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" title="Копіювати">${COPY_ICON_SVG}</button>
             </div>
           </div>
         </div>
