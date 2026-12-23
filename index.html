@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Комунальні послуги</title>
+<title>ДіМій — Комунальні послуги</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png.jpg">
 <style>
@@ -562,7 +562,6 @@
     background: #f8fafc; color: #475569; border-style: dashed;
   }
 
-
   .month-card {
     border-left: 5px solid var(--primary);
     display: flex;
@@ -897,7 +896,7 @@
 <header>
   <h1>
     <img src="./icon.png.jpg" alt="Ярлик" class="header-app-icon" onerror="this.style.display='none'">
-    <span>Комуналка</span>
+    <span>ДіМій</span>
   </h1>
   <div class="header-right">
     <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">🌙</button>
@@ -917,7 +916,16 @@
   <div id="tab-title" class="tab-content active">
     <div class="card consumer-card">
       <div class="card-title">
-        <img src="./icon.png.jpg" alt="" class="consumer-card-icon" onerror="this.style.display='none'">
+        <span class="id-badge" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="1" width="22" height="16" rx="2.5"></rect>
+            <circle cx="7.5" cy="7.2" r="2.3" fill="#f97316" stroke="none"></circle>
+            <path d="M3.8 14.2c.5-2 2-3 3.7-3s3.2 1 3.7 3H3.8z" fill="#f97316" stroke="none"></path>
+            <line x1="14" y1="6.5" x2="19.5" y2="6.5"></line>
+            <line x1="14" y1="10" x2="19.5" y2="10"></line>
+            <line x1="14" y1="13.5" x2="17.5" y2="13.5"></line>
+          </svg>
+        </span>
         <span>Дані споживача</span>
       </div>
       <div class="form-group">
@@ -1228,7 +1236,7 @@ try {
   if (savedTheme === "dark") applyTheme("dark");
 } catch (e) {}
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxELIOhjuU-FIW5OPb2qIEm9G8q_h44GncJKojDaO1D-l9D0N6P2ibPTykwSxADnfo/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7ZwjdV_ugMjVqa-cCIhbqziUldThyjOUCpJp4vgEeniXVmw_5/exec";
 const STORAGE_KEY = "komunalka_cloud_v1";
 
 const PIPE_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg>';
@@ -1323,7 +1331,6 @@ function recalcMonthItem(m) {
 }
 
 function getEffectiveRateForMonth(code, monthName) {
-  // Для незбережених місяців завжди беремо актуальний тариф із «Довідника»
   return getRate(code);
 }
 
@@ -1429,9 +1436,7 @@ async function pushToCloud(manual = false, deletedMonth = "") {
           if (result && (result.status === "error" || result.ok === false)) {
             serverOk = false;
           }
-        } catch (_) {
-          // Якщо Apps Script повернув текст замість JSON, але статус 200 OK — вважаємо успіхом
-        }
+        } catch (_) {}
         if (!serverOk) throw new Error("Server returned error status");
 
         appData.pendingSync = false;
@@ -1447,7 +1452,6 @@ async function pushToCloud(manual = false, deletedMonth = "") {
       }
     }
 
-    // Якщо обидві спроби не вдалися
     appData.pendingSync = true;
     saveLocal();
     setSyncStatus("offline", "Помилка мережі");
@@ -1689,8 +1693,6 @@ function saveTariffs() {
     }
   });
 
-  // Застосувати змінені тарифи до вибраного місяця на сторінці "Платіжки"
-  // та всіх наступних місяців (попередні збережені місяці не чіпаємо)
   if (Object.keys(changedFields).length > 0) {
     const mNameEl = document.getElementById("mName");
     const selectedMonth = mNameEl ? mNameEl.value : "";
@@ -1705,7 +1707,6 @@ function saveTariffs() {
       }
     });
 
-    // Оновити поля тарифів у формі поточного вибраного місяця на "Платіжки"
     Object.keys(changedFields).forEach(f => {
       const inputEl = document.getElementById(f);
       if (inputEl) inputEl.value = changedFields[f];
@@ -1959,7 +1960,6 @@ function saveMonth() {
   editIdx = appData.months.findIndex(m => m.name === item.name);
   const curOrd = monthOrderIdx(item.name);
 
-  // 1) Якщо змінено тариф у цьому місяці — застосовуємо ТІЛЬКИ до наступних місяців (попередні не чіпаємо)
   const tariffFields = ["lightTariff", "gasTariff", "distTariff", "waterTariff", "sewageTariff", "garbageTariff"];
   const changedTariffs = {};
   tariffFields.forEach(f => {
@@ -1968,7 +1968,6 @@ function saveMonth() {
     }
   });
   if (Object.keys(changedTariffs).length > 0) {
-    // Оновлюємо тарифи у наступних місяцях
     for (let i = 0; i < appData.months.length; i++) {
       if (monthOrderIdx(appData.months[i].name) > curOrd) {
         Object.keys(changedTariffs).forEach(f => {
@@ -1977,7 +1976,6 @@ function saveMonth() {
         recalcMonthItem(appData.months[i]);
       }
     }
-    // Автоматично оновлюємо тарифи на сторінці "Довідник"
     const fieldToCode = {
       lightTariff: "light",
       gasTariff: "gas",
@@ -1994,7 +1992,6 @@ function saveMonth() {
     renderTariffs();
   }
 
-  // 2) Переносимо поточні показники ТІЛЬКИ у попередні показники наступного календарного місяця (curOrd + 1)
   if (editIdx >= 0 && editIdx + 1 < appData.months.length) {
     const nextM = appData.months[editIdx + 1];
     if (monthOrderIdx(nextM.name) === curOrd + 1) {
