@@ -1,4 +1,4 @@
-const CACHE_NAME = 'komunalka-cache-v13';
+const CACHE_NAME = 'komunalka-cache-v14';
 const ASSETS = [
   './',
   './index.html',
