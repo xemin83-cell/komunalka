@@ -453,6 +453,12 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+    align-items: stretch;
+  }
+  .local-tile-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .local-tile {
     display: flex;
@@ -464,16 +470,37 @@
     border-radius: 10px;
     cursor: pointer;
     transition: transform 0.12s ease;
-    min-height: 92px;
+    min-height: 80px;
+    width: 100%;
   }
   .local-tile:active { transform: scale(0.97); }
-  .local-tile .tile-ico { font-size: 22px; margin-bottom: 6px; line-height: 1; }
-  .local-tile .tile-title { font-size: 12px; font-weight: 700; color: #0f172a; line-height: 1.25; }
-  .local-tile .tile-sub { font-size: 11px; color: #475569; margin-top: 3px; line-height: 1.2; }
+  .local-tile .tile-ico { font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .local-tile-btn {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .local-tile-btn:active { transform: scale(0.97); filter: brightness(0.95); }
+  .local-tile-btn .tile-title { font-size: 11.5px; font-weight: 700; color: #0f172a; line-height: 1.2; }
+  .local-tile-btn .tile-sub { font-size: 10.5px; color: #475569; margin-top: 2px; line-height: 1.15; }
 
   .tile-excel { background: #ecfdf5; border: 1.5px solid #34d399; }
   .tile-backup { background: #eff6ff; border: 1.5px solid #60a5fa; }
   .tile-restore { background: #fef9c3; border: 1.5px solid #fbbf24; }
+  .btn-tile-excel { background: #10b981; color: #ffffff; }
+  .btn-tile-excel .tile-title, .btn-tile-excel .tile-sub { color: #ffffff; }
+  .btn-tile-backup { background: #2563eb; color: #ffffff; }
+  .btn-tile-backup .tile-title, .btn-tile-backup .tile-sub { color: #ffffff; }
+  .btn-tile-restore { background: #d97706; color: #ffffff; }
+  .btn-tile-restore .tile-title, .btn-tile-restore .tile-sub { color: #ffffff; }
 
   .srv-card { border-radius: 10px; padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; border-left-width: 5px; }
   .srv-light { background: #fefce8; border-left-color: #eab308; }
@@ -611,7 +638,21 @@
   }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success { background: var(--success); color: #fff; }
+  .btn-success {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  }
+  .btn-success:active:not(:disabled) {
+    transform: scale(0.985);
+    filter: brightness(0.96);
+  }
+  body.theme-dark .btn-success {
+    background: linear-gradient(135deg, #047857 0%, #059669 100%);
+    color: #ecfdf5;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+  }
   .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
   .btn-danger {
     background: transparent;
@@ -726,6 +767,23 @@
     height: 3px;
     border-radius: 0 0 3px 3px;
     background: linear-gradient(90deg, #1e3a8a, #0d9488);
+  }
+  nav button .ico {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  nav button.active .ico::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 0 2px #eff6ff;
   }
   nav button span.ico { font-size: 19px; line-height: 1.1; }
 
@@ -900,11 +958,14 @@
   body.theme-dark .btn-cloud-outline .btn-main {
     color: #e6edf3;
   }
-  body.theme-dark .local-tile .tile-title { color: #e6edf3; }
-  body.theme-dark .local-tile .tile-sub { color: #9aa7b4; }
+  body.theme-dark .local-tile-btn .tile-title { color: #f8fafc; }
+  body.theme-dark .local-tile-btn .tile-sub { color: rgba(248, 250, 252, 0.85); }
   body.theme-dark .tile-excel { background: #1f2e29; border-color: #10b981; }
   body.theme-dark .tile-backup { background: #202b36; border-color: #38bdf8; }
   body.theme-dark .tile-restore { background: #2e2a20; border-color: #f59e0b; }
+  body.theme-dark .btn-tile-excel { background: #059669; }
+  body.theme-dark .btn-tile-backup { background: #0284c7; }
+  body.theme-dark .btn-tile-restore { background: #b45309; }
   body.theme-dark .btn-copy {
     background: #334155;
     color: #e2e8f0;
@@ -949,9 +1010,16 @@
     color: #9aa7b4;
   }
   body.theme-dark nav button.active {
-    background: #1e2f36;
-    color: #67e8f9;
-    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.28);
+    background: #1e353d;
+    color: #38bdf8;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  body.theme-dark nav button.active::before {
+    background: #22d3ee;
+  }
+  body.theme-dark nav button.active .ico::after {
+    background: #fb923c;
+    box-shadow: 0 0 0 2px #1e353d;
   }
   body.theme-dark .sum-chip {
     background: #1c2229;
@@ -1114,23 +1182,35 @@
       </div>
 
       <div class="local-tiles">
-        <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
-          <span class="tile-ico">📊</span>
-          <span class="tile-title">Експорт Excel</span>
-          <span class="tile-sub">.csv</span>
-        </button>
+        <div class="local-tile-col">
+          <div class="local-tile tile-excel" onclick="exportCSV()" role="button" tabindex="0" aria-label="Експорт Excel">
+            <span class="tile-ico">📊</span>
+          </div>
+          <button type="button" class="local-tile-btn btn-tile-excel" onclick="exportCSV()">
+            <span class="tile-title">Експорт Excel</span>
+            <span class="tile-sub">.csv</span>
+          </button>
+        </div>
 
-        <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
-          <span class="tile-ico">💾</span>
-          <span class="tile-title">Файл копії</span>
-          <span class="tile-sub">.json</span>
-        </button>
+        <div class="local-tile-col">
+          <div class="local-tile tile-backup" onclick="exportJSON()" role="button" tabindex="0" aria-label="Файл копії">
+            <span class="tile-ico">💾</span>
+          </div>
+          <button type="button" class="local-tile-btn btn-tile-backup" onclick="exportJSON()">
+            <span class="tile-title">Файл копії</span>
+            <span class="tile-sub">.json</span>
+          </button>
+        </div>
 
-        <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
-          <span class="tile-ico">📂</span>
-          <span class="tile-title">Відновити з файлу</span>
-          <span class="tile-sub">з резервної копії</span>
-        </button>
+        <div class="local-tile-col">
+          <div class="local-tile tile-restore" onclick="document.getElementById('importFile').click()" role="button" tabindex="0" aria-label="Відновити з файлу">
+            <span class="tile-ico">📂</span>
+          </div>
+          <button type="button" class="local-tile-btn btn-tile-restore" onclick="document.getElementById('importFile').click()">
+            <span class="tile-title">Відновити з файлу</span>
+            <span class="tile-sub">резервна копія</span>
+          </button>
+        </div>
       </div>
       <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
     </div>
@@ -1255,7 +1335,7 @@
         <div class="val" id="monthTotal">0.00 грн</div>
       </div>
 
-      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()">💾 Зберегти місяць</button>
+      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.8-5"/></svg><span>Зберегти місяць</span></button>
       <button class="btn btn-outline" id="newMonthBtn" style="display:none;" onclick="startNextMonth()">➕ Заповнити наступний місяць</button>
     </div>
 
