@@ -513,29 +513,103 @@
   .srv-water { background: #f0f9ff; border-left-color: #0ea5e9; }
   .srv-garbage { background: #f0fdf4; border-left-color: #22c55e; }
 
+
+  /* Оновлений стиль «Розрахунок за місяць» */
+  .month-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #0d9488;
+    font-size: 17px;
+    font-weight: 800;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px solid #cbd5e1;
+  }
+  .month-card-header svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+  }
   .month-select-box {
-    background: #e2e8f0;
+    position: relative;
+    background: #f8fafc;
     border: 1.5px solid #94a3b8;
-    border-left: 5px solid #475569;
-    border-radius: 10px;
-    padding: 10px 12px;
+    border-left: 5px solid #0d9488;
+    border-radius: 12px;
+    padding: 14px 14px;
     margin-bottom: 12px;
   }
-  .month-select-box label {
-    color: #334155;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    text-align: center;
+  .month-select-box .month-select-wrap {
+    position: relative;
+    width: 100%;
   }
   .month-select-box select {
-    background: #f8fafc;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #ffffff;
     border: 1.5px solid #64748b;
+    border-radius: 10px;
+    padding: 12px 40px 12px 14px;
     font-weight: 800;
-    font-size: 16px;
+    font-size: 19px;
     color: #0f172a;
     text-align: center;
     text-align-last: center;
+    cursor: pointer;
+  }
+  .month-select-chevron {
+    pointer-events: none;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Секція «ЗБЕРЕЖЕНІ МІСЯЦІ» у стилі «ЛОКАЛЬНІ ФАЙЛИ» */
+  .saved-months-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #cbd5e1;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .saved-months-header svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  body.theme-dark .month-card-header {
+    color: #2dd4bf;
+    border-bottom-color: #38434f;
+  }
+  body.theme-dark .month-select-box {
+    background: #1b222a;
+    border-color: #3d4854;
+    border-left-color: #14b8a6;
+  }
+  body.theme-dark .month-select-box select {
+    background: #151b21;
+    color: #f1f5f9;
+    border-color: #465361;
+  }
+  body.theme-dark .month-select-chevron {
+    color: #9aa7b4;
+  }
+  body.theme-dark .saved-months-header {
+    color: #9aa7b4;
+    border-bottom-color: #38434f;
   }
 
   input.input-error {
@@ -1242,18 +1316,22 @@
   <!-- ВКЛАДКА 2: ПЛАТІЖКИ (МІСЯЦІ) -->
   <div id="tab-months" class="tab-content">
     <div id="monthFormCard" class="card">
-      <div class="card-title">
-        <span id="formHeaderTitle">➕ Додати розрахунок за місяць</span>
-        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-          <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
-          <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
-        </div>
+      <div class="month-card-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="3"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span id="formHeaderTitle">Розрахунок за місяць</span>
+        <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
+        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
       </div>
       <input type="hidden" id="editIndex" value="-1">
 
       <div class="month-select-box">
-        <label>📅 Розрахунковий місяць</label>
-        <select id="mName">
+        <div class="month-select-wrap">
+          <select id="mName" aria-label="Вибір місяця">
           <option value="Січень">Січень</option>
           <option value="Лютий">Лютий</option>
           <option value="Березень">Березень</option>
@@ -1266,7 +1344,11 @@
           <option value="Жовтень">Жовтень</option>
           <option value="Листопад">Листопад</option>
           <option value="Грудень">Грудень</option>
-        </select>
+          </select>
+          <span class="month-select-chevron" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </div>
       </div>
 
       <div class="srv-card srv-light">
@@ -1362,7 +1444,12 @@
       <button class="btn btn-outline" id="newMonthBtn" style="display:none;" onclick="startNextMonth()">➕ Заповнити наступний місяць</button>
     </div>
 
-    <div class="card-title" style="margin-top:16px;">📅 Збережені місяці</div>
+    <div class="saved-months-header">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span>ЗБЕРЕЖЕНІ МІСЯЦІ</span>
+    </div>
     <div id="monthsList"></div>
   </div>
 
@@ -2081,7 +2168,7 @@ function prepareNewMonthForm() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = "-1";
   document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
+  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
   document.getElementById("cancelEditBtn").style.display = "none";
 
   const last = appData.months[appData.months.length - 1];
@@ -2293,7 +2380,7 @@ function saveMonth() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = String(editIdx);
   document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + item.name;
+  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
   document.getElementById("cancelEditBtn").style.display = "none";
   fillFormWithMonth(item);
   setFormLocked(true, true);
@@ -2308,7 +2395,7 @@ function editMonth(idx) {
   unlockedMonthIndex = idx;
   document.getElementById("editIndex").value = String(idx);
   document.getElementById("monthFormCard").classList.add("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
+  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
   document.getElementById("cancelEditBtn").style.display = "inline-block";
 
   setFormLocked(false, false);
@@ -2474,12 +2561,12 @@ document.getElementById("mName").addEventListener("change", function () {
     fillFormWithMonth(m);
     if (unlockedMonthIndex === idx) {
       document.getElementById("monthFormCard").classList.add("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "✏️ Редагування: " + m.name;
+      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
       document.getElementById("cancelEditBtn").style.display = "inline-block";
       setFormLocked(false, false);
     } else {
       document.getElementById("monthFormCard").classList.remove("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "🔒 Збережено: " + m.name;
+      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
       document.getElementById("cancelEditBtn").style.display = "none";
       setFormLocked(true, true);
     }
@@ -2488,7 +2575,7 @@ document.getElementById("mName").addEventListener("change", function () {
     unlockedMonthIndex = -1;
     document.getElementById("editIndex").value = "-1";
     document.getElementById("monthFormCard").classList.remove("is-editing");
-    document.getElementById("formHeaderTitle").textContent = "➕ Додати розрахунок за місяць";
+    document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
     document.getElementById("cancelEditBtn").style.display = "none";
 
     const chosenOrd = monthOrderIdx(chosen);
