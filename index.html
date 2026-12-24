@@ -2235,13 +2235,15 @@ async function pushToCloud(manual = false, deletedMonth = "") {
         if (!res.ok) throw new Error("HTTP " + res.status);
 
         let serverOk = true;
+        let serverMsg = "";
         try {
           const result = await res.json();
           if (result && (result.status === "error" || result.ok === false)) {
             serverOk = false;
+            serverMsg = result.message || result.error || "";
           }
         } catch (_) {}
-        if (!serverOk) throw new Error("Server returned error status");
+        if (!serverOk) throw new Error(serverMsg ? ("Server: " + serverMsg) : "Server returned error status");
 
         appData.pendingSync = false;
         setSyncStatus("online", "Збережено", true);
@@ -2258,8 +2260,9 @@ async function pushToCloud(manual = false, deletedMonth = "") {
 
     appData.pendingSync = true;
     saveLocal();
-    setSyncStatus("offline", "Помилка мережі");
-    if (manual) showToast("Не вдалося з'єднатися з Google Диском.");
+    const errDetail = lastErr && lastErr.message ? lastErr.message : "Помилка мережі";
+    setSyncStatus("offline", "Помилка: " + errDetail.slice(0, 18));
+    if (manual) showToast("Помилка відправки: " + errDetail);
     console.warn("pushToCloud failed:", lastErr);
   } finally {
     setCloudButtonsBusy(false, "");
@@ -2907,15 +2910,7 @@ function saveMonth() {
   renderMonthsList();
   renderStats();
 
-  unlockedMonthIndex = -1;
-  document.getElementById("editIndex").value = String(editIdx);
-  document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-  document.getElementById("cancelEditBtn").style.display = "none";
-  fillFormWithMonth(item);
-  setFormLocked(true, true);
-  renderMonthsList();
-
+  prepareNewMonthForm();
   pushToCloud(false);
 }
 
