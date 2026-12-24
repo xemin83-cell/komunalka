@@ -40,7 +40,8 @@
   header {
     background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
     color: #fff;
-    padding: 12px 16px;
+    padding: 10px 16px;
+    min-height: 82px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -59,16 +60,16 @@
     margin-left: 2px;
   }
   .header-app-icon {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
+    width: 68px;
+    height: 68px;
+    border-radius: 17px;
     object-fit: contain;
     padding: 0;
     background: #0b1216;
     border: 1px solid rgba(15, 23, 42, 0.14);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     flex-shrink: 0;
-    margin-right: 2px;
+    margin-right: 4px;
   }
   .sync-badge {
     font-size: 11px;
@@ -1148,28 +1149,31 @@
 
   /* Візуальні покращення: резервний логотип, підказка блокування, кастомний діалог */
   .brand-wordmark {
-    display: inline-flex;
-    align-items: center;
-    line-height: 1;
-  }
-  .brand-wordmark-svg {
-    height: 36px;
-    width: auto;
-    display: block;
-    overflow: visible;
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
   }
-  .brand-outline-group {
-    display: none;
+  body.theme-dark .brand-wordmark .dm-let-d,
+  body.theme-dark .brand-wordmark .dm-let-i {
+    color: transparent !important;
+    -webkit-text-stroke: 1.3px #facc15;
   }
-  body.theme-dark .brand-fill-group {
-    opacity: 0.22;
+  body.theme-dark .brand-wordmark .dm-let-m,
+  body.theme-dark .brand-wordmark .dm-let-yi,
+  body.theme-dark .brand-wordmark .dm-let-y {
+    color: transparent !important;
+    -webkit-text-stroke: 1.3px #4ade80;
   }
-  body.theme-dark .brand-outline-group {
-    display: inline;
+  body.theme-dark .brand-wordmark .dm-drop-1 {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 1.4;
   }
-  body.theme-dark .brand-wordmark-svg {
-    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.28)) drop-shadow(0 0 6px rgba(250, 204, 21, 0.22));
+  body.theme-dark .brand-wordmark .dm-drop-2 {
+    fill: none;
+    stroke: #facc15;
+    stroke-width: 1.4;
+  }
+  body.theme-dark .brand-wordmark {
+    filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.26)) drop-shadow(0 0 5px rgba(250, 204, 21, 0.20));
   }
 
   .header-app-icon-fallback {
@@ -1575,45 +1579,9 @@
 <header>
   <h1>
     <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="header-app-icon-fallback" style="display:none;" aria-hidden="true">ДМ</span>
-    <span class="brand-wordmark" aria-label="ДіМій">
-      <svg viewBox="0 0 212 68" class="brand-wordmark-svg" role="img" aria-hidden="true">
-        <defs>
-          <linearGradient id="brandGoldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fde047"/>
-            <stop offset="55%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#d97706"/>
-          </linearGradient>
-          <linearGradient id="brandGreenGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#22c55e"/>
-            <stop offset="100%" stop-color="#15803d"/>
-          </linearGradient>
-          <linearGradient id="brandNeonGreen" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4ade80"/>
-            <stop offset="100%" stop-color="#16a34a"/>
-          </linearGradient>
-        </defs>
-        <g class="brand-fill-group">
-          <text x="8" y="54" fill="url(#brandGoldGrad)" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="52" letter-spacing="-1">Д</text>
-          <rect x="52" y="21" width="13" height="33" rx="3" fill="url(#brandGoldGrad)"/>
-          <path d="M58.5 7.5C61.5 11.5 64 14.5 64 17.5C64 20.2 61.5 22.2 58.5 22.2C55.5 22.2 53 20.2 53 17.5C53 14.5 55.5 11.5 58.5 7.5Z" fill="url(#brandGreenGrad)"/>
-          <path d="M74 54V19H84.5L97.5 41.5L110.5 19H121V54H111.5V34.5L101.5 51.5H93.5L83.5 34.5V54H74Z" fill="url(#brandGreenGrad)"/>
-          <rect x="132" y="21" width="13" height="33" rx="3" fill="url(#brandGreenGrad)"/>
-          <path d="M138.5 7.5C141.5 11.5 144 14.5 144 17.5C144 20.2 141.5 22.2 138.5 22.2C135.5 22.2 133 20.2 133 17.5C133 14.5 135.5 11.5 138.5 7.5Z" fill="url(#brandGoldGrad)"/>
-          <path d="M156 54V21H166.5V41.5L184.5 21H195V54H184.5V33.5L166.5 54H156Z" fill="url(#brandGreenGrad)"/>
-          <path d="M170.5 9.5C170.5 15.2 174.8 18.8 180.5 18.8C186.2 18.8 190.5 15.2 190.5 9.5" fill="none" stroke="url(#brandGreenGrad)" stroke-width="5.2" stroke-linecap="round"/>
-        </g>
-        <g class="brand-outline-group" fill="none" stroke-linejoin="round" stroke-linecap="round">
-          <text x="8" y="54" stroke="#facc15" stroke-width="1.6" font-family="'Segoe UI', Roboto, Arial, sans-serif" font-weight="900" font-size="52" letter-spacing="-1">Д</text>
-          <rect x="52" y="21" width="13" height="33" rx="3" stroke="#facc15" stroke-width="1.6"/>
-          <path d="M58.5 7.5C61.5 11.5 64 14.5 64 17.5C64 20.2 61.5 22.2 58.5 22.2C55.5 22.2 53 20.2 53 17.5C53 14.5 55.5 11.5 58.5 7.5Z" stroke="#4ade80" stroke-width="1.5"/>
-          <path d="M74 54V19H84.5L97.5 41.5L110.5 19H121V54H111.5V34.5L101.5 51.5H93.5L83.5 34.5V54H74Z" stroke="#4ade80" stroke-width="1.6"/>
-          <rect x="132" y="21" width="13" height="33" rx="3" stroke="#4ade80" stroke-width="1.6"/>
-          <path d="M138.5 7.5C141.5 11.5 144 14.5 144 17.5C144 20.2 141.5 22.2 138.5 22.2C135.5 22.2 133 20.2 133 17.5C133 14.5 135.5 11.5 138.5 7.5Z" stroke="#facc15" stroke-width="1.5"/>
-          <path d="M156 54V21H166.5V41.5L184.5 21H195V54H184.5V33.5L166.5 54H156Z" stroke="#4ade80" stroke-width="1.6"/>
-          <path d="M170.5 9.5C170.5 15.2 174.8 18.8 180.5 18.8C186.2 18.8 190.5 15.2 190.5 9.5" stroke="#4ade80" stroke-width="2.2"/>
-        </g>
-      </svg>
-    </span>
+    <span class="brand-wordmark" style="display: inline-flex; align-items: flex-start; font-size: 1.35em; font-weight: 800; letter-spacing: -0.04em; line-height: 1;">
+  <span class="dm-let-d" style="color: #eab308; font-size: 0.88em;">Д</span><span class="dm-let-i" style="position: relative; display: inline-block; color: #eab308; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.2" height="4.8" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.02em; left: 56%; transform: translateX(-50%) scaleY(0.92);"><path class="dm-drop-1" d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#166534"/></svg></span><span class="dm-let-m" style="display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.02em) scaleY(1.37); transform-origin: top;">М</span><span class="dm-let-yi" style="position: relative; display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.8" height="5.3" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.03em; left: 56%; transform: translateX(-50%) scaleY(0.95);"><path class="dm-drop-2" d="M5 1.2C6.9 4 8.6 6.2 8.6 8.5C8.6 10.6 7 12.3 5 12.3C3 12.3 1.4 10.6 1.4 8.5C1.4 6.2 3.1 4 5 1.2Z" fill="#eab308"/></svg></span><span class="dm-let-y" style="display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.06em) scaleY(1.31); transform-origin: top;">й</span>
+</span>
   </h1>
   <div class="header-right">
     <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">🌙</button>
