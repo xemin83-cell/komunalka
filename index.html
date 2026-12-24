@@ -40,8 +40,8 @@
   header {
     background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
     color: #fff;
-    padding: 10px 16px;
-    min-height: 82px;
+    padding: 9px 14px;
+    min-height: 76px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,14 +60,14 @@
     margin-left: 2px;
   }
   .header-app-icon {
-    width: 68px;
-    height: 68px;
-    border-radius: 17px;
-    object-fit: contain;
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    object-fit: cover;
     padding: 0;
     background: #0b1216;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
     flex-shrink: 0;
     margin-right: 4px;
   }
@@ -1153,14 +1153,14 @@
   }
   body.theme-dark .brand-wordmark .dm-let-d,
   body.theme-dark .brand-wordmark .dm-let-i {
-    color: transparent !important;
-    -webkit-text-stroke: 1.3px #facc15;
+    color: #fcd34d !important;
+    -webkit-text-stroke: 0.9px #f59e0b;
   }
   body.theme-dark .brand-wordmark .dm-let-m,
   body.theme-dark .brand-wordmark .dm-let-yi,
   body.theme-dark .brand-wordmark .dm-let-y {
-    color: transparent !important;
-    -webkit-text-stroke: 1.3px #4ade80;
+    color: #6ee7b7 !important;
+    -webkit-text-stroke: 0.9px #10b981;
   }
   body.theme-dark .brand-wordmark .dm-drop-1 {
     fill: none;
@@ -1289,6 +1289,9 @@
   }
   body.theme-dark .header-app-icon,
   body.theme-dark .header-app-icon-fallback {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
     border: 1.5px solid transparent;
     background:
       linear-gradient(#070b0e, #070b0e) padding-box,
@@ -1579,8 +1582,8 @@
 <header>
   <h1>
     <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="header-app-icon-fallback" style="display:none;" aria-hidden="true">ДМ</span>
-    <span class="brand-wordmark" style="display: inline-flex; align-items: flex-start; font-size: 1.35em; font-weight: 800; letter-spacing: -0.04em; line-height: 1;">
-  <span class="dm-let-d" style="color: #eab308; font-size: 0.88em;">Д</span><span class="dm-let-i" style="position: relative; display: inline-block; color: #eab308; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.2" height="4.8" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.02em; left: 56%; transform: translateX(-50%) scaleY(0.92);"><path class="dm-drop-1" d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#166534"/></svg></span><span class="dm-let-m" style="display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.02em) scaleY(1.37); transform-origin: top;">М</span><span class="dm-let-yi" style="position: relative; display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.8" height="5.3" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.03em; left: 56%; transform: translateX(-50%) scaleY(0.95);"><path class="dm-drop-2" d="M5 1.2C6.9 4 8.6 6.2 8.6 8.5C8.6 10.6 7 12.3 5 12.3C3 12.3 1.4 10.6 1.4 8.5C1.4 6.2 3.1 4 5 1.2Z" fill="#eab308"/></svg></span><span class="dm-let-y" style="display: inline-block; color: #166534; font-size: 0.76em; transform: translateY(0.06em) scaleY(1.31); transform-origin: top;">й</span>
+    <span class="brand-wordmark" style="display: inline-flex; align-items: flex-start; font-size: 1.46em; font-weight: 800; letter-spacing: -0.03em; line-height: 1;">
+  <span class="dm-let-d" style="color: #fbbf24; font-size: 0.88em;">Д</span><span class="dm-let-i" style="position: relative; display: inline-block; color: #fbbf24; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.2" height="4.8" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.02em; left: 56%; transform: translateX(-50%) scaleY(0.92);"><path class="dm-drop-1" d="M5 0.5C5 0.5 9 5.2 9 8.2C9 10.6 7.2 12.5 5 12.5C2.8 12.5 1 10.6 1 8.2C1 5.2 5 0.5 5 0.5Z" fill="#34d399"/></svg></span><span class="dm-let-m" style="display: inline-block; color: #34d399; font-size: 0.76em; transform: translateY(0.02em) scaleY(1.37); transform-origin: top;">М</span><span class="dm-let-yi" style="position: relative; display: inline-block; color: #34d399; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.8" height="5.3" viewBox="0 0 10 13" fill="none" xmlns="http://w3.org" style="position: absolute; top: -0.03em; left: 56%; transform: translateX(-50%) scaleY(0.95);"><path class="dm-drop-2" d="M5 1.2C6.9 4 8.6 6.2 8.6 8.5C8.6 10.6 7 12.3 5 12.3C3 12.3 1.4 10.6 1.4 8.5C1.4 6.2 3.1 4 5 1.2Z" fill="#fbbf24"/></svg></span><span class="dm-let-y" style="display: inline-block; color: #34d399; font-size: 0.76em; transform: translateY(0.06em) scaleY(1.31); transform-origin: top;">й</span>
 </span>
   </h1>
   <div class="header-right">
