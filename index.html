@@ -1375,6 +1375,98 @@
       linear-gradient(135deg, #10b981 0%, #06b6d4 52%, #f59e0b 100%) border-box;
   }
 
+
+  /* v3: Кольорові неонові обідки для послуг, підсвітка локальних файлів та аква-підписи */
+  body.theme-dark {
+    --primary: #5eead4;
+  }
+  body.theme-dark .card-title,
+  body.theme-dark .consumer-card .card-title,
+  body.theme-dark .month-card-header,
+  body.theme-dark .calc-box strong {
+    color: #67e8f9;
+  }
+  body.theme-dark label,
+  body.theme-dark .consumer-card label,
+  body.theme-dark .tariff-sub,
+  body.theme-dark .ref-url-group label {
+    color: #7dd3fc;
+  }
+  body.theme-dark .sync-section-label,
+  body.theme-dark .saved-months-header {
+    color: #8fb3bd;
+  }
+  body.theme-dark nav button.active {
+    color: #67e8f9;
+    text-shadow: 0 0 8px rgba(103, 232, 249, 0.28);
+  }
+
+  /* Підблоки послуг: темний фон + обідки у власних кольорах кожної послуги */
+  body.theme-dark .stat-row.srv-light,
+  body.theme-dark .srv-card.srv-light {
+    border: 1.2px solid rgba(234, 179, 8, 0.48);
+    border-left: 4px solid #eab308;
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.10) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(234, 179, 8, 0.14);
+  }
+  body.theme-dark .stat-row.srv-gas,
+  body.theme-dark .srv-card.srv-gas {
+    border: 1.2px solid rgba(249, 115, 22, 0.48);
+    border-left: 4px solid #f97316;
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.10) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(249, 115, 22, 0.14);
+  }
+  body.theme-dark .stat-row.srv-dist,
+  body.theme-dark .srv-card.srv-dist {
+    border: 1.2px solid rgba(168, 85, 247, 0.50);
+    border-left: 4px solid #a855f7;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.11) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(168, 85, 247, 0.16);
+  }
+  body.theme-dark .stat-row.srv-water,
+  body.theme-dark .srv-card.srv-water {
+    border: 1.2px solid rgba(14, 165, 233, 0.50);
+    border-left: 4px solid #0ea5e9;
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.10) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(14, 165, 233, 0.16);
+  }
+  body.theme-dark .stat-row.srv-garbage,
+  body.theme-dark .srv-card.srv-garbage {
+    border: 1.2px solid rgba(34, 197, 94, 0.48);
+    border-left: 4px solid #22c55e;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.10) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(34, 197, 94, 0.14);
+  }
+
+  /* Повернута підсвітка іконок і плиток «Локальні файли» */
+  body.theme-dark .local-tile.tile-excel {
+    background: #0d1f1b;
+    border: 1.5px solid rgba(16, 185, 129, 0.65);
+    color: #34d399;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 12px rgba(16, 185, 129, 0.22);
+  }
+  body.theme-dark .local-tile.tile-excel .tile-ico {
+    filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
+  }
+  body.theme-dark .local-tile.tile-backup {
+    background: #0c1b28;
+    border: 1.5px solid rgba(56, 189, 248, 0.65);
+    color: #38bdf8;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 12px rgba(56, 189, 248, 0.22);
+  }
+  body.theme-dark .local-tile.tile-backup .tile-ico {
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+  }
+  body.theme-dark .local-tile.tile-restore {
+    background: #1f1a0d;
+    border: 1.5px solid rgba(245, 158, 11, 0.65);
+    color: #fbbf24;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 12px rgba(245, 158, 11, 0.22);
+  }
+  body.theme-dark .local-tile.tile-restore .tile-ico {
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
+  }
+
 </style>
 </head>
 <body>
