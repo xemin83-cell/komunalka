@@ -1467,6 +1467,77 @@
     filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.55));
   }
 
+
+  /* v4: Додаткові (власні) послуги */
+  .btn-add-service {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px dashed #0d9488;
+    border-radius: 10px;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .btn-add-service:active { transform: scale(0.985); }
+  body.theme-dark .btn-add-service {
+    background: rgba(20, 184, 166, 0.08);
+    border: 1.5px dashed rgba(45, 212, 191, 0.65);
+    color: #5eead4;
+  }
+  .srv-custom {
+    background: #f0fdfa;
+    border-left-color: #14b8a6;
+  }
+  .bar-custom {
+    background: linear-gradient(90deg, #0d9488, #2dd4bf);
+  }
+  .sum-chip.chip-custom {
+    background: #f0fdfa;
+    border-color: #5eead4;
+    color: #0f766e;
+  }
+  body.theme-dark .stat-row.srv-custom,
+  body.theme-dark .srv-card.srv-custom {
+    border: 1.2px solid rgba(45, 212, 191, 0.48);
+    border-left: 4px solid #14b8a6;
+    background: linear-gradient(90deg, rgba(20, 184, 166, 0.11) 0%, #0d1419 42%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 10px rgba(20, 184, 166, 0.16);
+  }
+  body.theme-dark .sum-chip.chip-custom {
+    background: #132825;
+    border-color: #0f766e;
+    color: #5eead4;
+  }
+  .btn-del-service {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-del-service:active { background: rgba(239, 68, 68, 0.15); }
+  .srv-card-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  #addServiceModal .form-group { margin-bottom: 10px; }
+  #addServiceModal label { font-size: 12px; margin-bottom: 3px; }
+  #addServiceModal input { padding: 9px 11px; font-size: 14px; }
+
 </style>
 </head>
 <body>
@@ -1575,6 +1646,8 @@
         </div>
         <div class="stat-bar-track"><div id="barGarbage" class="stat-bar-fill bar-garbage"></div></div>
       </div>
+
+      <div id="customStatsContainer"></div>
 
       <div class="total-banner" style="margin-bottom:0;">
         <div class="lbl">РАЗОМ СПЛАЧЕНО ЗА РІК</div>
@@ -1777,6 +1850,8 @@
         </div>
       </div>
 
+      <div id="customMonthServicesContainer"></div>
+
       <div class="summary-chips">
         <span class="sum-chip chip-light" id="chipLight">⚡ 0.00</span>
         <span class="sum-chip chip-gas" id="chipGas">🔥 0.00</span>
@@ -1811,6 +1886,10 @@
         Натисніть <span style="display:inline-flex;vertical-align:-3px;color:var(--primary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
       </p>
       <div id="refList"></div>
+      <button type="button" class="btn-add-service" onclick="openAddServiceModal()">
+        <span>➕</span>
+        <span>Додати послугу (напр. Інтернет)</span>
+      </button>
     </div>
   </div>
 
@@ -1833,6 +1912,38 @@
 
 <div id="toast" class="toast">Повідомлення</div>
 
+
+<div id="addServiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addServiceTitle">
+  <div class="modal-dialog">
+    <div id="addServiceTitle" class="modal-title">Нова послуга</div>
+    <div class="form-group">
+      <label>Назва послуги *</label>
+      <input type="text" id="newSrvName" placeholder="Наприклад: Інтернет">
+    </div>
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div>
+        <label>Тариф / сума (грн)</label>
+        <input type="number" step="any" id="newSrvRate" placeholder="0.00">
+      </div>
+      <div>
+        <label>Особовий рахунок</label>
+        <input type="text" id="newSrvAcc" placeholder="Необов'язково">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Підказка / термін оплати</label>
+      <input type="text" id="newSrvHint" placeholder="Щомісяця до 10 числа">
+    </div>
+    <div class="form-group">
+      <label>Посилання на кабінет (https:// або порожньо)</label>
+      <input type="url" id="newSrvUrl" placeholder="https://...">
+    </div>
+    <div class="modal-actions" style="margin-top:14px;">
+      <button type="button" class="btn btn-outline" onclick="closeAddServiceModal()">Скасувати</button>
+      <button type="button" class="btn btn-success" onclick="confirmAddService()">Додати</button>
+    </div>
+  </div>
+</div>
 
 <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
   <div class="modal-dialog">
@@ -2013,7 +2124,14 @@ function recalcMonthItem(m) {
   m.waterUsed = wUsed;
   m.waterSum = wSum;
   m.garbageSum = garSum;
-  m.total = lSum + gSum + dSum + wSum + garSum;
+  let customTotal = 0;
+  if (Array.isArray(m.custom)) {
+    m.custom.forEach(c => {
+      c.sum = (Number(c.tariff) || 0) + (Number(c.other) || 0);
+      customTotal += c.sum;
+    });
+  }
+  m.total = lSum + gSum + dSum + wSum + garSum + customTotal;
 }
 
 function getEffectiveRateForMonth(code, monthName) {
@@ -2438,7 +2556,10 @@ function renderTariffs() {
       <div class="srv-card ${cls}">
         <div class="srv-card-head-row">
           <div class="tariff-head"><span>${icoHtml}</span><span>${cleanName}</span></div>
-          <button type="button" class="card-edit-btn ${isEditing ? "is-saving" : ""}" onclick="toggleTariffEdit(${idx})" title="${isEditing ? "Зберегти" : "Редагувати"}">${isEditing ? (SAVE_ICON_SVG + " <span>Зберегти</span>") : EDIT_ICON_SVG}</button>
+          <div class="srv-card-head-actions">
+            ${!CORE_TARIFF_CODES.includes(t.code) ? `<button type="button" class="btn-del-service" onclick="deleteCustomService(${idx})" title="Видалити послугу">✕</button>` : ""}
+            <button type="button" class="card-edit-btn ${isEditing ? "is-saving" : ""}" onclick="toggleTariffEdit(${idx})" title="${isEditing ? "Зберегти" : "Редагувати"}">${isEditing ? (SAVE_ICON_SVG + " <span>Зберегти</span>") : EDIT_ICON_SVG}</button>
+          </div>
         </div>
         <div class="tariff-sub">🕒 ${t.hint}</div>
         ${fieldsHtml}
@@ -2558,6 +2679,7 @@ function fillFormWithMonth(m) {
 
   document.getElementById("garbageTariff").value = m.garbageTariff;
   document.getElementById("garbageOther").value = m.garbageOther || "";
+  renderCustomMonthServices(m);
   recalc();
 }
 
@@ -2603,6 +2725,7 @@ function prepareNewMonthForm() {
   document.getElementById("garbageOther").value = "";
 
   setFormLocked(false, false);
+  renderCustomMonthServices(null);
   recalc();
   renderMonthsList();
 }
@@ -2662,10 +2785,18 @@ function recalc() {
   document.getElementById("chipWater").textContent = "💧 " + wSum.toFixed(2);
   document.getElementById("chipGarbage").textContent = "Сміття " + garSum.toFixed(2);
 
-  const total = lSum + gSum + dSum + wSum + garSum;
+  const customItems = collectCustomServicesFromForm();
+  let customSum = 0;
+  customItems.forEach(ci => {
+    customSum += ci.sum;
+    const sumEl = document.getElementById("c_sum_" + ci.code);
+    if (sumEl) sumEl.textContent = ci.sum.toFixed(2) + " грн";
+  });
+
+  const total = lSum + gSum + dSum + wSum + garSum + customSum;
   document.getElementById("monthTotal").textContent = total.toFixed(2) + " грн";
 
-  return { lUsed, lSum, gUsed, gSum, dSum, wUsed, wSum, garSum, total };
+  return { lUsed, lSum, gUsed, gSum, dSum, wUsed, wSum, garSum, customItems, customSum, total };
 }
 
 function saveMonth() {
@@ -2701,6 +2832,8 @@ function saveMonth() {
     garbageTariff: val("garbageTariff"),
     garbageOther: val("garbageOther"),
     garbageSum: c.garSum,
+
+    custom: c.customItems || [],
 
     total: c.total
   };
@@ -2882,6 +3015,35 @@ function renderStats() {
   setBar("barDist", "pctDist", dS);
   setBar("barWater", "pctWater", wS);
   setBar("barGarbage", "pctGarbage", garS);
+
+  const customStatsEl = document.getElementById("customStatsContainer");
+  if (customStatsEl) {
+    const customs = getCustomTariffs();
+    if (customs.length === 0) {
+      customStatsEl.innerHTML = "";
+    } else {
+      customStatsEl.innerHTML = customs.map(t => {
+        let s = 0;
+        appData.months.forEach(m => {
+          if (Array.isArray(m.custom)) {
+            const f = m.custom.find(c => c.code === t.code);
+            if (f) s += Number(f.sum) || 0;
+          }
+        });
+        const pct = tot > 0 ? Math.round((s / tot) * 100) : 0;
+        const pctTxt = tot > 0 ? `${pct}%` : "";
+        return `
+          <div class="stat-row srv-custom">
+            <div class="stat-row-top">
+              <span>✨ ${escapeHtml(t.name)}<span class="stat-pct">${pctTxt}</span></span>
+              <strong>${s.toFixed(2)} грн</strong>
+            </div>
+            <div class="stat-bar-track"><div class="stat-bar-fill bar-custom" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
 }
 
 function exportCSV() {
@@ -2942,6 +3104,135 @@ function importJSON(e) {
     }
   };
   reader.readAsText(file);
+}
+
+
+const CORE_TARIFF_CODES = ["light", "gas", "dist", "water", "sewage", "garbage"];
+
+function getCustomTariffs() {
+  return appData.tariffs.filter(t => !CORE_TARIFF_CODES.includes(t.code));
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function openAddServiceModal() {
+  document.getElementById("newSrvName").value = "";
+  document.getElementById("newSrvRate").value = "";
+  document.getElementById("newSrvAcc").value = "";
+  document.getElementById("newSrvHint").value = "Фіксований щомісячний платіж";
+  document.getElementById("newSrvUrl").value = "";
+  document.getElementById("addServiceModal").classList.add("open");
+  setTimeout(() => document.getElementById("newSrvName").focus(), 60);
+}
+
+function closeAddServiceModal() {
+  document.getElementById("addServiceModal").classList.remove("open");
+}
+
+function confirmAddService() {
+  const name = document.getElementById("newSrvName").value.trim();
+  if (!name) {
+    showToast("Введіть назву послуги");
+    return;
+  }
+  const url = document.getElementById("newSrvUrl").value.trim();
+  if (url && !/^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(url)) {
+    showToast("Посилання має починатися з https://, intent:// або tg://");
+    return;
+  }
+  const rate = parseFloat(document.getElementById("newSrvRate").value) || 0;
+  const account = document.getElementById("newSrvAcc").value.trim();
+  const hint = document.getElementById("newSrvHint").value.trim() || "Фіксований щомісячний платіж";
+  const code = "custom_" + Date.now();
+
+  appData.tariffs.push({
+    code,
+    name,
+    style: "srv-custom",
+    rate,
+    account,
+    hint,
+    url,
+    isCustom: true
+  });
+
+  saveLocal();
+  closeAddServiceModal();
+  renderTariffs();
+  renderCustomMonthServices();
+  recalc();
+  renderStats();
+  pushToCloud(false);
+  showToast("Послугу «" + name + "» додано!");
+}
+
+async function deleteCustomService(idx) {
+  const t = appData.tariffs[idx];
+  if (!t || CORE_TARIFF_CODES.includes(t.code)) return;
+  const ok = await showConfirmDialog({
+    title: "Видалення послуги",
+    message: `Видалити послугу «${t.name}» зі списку?\nІсторичні суми в уже збережених місяцях залишаться у полі custom.`,
+    okText: "Видалити",
+    danger: true
+  });
+  if (!ok) return;
+  if (editingTariffIdx === idx) editingTariffIdx = -1;
+  appData.tariffs.splice(idx, 1);
+  saveLocal();
+  renderTariffs();
+  renderCustomMonthServices();
+  recalc();
+  renderStats();
+  pushToCloud(false);
+  showToast("Послугу видалено");
+}
+
+function renderCustomMonthServices(monthObj = null) {
+  const container = document.getElementById("customMonthServicesContainer");
+  if (!container) return;
+  const customs = getCustomTariffs();
+  if (customs.length === 0) {
+    container.innerHTML = "";
+    return;
+  }
+  const savedList = (monthObj && Array.isArray(monthObj.custom)) ? monthObj.custom : [];
+  const disabledAttr = isFormLocked ? "disabled" : "";
+  container.innerHTML = customs.map(t => {
+    const saved = savedList.find(c => c.code === t.code);
+    const tariffVal = saved !== undefined ? (saved.tariff ?? t.rate) : t.rate;
+    const otherVal = saved && saved.other ? saved.other : "";
+    const sumVal = (Number(tariffVal) || 0) + (Number(otherVal) || 0);
+    return `
+      <div class="srv-card srv-custom" data-custom-code="${escapeHtml(t.code)}">
+        <div class="tariff-head" style="margin-bottom:8px;"><span>✨</span><span>${escapeHtml(t.name)}</span></div>
+        <div class="grid-2">
+          <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="c_tariff_${escapeHtml(t.code)}" value="${tariffVal}" ${disabledAttr} oninput="recalc()"></div>
+          <div><label>Інше (грн)</label><input type="number" step="any" id="c_other_${escapeHtml(t.code)}" value="${otherVal}" placeholder="0.00" ${disabledAttr} oninput="recalc()"></div>
+        </div>
+        <div class="calc-box">
+          <span>До сплати:</span>
+          <strong id="c_sum_${escapeHtml(t.code)}">${sumVal.toFixed(2)} грн</strong>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function collectCustomServicesFromForm() {
+  return getCustomTariffs().map(t => {
+    const tEl = document.getElementById("c_tariff_" + t.code);
+    const oEl = document.getElementById("c_other_" + t.code);
+    const tariff = tEl ? (parseFloat(tEl.value) || 0) : (Number(t.rate) || 0);
+    const other = oEl ? (parseFloat(oEl.value) || 0) : 0;
+    const sum = tariff + other;
+    return { code: t.code, name: t.name, tariff, other, sum };
+  });
 }
 
 function renderAll() {
