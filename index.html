@@ -444,6 +444,9 @@
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     font-weight: 600;
   }
+  .ref-acc-input:disabled {
+    text-align: right;
+  }
 
   /* ==================== BUTTONS ==================== */
   .btn-icon-action {
@@ -2165,6 +2168,36 @@ try {
 /* ==================== DATA & SYNC ==================== */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7ZwjdV_ugMjVqa-cCIhbqziUldThyjOUCpJp4vgEeniXVmw_5/exec";
 const STORAGE_KEY = "komunalka_cloud_v1";
+const SYNC_TOKEN_KEY = "dimiy_sync_token";
+
+function getSyncToken() {
+  let token = "";
+  try {
+    token = (localStorage.getItem(SYNC_TOKEN_KEY) || "").trim();
+  } catch (e) {}
+  if (!token) {
+    const entered = prompt("Введіть пароль синхронізації з Google Таблицею:");
+    if (entered !== null && entered.trim() !== "") {
+      token = entered.trim();
+      try {
+        localStorage.setItem(SYNC_TOKEN_KEY, token);
+      } catch (e) {}
+    }
+  }
+  return token;
+}
+
+function isInvalidTokenMessage(msg) {
+  const s = String(msg || "").toLowerCase();
+  return s.includes("невірний пароль") ||
+         s.includes("неправильний пароль") ||
+         s.includes("пароль") ||
+         s.includes("token") ||
+         s.includes("токен") ||
+         s.includes("unauthorized") ||
+         s.includes("access denied") ||
+         s.includes("доступ заборонено");
+}
 
 const DEFAULT_DATA = {
   profile: {
@@ -2354,9 +2387,18 @@ async function pushToCloud(manual = false, deletedMonth = "") {
   setCloudButtonsBusy(true, "push");
   setSyncStatus("syncing", "Збереження…");
 
+  const syncToken = getSyncToken();
+  if (!syncToken) {
+    setCloudButtonsBusy(false, "");
+    setSyncStatus("offline", "Потрібен пароль");
+    if (manual) showToast("Синхронізацію скасовано: не введено пароль");
+    return;
+  }
+
   const payload = JSON.stringify({
     action: deletedMonth ? "sync_with_delete" : "sync",
     deletedMonth: deletedMonth || "",
+    token: syncToken,
     profile: appData.profile,
     tariffs: appData.tariffs,
     months: appData.months
@@ -2382,13 +2424,25 @@ async function pushToCloud(manual = false, deletedMonth = "") {
 
         let serverOk = true;
         let serverMsg = "";
+        let isAuthErr = false;
         try {
           const result = await res.json();
           if (result && (result.status === "error" || result.ok === false)) {
             serverOk = false;
             serverMsg = result.message || result.error || "";
+            if (result.status === "error" && isInvalidTokenMessage(serverMsg)) {
+              isAuthErr = true;
+            }
           }
         } catch (_) {}
+        if (isAuthErr) {
+          try { localStorage.removeItem(SYNC_TOKEN_KEY); } catch (_) {}
+          appData.pendingSync = true;
+          saveLocal();
+          setSyncStatus("offline", "Невірний пароль");
+          showToast(serverMsg || "Невірний пароль синхронізації. Спробуйте ще раз.");
+          return;
+        }
         if (!serverOk) throw new Error(serverMsg ? ("Server: " + serverMsg) : "Server returned error status");
 
         appData.pendingSync = false;
@@ -2422,8 +2476,18 @@ async function pullFromCloud(silent = false) {
     return;
   }
 
+  const syncToken = getSyncToken();
+  if (!syncToken) {
+    setSyncStatus("offline", "Потрібен пароль");
+    if (!silent) showToast("Синхронізацію скасовано: не введено пароль");
+    return;
+  }
+
   setCloudButtonsBusy(true, "pull");
   setSyncStatus("syncing", "Оновлення…");
+
+  const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+  const pullUrl = SCRIPT_URL + sep + "token=" + encodeURIComponent(syncToken);
 
   const maxAttempts = 2;
   let lastErr = null;
@@ -2431,9 +2495,20 @@ async function pullFromCloud(silent = false) {
   try {
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
-        const res = await fetchWithTimeout(SCRIPT_URL, {}, 25000);
+        const res = await fetchWithTimeout(pullUrl, {}, 25000);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
+
+        if (data && data.status === "error") {
+          const serverMsg = data.message || data.error || "Помилка сервера";
+          if (isInvalidTokenMessage(serverMsg)) {
+            try { localStorage.removeItem(SYNC_TOKEN_KEY); } catch (_) {}
+            setSyncStatus("offline", "Невірний пароль");
+            showToast(serverMsg || "Невірний пароль синхронізації. Спробуйте ще раз.");
+            return;
+          }
+          throw new Error(serverMsg);
+        }
 
         if (data && data.status !== "empty") {
           if (data.profile && (data.profile.owner || data.profile.address)) {
