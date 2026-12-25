@@ -2,1158 +2,1143 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b2430">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07161d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>ДіМій</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #1e3a8a;
-    --primary-light: #3b82f6;
-    --accent-warm: #d97706;
-    --bg: #f1f5f9;
+    --primary: #0b4f60;
+    --primary-hover: #0d5d71;
+    --accent: #0b5669;
+    --accent-gold: #d97706;
+    --bg: #edf4f6;
+    --header-bg: #0b3b49;
+    --nav-bg: rgba(255, 255, 255, 0.95);
     --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --radius-card: 14px;
-    --radius-ctrl: 10px;
-    --radius-chip: 12px;
+    --card-sub: #f6fafb;
+    --input-bg: #f4f9fa;
+    --input-border: #b9d4dd;
+    --input-dis-bg: #edf4f6;
+    --input-dis-border: #d3e5eb;
+    --input-dis-text: #315561;
+    --text: #072028;
+    --muted: #4c727e;
+    --border: #c7dfe6;
+    --divider: #e2eef2;
+    --btn-soft: #eaf3f6;
+    --btn-soft-text: #0c3f4d;
+    --btn-soft-hover: #d8eaef;
+    --danger: #e11d48;
+    --warn: #ea580c;
+    --radius-card: 16px;
+    --radius-ctrl: 12px;
+    --radius-sm: 10px;
+    --sticky-bar-h: 64px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
+  body.theme-dark {
+    --primary: #17b6c6;
+    --primary-hover: #2ad0e0;
+    --accent: #22d3ee;
+    --accent-gold: #fbbf24;
+    --bg: #050d11;
+    --header-bg: #07161d;
+    --nav-bg: rgba(7, 22, 29, 0.95);
+    --card: #091c24;
+    --card-sub: #06151c;
+    --input-bg: #051117;
+    --input-border: #1c4f60;
+    --input-dis-bg: #0c2530;
+    --input-dis-border: #153e4c;
+    --input-dis-text: rgba(207, 250, 254, 0.82);
+    --text: #e6f5f8;
+    --muted: rgba(165, 243, 252, 0.62);
+    --border: #163f4d;
+    --divider: #12323e;
+    --btn-soft: #0e2a35;
+    --btn-soft-text: #cffafe;
+    --btn-soft-hover: #143a49;
+    --danger: #fb7185;
+    --warn: #fb923c;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body.theme-dark {
+    background-image: radial-gradient(circle at 50% 0%, rgba(20, 184, 200, 0.14) 0%, rgba(8, 30, 38, 0.08) 42%, transparent 72%);
+    background-repeat: no-repeat;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+
+  .tabular-nums,
   input[type="number"],
   .calc-box strong,
-  .stat-row strong,
-  .stat-pct,
-  .total-banner .val,
-  .sum-chip,
-  .month-info strong,
+  .stat-row-sum,
+  .hero-val,
+  .hero-avg,
+  .pinned-total-val,
+  .month-total-txt,
   .sync-time {
     font-variant-numeric: tabular-nums;
   }
 
+  /* ==================== HEADER ==================== */
   header {
-    background: linear-gradient(135deg, #0b1c26 0%, #1c3542 100%);
-    color: #fff;
-    padding: 9px 14px;
-    min-height: 76px;
+    height: 58px;
+    padding: 0 14px;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.14);
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    background: var(--header-bg);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  body.theme-dark header {
+    border-bottom: 1px solid #153e4c;
+  }
+
+  .header-brand {
+    display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
   }
-  header h1 {
-    font-size: 18px;
-    font-weight: 700;
-    display: flex;
+
+  .header-app-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #040a0c;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    margin-left: 2px;
+    justify-content: center;
+    flex-shrink: 0;
   }
   .header-app-icon {
-    width: 68px;
-    height: 68px;
-    border-radius: var(--radius-card);
-    object-fit: contain;
-    padding: 0;
-    background: #0d131a;
-    border: 1.5px solid #22d3ee;
-    box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
-    flex-shrink: 0;
-    margin-right: 4px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.06);
   }
-  .sync-badge {
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: var(--radius-chip);
-    background: rgba(255,255,255,0.18);
+  .header-app-icon-fallback {
+    width: 24px;
+    height: 24px;
+    display: none;
+  }
+
+  .brand-wordmark {
+    height: 22px;
+    width: auto;
+    color: #ffffff;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .header-right {
     display: flex;
     align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    text-align: right;
-    line-height: 1.2;
-    transition: background 0.15s ease;
+    gap: 4px;
+    flex-shrink: 0;
   }
-  .sync-badge.is-offline {
-    background: rgba(245, 158, 11, 0.32);
-    border: 1px solid rgba(254, 243, 199, 0.45);
-  }
-  .sync-badge:active { background: rgba(255,255,255,0.3); }
-  .sync-badge-text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-  .sync-time {
-    font-size: 9.5px;
-    opacity: 0.85;
-    font-weight: 400;
-  }
-  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
-  .sync-dot.offline { background: var(--warning); }
-  .sync-dot.syncing { background: #fbbf24; animation: pulse 1s infinite; }
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
 
-  .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+  .sync-badge {
+    height: 40px;
+    padding: 0 10px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(207, 250, 254, 0.92);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .sync-badge:hover { background: rgba(255, 255, 255, 0.1); }
+  .sync-badge.is-syncing { color: #a5f3fc; }
+  .sync-badge.is-offline { color: #fdba74; }
+  .sync-badge.is-offline:hover { background: rgba(251, 146, 60, 0.16); }
+
+  .sync-ico {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sync-ico-ok { color: #fbbf24; }
+  .sync-ico-sync { color: #67e8f9; animation: spin 0.9s linear infinite; }
+  .sync-ico-off { color: #fb923c; }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    color: #cffafe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  .theme-toggle:hover { background: rgba(255, 255, 255, 0.1); }
+  .theme-toggle:active { transform: scale(0.92); }
+
+  /* ==================== LAYOUT ==================== */
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 12px 14px 16px;
+  }
+  .container.is-payment-tab {
+    padding-top: 0;
+  }
+
   .tab-content { display: none; }
-  .tab-content.active { display: block; animation: tabFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tab-content.active {
+    display: block;
+    animation: tabFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
   @keyframes tabFadeIn {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
+  /* ==================== CARDS & HEADERS ==================== */
   .card {
     background: var(--card);
+    border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    padding: 14px;
+    padding: 16px;
     margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-    border: 1px solid #e2e8f0;
-  }
-  .card.is-editing {
-    border: 1.5px solid #d97706;
-    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
-  }
-  .card.is-locked {
-    border-color: #94a3b8;
-    background: #f8fafc;
-  }
-  .card.is-locked input:disabled,
-  .card.is-locked select:disabled:not(#mName) {
-    background: #e2e8f0;
-    color: #0f172a;
-    -webkit-text-fill-color: #0f172a;
-    border-color: #94a3b8;
-    opacity: 1;
-    cursor: not-allowed;
-  }
-  .lock-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    color: #334155;
-    background: #e2e8f0;
-    border-radius: var(--radius-chip);
-    padding: 3px 8px;
-  }
-  .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e2e8f0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
   }
 
-  .consumer-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(145deg, #f8fafc 0%, #fef9ec 100%);
-    border: 1.5px solid #cbd5e1;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  }
-  .consumer-card .card-title {
-    color: #1e3a8a;
-    font-size: 17px;
-    font-weight: 800;
-    border-bottom-color: #e2e8f0;
+  .block-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
   }
-  .consumer-title-left {
+
+  .block-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    min-width: 0;
   }
-  .consumer-title-left .id-badge svg {
-    width: 21px;
-    height: 16px;
+
+  .block-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
     flex-shrink: 0;
   }
-  .card-edit-btn {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid #cbd5e1;
-    color: #1e3a8a;
-    border-radius: var(--radius-ctrl);
-    padding: 4px 9px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
+
+  /* Service Icon Tinted Squares */
+  .srv-ico-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
     flex-shrink: 0;
-    transition: background 0.15s ease, transform 0.12s ease;
   }
-  .card-edit-btn:active { transform: scale(0.95); }
-  .card-edit-btn.is-saving {
-    background: #10b981;
-    border-color: #059669;
-    color: #ffffff;
+  .srv-ico-box.sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
   }
-  .consumer-card input:disabled,
-  .srv-card.is-ref-locked input:disabled {
-    background: rgba(226, 232, 240, 0.55);
-    color: #0f172a;
-    -webkit-text-fill-color: #0f172a;
-    border-color: #cbd5e1;
+  .ico-light { background: rgba(245, 158, 11, 0.14); color: #d97706; }
+  .ico-gas { background: rgba(249, 115, 22, 0.14); color: #ea580c; }
+  .ico-dist { background: rgba(234, 179, 8, 0.14); color: #ca8a04; }
+  .ico-water { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
+  .ico-garbage { background: rgba(16, 185, 129, 0.14); color: #059669; }
+  .ico-custom { background: rgba(20, 184, 166, 0.14); color: #0d9488; }
+
+  body.theme-dark .ico-light { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
+  body.theme-dark .ico-gas { background: rgba(251, 146, 60, 0.14); color: #fb923c; }
+  body.theme-dark .ico-dist { background: rgba(250, 204, 21, 0.12); color: #facc15; }
+  body.theme-dark .ico-water { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+  body.theme-dark .ico-garbage { background: rgba(52, 211, 153, 0.14); color: #34d399; }
+  body.theme-dark .ico-custom { background: rgba(45, 212, 191, 0.14); color: #2dd4bf; }
+
+  /* ==================== FORMS & INPUTS ==================== */
+  .form-group { margin-bottom: 10px; }
+  .form-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  input, select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #0e7490;
+  }
+  body.theme-dark input:focus,
+  body.theme-dark select:focus {
+    border-color: #22d3ee;
+  }
+
+  input:disabled,
+  select:disabled:not(#mName) {
+    background: var(--input-dis-bg);
+    border-color: var(--input-dis-border);
+    color: var(--input-dis-text);
+    -webkit-text-fill-color: var(--input-dis-text);
     opacity: 1;
     cursor: default;
   }
-  .srv-card-head-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 4px;
+
+  input.input-error {
+    border-color: #f43f5e !important;
+    background: #fff1f2 !important;
+    color: #be123c !important;
+    -webkit-text-fill-color: #be123c !important;
   }
-  .srv-card-head-row .tariff-head {
-    margin-bottom: 0;
-  }
-  .ref-url-group {
-    margin-top: 8px;
-  }
-  .ref-url-group label {
-    font-size: 11.5px;
-    color: #475569;
-    margin-bottom: 3px;
-  }
-  .consumer-card label {
-    color: #92400e;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .consumer-card input {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1.5px solid #cbd5e1;
-    border-radius: var(--radius-ctrl);
-    padding: 10px 12px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #0f172a;
-  }
-  .consumer-card input:focus {
-    border-color: #d97706;
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+  body.theme-dark input.input-error {
+    background: rgba(136, 19, 55, 0.45) !important;
+    color: #fecdd3 !important;
+    -webkit-text-fill-color: #fecdd3 !important;
   }
 
-  .stat-row {
+  .meter-warning {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #be123c;
+  }
+  body.theme-dark .meter-warning { color: #fda4af; }
+  .meter-warning.show { display: flex; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid-3 input { padding: 0 10px; font-size: 15px; }
+  .grid-3 label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Compact Tariff column on Data tab so full account number fits */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 8px;
+    align-items: end;
+  }
+  .ref-grid.is-water {
+    align-items: start;
+  }
+  .ref-tariff-stack {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding: 9px 11px;
-    border-radius: var(--radius-ctrl);
-    margin-bottom: 8px;
-    font-size: 13.5px;
-    border: 1px solid #e2e8f0;
-  }
-  .stat-row-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     gap: 8px;
-    width: 100%;
   }
-  .stat-row strong {
-    color: var(--text);
-    text-align: right;
-    font-size: 13px;
+  .ref-grid label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .stat-bar-track {
-    width: 100%;
-    height: 6px;
-    border-radius: 99px;
-    background: rgba(15, 23, 42, 0.08);
+  .ref-tariff-input {
+    height: 40px;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+  .ref-acc-wrap {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ref-acc-input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 13.5px;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-weight: 600;
+  }
+
+  /* ==================== BUTTONS ==================== */
+  .btn-icon-action {
+    height: 36px;
+    min-width: 36px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--btn-soft);
+    color: var(--btn-soft-text);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  .btn-icon-action:hover { background: var(--btn-soft-hover); }
+  .btn-icon-action:active { transform: scale(0.96); }
+  .btn-icon-action.is-saving {
+    background: #0b4f60;
+    color: #ffffff;
+  }
+  body.theme-dark .btn-icon-action.is-saving {
+    background: #fbbf24;
+    color: #08151a;
+  }
+  .btn-icon-action.is-danger {
+    background: transparent;
+    border: 1px solid var(--input-dis-border);
+    color: var(--muted);
+    padding: 0;
+    width: 36px;
+  }
+  .btn-icon-action.is-danger:hover {
+    border-color: #f43f5e;
+    color: var(--danger);
+  }
+
+  .btn-copy {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 11px;
+    background: var(--btn-soft);
+    color: var(--btn-soft-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+  .btn-copy:hover { background: var(--btn-soft-hover); }
+  .btn-copy:active { transform: scale(0.95); }
+  .btn-copy.is-copied {
+    background: #fbbf24 !important;
+    color: #07161c !important;
+  }
+
+  /* ==================== OVERVIEW ==================== */
+  .hero-card {
+    border-radius: var(--radius-card);
+    padding: 16px;
+    margin-bottom: 12px;
+    color: #ffffff;
+    border: 1px solid #185466;
+    background: linear-gradient(150deg, #0d323f 0%, #09242f 60%, #061820 100%);
+    position: relative;
     overflow: hidden;
   }
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    top: -48px;
+    right: -40px;
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(207, 250, 254, 0.78);
+  }
+  .hero-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #fcd34d;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-val {
+    margin-top: 6px;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-avg {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: rgba(207, 250, 254, 0.75);
+  }
+  .hero-stack-bar {
+    margin-top: 14px;
+    height: 8px;
+    width: 100%;
+    border-radius: 99px;
+    background: #041015;
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+  }
+  .hero-seg { height: 100%; transition: width 0.35s ease; }
+
+  .stat-list { margin: 0 -16px; }
+  .stat-row {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stat-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .stat-row-main { flex: 1; min-width: 0; }
+  .stat-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .stat-row-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-row-sum {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .stat-row-meta {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-bar-track {
+    margin-top: 6px;
+    height: 6px;
+    width: 100%;
+    border-radius: 99px;
+    background: #e4eff2;
+    overflow: hidden;
+  }
+  body.theme-dark .stat-bar-track { background: #051218; }
   .stat-bar-fill {
     height: 100%;
     border-radius: 99px;
     width: 0%;
     transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .bar-light { background: linear-gradient(90deg, #eab308, #facc15); }
-  .bar-gas { background: linear-gradient(90deg, #ea580c, #fb923c); }
-  .bar-dist { background: linear-gradient(90deg, #9333ea, #c084fc); }
-  .bar-water { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-  .bar-garbage { background: linear-gradient(90deg, #16a34a, #4ade80); }
-  .stat-pct {
+  .bar-light { background: #fbbf24; }
+  .bar-gas { background: #f97316; }
+  .bar-dist { background: #facc15; }
+  .bar-water { background: #38bdf8; }
+  .bar-garbage { background: #34d399; }
+  .bar-custom { background: #2dd4bf; }
+
+  /* Sync & Local Files Card */
+  .cloud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-cloud-primary,
+  .btn-cloud-secondary {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-ctrl);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+  }
+  .btn-cloud-primary {
+    border: none;
+    background: #0b4f60;
+    color: #ffffff;
+  }
+  body.theme-dark .btn-cloud-primary {
+    background: #17b6c6;
+    color: #031318;
+  }
+  .btn-cloud-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-cloud-secondary {
+    background: var(--btn-soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  body.theme-dark .btn-cloud-secondary {
+    border-color: #1e5466;
+  }
+  .btn-cloud-secondary:hover:not(:disabled) { background: var(--btn-soft-hover); }
+  .btn-cloud-primary:disabled,
+  .btn-cloud-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-cloud-primary:active:not(:disabled),
+  .btn-cloud-secondary:active:not(:disabled) { transform: scale(0.98); }
+
+  .sync-divider {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .sync-section-label {
     font-size: 11px;
     font-weight: 700;
     color: var(--muted);
-    margin-left: 4px;
+    margin-bottom: 8px;
   }
 
-  .sync-card {
-    position: relative;
-    overflow: hidden;
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: var(--radius-card);
-    padding: 16px 14px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-  }
-  .sync-card-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0f172a;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid #cbd5e1;
-  }
-  .sync-section-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #64748b;
-    margin-bottom: 10px;
-  }
-  .btn-cloud-primary {
-    width: 100%;
-    padding: 12px 14px;
-    border: none;
-    border-radius: var(--radius-ctrl);
-    background: var(--primary);
-    color: #ffffff;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.18);
-    transition: transform 0.12s ease, opacity 0.15s ease;
-  }
-  .btn-cloud-primary:active:not(:disabled) { transform: scale(0.985); opacity: 0.94; }
-  .btn-cloud-primary:disabled,
-  .btn-cloud-outline:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-  }
-  .btn-cloud-primary .btn-main {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .btn-cloud-primary .btn-sub {
-    font-size: 12px;
-    font-weight: 400;
-    opacity: 0.92;
-  }
-
-  .btn-cloud-outline {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid var(--primary);
-    border-radius: var(--radius-ctrl);
-    background: #ffffff;
-    color: #0f172a;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    margin-bottom: 14px;
-    transition: transform 0.12s ease, background 0.15s ease;
-  }
-  .btn-cloud-outline:active:not(:disabled) { transform: scale(0.985); background: #fffbeb; }
-  .btn-cloud-outline .btn-main {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .btn-cloud-outline .btn-sub {
-    font-size: 12px;
-    font-weight: 500;
-    color: #64748b;
-  }
-
-  .sync-divider {
-    border: none;
-    border-top: 1px dashed #cbd5e1;
-    margin: 4px 0 12px;
-  }
-
+  /* Original colors preserved for Локальні файли tiles */
   .local-tiles {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    align-items: stretch;
   }
   .local-tile {
+    border-radius: var(--radius-ctrl);
+    border: 1.5px solid;
+    padding: 10px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 14px 6px;
-    border-radius: var(--radius-ctrl);
     cursor: pointer;
-    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-    min-height: 114px;
-    width: 100%;
-    border-width: 1.5px;
-    border-style: solid;
+    transition: transform 0.12s ease;
   }
   .local-tile:active { transform: scale(0.97); }
-  .local-tile .tile-ico {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-    line-height: 1;
-  }
+  .local-tile svg { width: 20px; height: 20px; margin-bottom: 5px; }
   .local-tile .tile-title {
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 700;
     color: #0f172a;
     line-height: 1.2;
   }
   .local-tile .tile-sub {
-    font-size: 11px;
+    font-size: 10.5px;
     color: #475569;
-    margin-top: 3px;
-    line-height: 1.2;
+    margin-top: 1px;
   }
-  .tile-excel {
-    background: #ecfdf5;
-    border-color: #10b981;
-    color: #10b981;
-  }
-  .tile-backup {
-    background: #eff6ff;
-    border-color: #38bdf8;
-    color: #38bdf8;
-  }
-  .tile-restore {
-    background: #fef9c3;
-    border-color: #f59e0b;
-    color: #f59e0b;
-  }
+  body.theme-dark .local-tile .tile-title { color: #f1f5f9; }
+  body.theme-dark .local-tile .tile-sub { color: #94a3b8; }
 
-  /* Без кольорових лівих меж у послугах — м'який тон та акцент у колір послуги */
-  .srv-card { border-radius: var(--radius-ctrl); padding: 11px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
-  .srv-light { background: #fefce8; border-color: rgba(234, 179, 8, 0.35); }
-  .srv-gas { background: #fff7ed; border-color: rgba(249, 115, 22, 0.35); }
-  .srv-dist { background: #faf5ff; border-color: rgba(168, 85, 247, 0.35); }
-  .srv-water { background: #f0f9ff; border-color: rgba(14, 165, 233, 0.35); }
-  .srv-garbage { background: #f0fdf4; border-color: rgba(34, 197, 94, 0.35); }
+  .tile-excel { background: #ecfdf5; border-color: #10b981; color: #047857; }
+  .tile-backup { background: #eff6ff; border-color: #38bdf8; color: #0284c7; }
+  .tile-restore { background: #fef9c3; border-color: #f59e0b; color: #d97706; }
 
-  .month-card-header {
+  body.theme-dark .tile-excel { background: #0f1d19; border-color: rgba(16, 185, 129, 0.55); color: #34d399; }
+  body.theme-dark .tile-backup { background: #0f1924; border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
+  body.theme-dark .tile-restore { background: #1e190f; border-color: rgba(245, 158, 11, 0.55); color: #fbbf24; }
+
+  /* ==================== PAYMENT TAB ==================== */
+  .pinned-total-bar {
+    position: sticky;
+    top: 58px;
+    z-index: 90;
+    margin: 0 -14px 12px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: #1e3a8a;
-    font-size: 17px;
-    font-weight: 800;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1.5px solid #cbd5e1;
+    justify-content: space-between;
+    gap: 10px;
   }
-  .month-card-header svg {
-    width: 21px;
-    height: 21px;
+  body.theme-dark .pinned-total-bar {
+    background: rgba(7, 24, 32, 0.96);
+    border-bottom-color: #153e4c;
+  }
+
+  .pinned-total-meta { min-width: 0; }
+  .pinned-total-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pinned-total-lbl.is-editing {
+    color: #d97706;
+  }
+  body.theme-dark .pinned-total-lbl.is-editing {
+    color: #fcd34d;
+  }
+  .pinned-total-val {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .pinned-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     flex-shrink: 0;
   }
-  #tab-ref .card-title {
-    justify-content: center;
-    font-size: 17px;
-    font-weight: 800;
-  }
-  .month-select-box {
-    position: relative;
-    background: #f8fafc;
-    border: 1.5px solid #94a3b8;
+
+  .btn-pinned-primary {
+    height: 44px;
+    padding: 0 15px;
+    border: none;
     border-radius: var(--radius-ctrl);
-    padding: 14px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    background: #0b4f60;
+    color: #ffffff;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+  body.theme-dark .btn-pinned-primary {
+    background: #17b6c6;
+    color: #031318;
+  }
+  .btn-pinned-primary.is-update {
+    background: #0b4f60;
+    color: #ffffff;
+  }
+  body.theme-dark .btn-pinned-primary.is-update {
+    background: #fbbf24;
+    color: #08151a;
+  }
+  .btn-pinned-soft {
+    height: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: var(--radius-ctrl);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    background: var(--btn-soft);
+    color: var(--btn-soft-text);
+  }
+  body.theme-dark .btn-pinned-soft {
+    color: #fcd34d;
+  }
+  .btn-pinned-cancel {
+    width: 40px;
+    height: 44px;
+    border-radius: var(--radius-ctrl);
+    border: 1px solid var(--input-border);
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Month Stepper Card */
+  .month-stepper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 6px;
     margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
-  .month-select-box .month-select-wrap {
+  .stepper-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--btn-soft-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .stepper-btn:hover:not(:disabled) { background: var(--btn-soft); }
+  .stepper-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .stepper-center {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
     position: relative;
-    width: 100%;
   }
-  .month-select-box select {
+  .stepper-month-select {
     appearance: none;
     -webkit-appearance: none;
-    background: #ffffff;
-    border: 1.5px solid #64748b;
-    border-radius: var(--radius-ctrl);
-    padding: 12px 40px 12px 14px;
+    border: none;
+    background: transparent;
+    height: auto;
+    padding: 2px 4px;
+    font-size: 16px;
     font-weight: 800;
-    font-size: 19px;
-    color: #0f172a;
+    color: var(--text);
     text-align: center;
     text-align-last: center;
     cursor: pointer;
+    width: auto;
+    max-width: 100%;
   }
-  .month-select-chevron {
-    pointer-events: none;
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #475569;
+  .stepper-status {
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 4px;
   }
+  .stepper-status.is-saved { color: #d97706; }
+  body.theme-dark .stepper-status.is-saved { color: #fcd34d; }
+  .stepper-status.is-editing { color: #0b5669; }
+  body.theme-dark .stepper-status.is-editing { color: #67e8f9; }
 
-  .saved-months-header {
+  /* Calc footer inside service card */
+  .calc-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
     display: flex;
     align-items: center;
-    gap: 7px;
-    margin: 16px 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #cbd5e1;
-    color: #64748b;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
   }
-  .saved-months-header svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-  }
+  .calc-box b { color: var(--text); }
+  .calc-box strong { font-size: 15px; font-weight: 800; color: var(--text); }
 
-  input.input-error {
-    border-color: var(--danger) !important;
-    background: #fef2f2 !important;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16) !important;
-  }
-  .meter-warning {
-    display: none;
-    color: #b91c1c;
-    background: #fee2e2;
-    border: 1px solid #fecaca;
-    border-radius: var(--radius-ctrl);
-    padding: 5px 8px;
-    font-size: 11.5px;
-    font-weight: 600;
-    margin-top: 6px;
-  }
-  .meter-warning.show { display: block; }
-
-  .summary-chips {
+  /* Saved Months List */
+  .months-list { margin: 0 -16px; }
+  .month-row {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--divider);
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 10px 0 6px;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: background-color 0.15s ease;
   }
-  .sum-chip {
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: var(--radius-chip);
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    color: #1e293b;
-  }
-  .sum-chip.chip-light { background: #fefce8; border-color: #fde047; color: #854d0e; }
-  .sum-chip.chip-gas { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
-  .sum-chip.chip-dist { background: #faf5ff; border-color: #d8b4fe; color: #6b21a8; }
-  .sum-chip.chip-water { background: #f0f9ff; border-color: #7dd3fc; color: #075985; }
-  .sum-chip.chip-garbage { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  .month-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .month-row.is-active-edit { background: #e8f4f8; }
+  body.theme-dark .month-row.is-active-edit { background: #0d2a36; }
 
-  .form-group { margin-bottom: 10px; }
-  .form-group:last-child { margin-bottom: 0; }
-  label { display: block; font-size: 12px; color: #475569; margin-bottom: 4px; font-weight: 600; }
-  input, select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-ctrl);
-    font-size: 15px;
-    background: #ffffff;
+  .month-row-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .month-check-ico { color: #f59e0b; flex-shrink: 0; }
+  body.theme-dark .month-check-ico { color: #fbbf24; }
+  .month-name-txt {
+    font-size: 14px;
+    font-weight: 700;
     color: var(--text);
   }
-  input:focus, select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.18); }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .grid-water-ref { display: grid; grid-template-columns: 0.72fr 0.72fr 1.36fr; gap: 6px; align-items: end; }
-  .grid-water-ref > div { display: flex; flex-direction: column; justify-content: flex-end; }
-  .grid-water-ref label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
-  .grid-water-ref input { padding: 10px 8px; font-size: 14px; }
-  .grid-water-ref .acc-wrap { gap: 4px; }
-  .grid-water-ref .btn-copy { padding: 0 9px; font-size: 15px; }
-
-  .calc-box {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: var(--radius-ctrl);
-    padding: 8px 10px;
-    margin-top: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-  }
-  .calc-box strong { font-size: 15px; color: var(--primary); }
-
-  .total-banner {
-    background: var(--primary);
-    color: #fff;
-    border-radius: var(--radius-card);
-    padding: 16px;
-    text-align: center;
-    margin: 10px 0 14px;
-  }
-  .total-banner .lbl { font-size: 12px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
-  .total-banner .val { font-size: 26px; font-weight: 800; margin-top: 4px; }
-  .total-banner .avg { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-
-  .btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: var(--radius-ctrl);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-success {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    color: #fff;
-    box-shadow: 0 3px 10px rgba(16, 185, 129, 0.22);
-    transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  }
-  .btn-success:active:not(:disabled) {
-    transform: scale(0.985);
-    filter: brightness(0.96);
-  }
-  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
-  .btn-danger {
-    background: transparent;
-    color: #94a3b8;
-    border: 1px solid #e2e8f0;
-    padding: 6px 10px;
-    font-size: 12px;
-    width: auto;
-    margin: 0;
-  }
-  .btn-danger:active { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
-  .btn-edit { background: #e0f2fe; color: #0369a1; padding: 6px 10px; font-size: 12px; width: auto; margin: 0; }
-  .btn-copy { background: #e2e8f0; color: #1e293b; border: none; border-radius: var(--radius-ctrl); padding: 0 12px; font-size: 16px; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s ease, color 0.15s ease; }
-  .btn-copy.is-copied { background: #10b981 !important; color: #ffffff !important; }
-
-  .tariff-head { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--text); display: flex; align-items: center; gap: 6px; }
-  .tariff-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-  .acc-wrap { display: flex; gap: 6px; }
-  .tariff-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .btn-portal {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 11px; border-radius: var(--radius-ctrl); font-size: 12px; font-weight: 700;
-    text-decoration: none; background: #ffffff; color: #0f172a;
-    border: 1.5px solid #94a3b8; cursor: pointer;
-  }
-  .btn-portal:active { background: #e2e8f0; }
-
-  .month-card {
-    border: 1px solid #cbd5e1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .month-card.latest-month {
-    border: 1.5px solid #94a3b8;
-    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-  }
-  .month-card.is-active-edit {
-    border: 2px solid #f59e0b;
-    background: #fffbeb;
-  }
-  .latest-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    color: #92400e;
-    background: #fef3c7;
-    border-radius: var(--radius-chip);
-    padding: 2px 7px;
-    margin-left: 6px;
-    vertical-align: middle;
-  }
-  .other-note {
+  .month-edit-tag {
     font-size: 11px;
-    color: #b45309;
-    font-weight: 600;
-    margin-top: 2px;
+    font-weight: 700;
+    color: #0b5669;
+    margin-left: 4px;
   }
-  .month-info h3 { font-size: 16px; margin-bottom: 4px; }
-  .month-info p { font-size: 13px; color: var(--muted); }
-  .month-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  body.theme-dark .month-edit-tag { color: #fcd34d; }
+  .month-total-txt {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .month-meta-txt {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .month-other-note {
+    font-size: 11px;
+    color: #d97706;
+    font-weight: 600;
+  }
+  body.theme-dark .month-other-note { color: #fbbf24; }
+  .month-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
+  /* ==================== DATA TAB ==================== */
+  .ref-intro {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .ref-item {
+    border-radius: var(--radius-ctrl);
+    padding: 12px;
+    background: var(--card-sub);
+    border: 1px solid var(--divider);
+    margin-bottom: 10px;
+    transition: border-color 0.15s ease;
+  }
+  .ref-item:last-child { margin-bottom: 0; }
+  .ref-item.is-editing { border-color: #0e7490; }
+  body.theme-dark .ref-item.is-editing { border-color: #22d3ee; }
+
+  .ref-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ref-head-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ref-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ref-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ref-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 9px;
+  }
+  .ref-url-group { margin-top: 10px; }
+  .ref-url-group input { height: 40px; padding: 0 10px; font-size: 14px; font-weight: 500; }
+
+  .btn-portal {
+    margin-top: 10px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+  }
+  .btn-portal:hover { background: var(--btn-soft); }
+
+  .btn-add-service {
+    margin-top: 12px;
+    width: 100%;
+    height: 44px;
+    border-radius: var(--radius-ctrl);
+    border: 1px dashed #8db8c5;
+    background: transparent;
+    color: #0c4a5c;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  body.theme-dark .btn-add-service {
+    border-color: #1e5567;
+    color: #a5f3fc;
+  }
+  .btn-add-service:hover { border-color: #0e7490; }
+  body.theme-dark .btn-add-service:hover { border-color: #22d3ee; }
+
+  /* ==================== BOTTOM NAV ==================== */
   nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: #ffffff;
-    border-top: 1px solid #cbd5e1;
-    display: flex;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 0 8px env(safe-area-inset-bottom, 0px);
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     z-index: 100;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.07);
-    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
   }
+  body.theme-dark nav { border-top-color: #153e4c; }
+
   nav button {
     position: relative;
-    flex: 1;
     border: none;
     background: none;
-    padding: 8px 4px;
-    border-radius: var(--radius-ctrl);
-    font-size: 12px;
-    color: var(--muted);
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 3px;
-    cursor: pointer;
+    font-size: 11px;
     font-weight: 600;
-    transition: background 0.15s ease, color 0.15s ease;
+    color: #5b7f8b;
+    cursor: pointer;
+    transition: color 0.15s ease;
   }
-  nav button.active {
-    color: #0891b2;
-    background: #ecfeff;
-    font-weight: 700;
-    box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.35);
-  }
-  nav button .nav-ico-svg { transition: transform 0.18s ease; }
-  nav button.active .nav-ico-svg { transform: translateY(-1px) scale(1.05); }
+  body.theme-dark nav button { color: rgba(207, 250, 254, 0.45); }
+
+  nav button.active { color: var(--accent); font-weight: 700; }
   nav button.active::before {
     content: "";
     position: absolute;
-    top: -4px;
-    left: 24%;
-    right: 24%;
-    height: 3px;
-    border-radius: 0 0 3px 3px;
-    background: linear-gradient(90deg, #22d3ee, #06b6d4);
-    box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    top: 0;
+    left: 25%;
+    right: 25%;
+    height: 2.5px;
+    border-radius: 0 0 99px 99px;
+    background: var(--accent);
   }
   nav button .ico {
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  nav button span.ico { font-size: 19px; line-height: 1.1; }
 
+  /* ==================== TOAST & MODALS ==================== */
   .toast {
     position: fixed;
-    bottom: 80px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
-    background: #1e293b;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: var(--radius-chip);
-    font-size: 13px;
-    z-index: 200;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
+    z-index: 220;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #072028;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
     white-space: nowrap;
     max-width: 92vw;
     overflow: hidden;
     text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
+  body.theme-dark .toast { background: #0c2a35; }
   .toast.show { opacity: 1; }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .theme-toggle {
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.3);
-    color: #fff;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-ctrl);
-    font-size: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.15s ease, transform 0.12s ease;
-  }
-  .theme-toggle:active {
-    transform: scale(0.92);
-    background: rgba(255,255,255,0.28);
-  }
-
-  /* М'яка темна тема: без веселковіх рамок, без бірюзи, з неоновим акцентом у колір послуг */
-  body.theme-dark {
-    --primary: #fbbf24;
-    --primary-light: #f59e0b;
-    --bg: #0b0f14;
-    --card: #121820;
-    --text: #eef2f6;
-    --muted: #94a3b8;
-    --border: #263140;
-    background: radial-gradient(circle at 20% 0%, #151e29 0%, #0b0f14 60%, #070a0d 100%);
-    color: var(--text);
-  }
-  body.theme-dark header {
-    background: linear-gradient(135deg, #0d131a 0%, #1c2836 100%);
-    border-bottom: 1px solid rgba(251, 191, 36, 0.24);
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
-  }
-  body.theme-dark .header-app-icon,
-  body.theme-dark .header-app-icon-fallback {
-    width: 68px;
-    height: 68px;
-    border-radius: var(--radius-card);
-    border: 1.5px solid #22d3ee;
-    background: #0d131a;
-    box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
-  }
-  body.theme-dark .sync-badge {
-    background: rgba(18, 24, 32, 0.92);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-  }
-  body.theme-dark .theme-toggle {
-    background: rgba(18, 24, 32, 0.92);
-    border: 1px solid rgba(251, 191, 36, 0.32);
-  }
-  body.theme-dark .card,
-  body.theme-dark .consumer-card,
-  body.theme-dark .sync-card,
-  body.theme-dark .month-card,
-  body.theme-dark .month-card.latest-month,
-  body.theme-dark .card.is-locked {
-    background: #121820;
-    border: 1px solid #263140;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
-  }
-  body.theme-dark .card-title,
-  body.theme-dark .consumer-card .card-title,
-  body.theme-dark .month-card-header,
-  body.theme-dark .calc-box strong {
-    color: #fde68a;
-    border-bottom-color: #263140;
-  }
-  body.theme-dark label,
-  body.theme-dark .consumer-card label,
-  body.theme-dark .tariff-sub,
-  body.theme-dark .ref-url-group label {
-    color: #cbd5e1;
-  }
-  body.theme-dark .sync-section-label,
-  body.theme-dark .saved-months-header {
-    color: #94a3b8;
-  }
-  body.theme-dark .lock-pill {
-    background: #263140;
-    color: #e2e8f0;
-  }
-  body.theme-dark .card.is-locked input:disabled,
-  body.theme-dark .card.is-locked select:disabled:not(#mName) {
-    background: #0d131a;
-    color: #cbd5e1;
-    -webkit-text-fill-color: #cbd5e1;
-    border-color: #334155;
-  }
-  body.theme-dark .consumer-card input:disabled,
-  body.theme-dark .srv-card.is-ref-locked input:disabled {
-    background: #171c22;
-    color: #cbd5e1;
-    -webkit-text-fill-color: #cbd5e1;
-    border-color: #33404c;
-    opacity: 1;
-    cursor: default;
-  }
-  body.theme-dark .card-edit-btn {
-    background: #1c2229;
-    border-color: #475569;
-    color: #fde68a;
-  }
-  body.theme-dark .card-edit-btn.is-saving {
-    background: #0f766e;
-    border-color: #14b8a6;
-    color: #ffffff;
-  }
-
-  /* Послуги в темній темі: без лівої межі, м'який неоновий акцент у колір послуги */
-  body.theme-dark .stat-row.srv-light,
-  body.theme-dark .srv-card.srv-light {
-    border: 1.2px solid rgba(234, 179, 8, 0.55);
-    background: linear-gradient(135deg, rgba(234, 179, 8, 0.11) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(234, 179, 8, 0.16);
-  }
-  body.theme-dark .stat-row.srv-gas,
-  body.theme-dark .srv-card.srv-gas {
-    border: 1.2px solid rgba(249, 115, 22, 0.55);
-    background: linear-gradient(135deg, rgba(249, 115, 22, 0.11) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(249, 115, 22, 0.16);
-  }
-  body.theme-dark .stat-row.srv-dist,
-  body.theme-dark .srv-card.srv-dist {
-    border: 1.2px solid rgba(168, 85, 247, 0.55);
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.12) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.16);
-  }
-  body.theme-dark .stat-row.srv-water,
-  body.theme-dark .srv-card.srv-water {
-    border: 1.2px solid rgba(14, 165, 233, 0.55);
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.11) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(14, 165, 233, 0.16);
-  }
-  body.theme-dark .stat-row.srv-garbage,
-  body.theme-dark .srv-card.srv-garbage {
-    border: 1.2px solid rgba(34, 197, 94, 0.55);
-    background: linear-gradient(135deg, rgba(34, 197, 94, 0.11) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(34, 197, 94, 0.16);
-  }
-  body.theme-dark .srv-card .tariff-head {
-    color: #f1f5f9;
-  }
-  body.theme-dark .stat-row strong {
-    color: #f1f5f9;
-  }
-  body.theme-dark .stat-bar-track {
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  body.theme-dark .total-banner {
-    background: #121820;
-    border: 1.5px solid rgba(251, 191, 36, 0.45);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
-  }
-  body.theme-dark .btn-cloud-primary {
-    background: #0891b2;
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: #fff;
-  }
-  body.theme-dark .btn-cloud-outline,
-  body.theme-dark .local-tile,
-  body.theme-dark .btn-outline,
-  body.theme-dark .btn-portal {
-    background: #0e141b;
-    border: 1px solid #334155;
-    color: #eef2f6;
-  }
-  body.theme-dark .btn-success {
-    background: linear-gradient(135deg, #047857 0%, #059669 100%);
-    color: #ecfdf5;
-    box-shadow: 0 3px 12px rgba(5, 150, 105, 0.28);
-  }
-  body.theme-dark .local-tile.tile-excel {
-    background: #0f1d19;
-    border: 1.2px solid rgba(16, 185, 129, 0.55);
-    color: #34d399;
-  }
-  body.theme-dark .local-tile.tile-backup {
-    background: #0f1924;
-    border: 1.2px solid rgba(56, 189, 248, 0.55);
-    color: #38bdf8;
-  }
-  body.theme-dark .local-tile.tile-restore {
-    background: #1e190f;
-    border: 1.2px solid rgba(245, 158, 11, 0.55);
-    color: #fbbf24;
-  }
-  body.theme-dark .local-tile .tile-title { color: #f1f5f9; }
-  body.theme-dark .local-tile .tile-sub { color: #94a3b8; }
-  body.theme-dark .calc-box,
-  body.theme-dark .sum-chip {
-    background: #0d131a;
-    border-color: #2b3646;
-    color: #e2e8f0;
-  }
-  body.theme-dark .sum-chip.chip-light { background: #1d1c14; border-color: rgba(234, 179, 8, 0.5); color: #fde047; }
-  body.theme-dark .sum-chip.chip-gas { background: #1f1713; border-color: rgba(249, 115, 22, 0.5); color: #fdba74; }
-  body.theme-dark .sum-chip.chip-dist { background: #1b1624; border-color: rgba(168, 85, 247, 0.5); color: #d8b4fe; }
-  body.theme-dark .sum-chip.chip-water { background: #121c24; border-color: rgba(14, 165, 233, 0.5); color: #7dd3fc; }
-  body.theme-dark .sum-chip.chip-garbage { background: #121d17; border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
-  body.theme-dark input,
-  body.theme-dark select,
-  body.theme-dark .consumer-card input,
-  body.theme-dark .month-select-box select {
-    background: #0c1117;
-    border-color: #334155;
-    color: #eef2f6;
-  }
-  body.theme-dark input:focus,
-  body.theme-dark select:focus {
-    border-color: #fbbf24;
-    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
-  }
-  body.theme-dark .month-select-box {
-    background: #141b20;
-    border-color: #3d4854;
-  }
-  body.theme-dark .month-select-chevron {
-    color: #9aa7b4;
-  }
-  body.theme-dark .btn-copy {
-    background: #263140;
-    color: #e2e8f0;
-  }
-  body.theme-dark .btn-edit {
-    background: #2a2315;
-    color: #fde68a;
-  }
-  body.theme-dark .latest-badge {
-    background: #2a2315;
-    color: #fde68a;
-  }
-  body.theme-dark nav {
-    background: #0d131a;
-    border-top: 1px solid #263140;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
-  }
-  body.theme-dark nav button {
-    color: #94a3b8;
-  }
-  body.theme-dark nav button.active {
-    background: rgba(6, 182, 212, 0.14);
-    color: #22d3ee;
-    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.45), 0 0 10px rgba(34, 211, 238, 0.22);
-  }
-  body.theme-dark .toast {
-    background: #0d131a;
-    border: 1px solid rgba(251, 191, 36, 0.45);
-  }
-
-  /* Єдина крапельна мова в інтерфейсі та м'який логотип */
-  .brand-wordmark {
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
-  }
-  body.theme-dark .brand-wordmark .dm-let-d,
-  body.theme-dark .brand-wordmark .dm-let-i,
-  body.theme-dark .brand-wordmark .dm-let-m,
-  body.theme-dark .brand-wordmark .dm-let-yi,
-  body.theme-dark .brand-wordmark .dm-let-y {
-    color: #ffffff !important;
-    -webkit-text-stroke: 0;
-  }
-  body.theme-dark .brand-wordmark .dm-drop-1,
-  body.theme-dark .brand-wordmark .dm-drop-2 {
-    fill: #22d3ee;
-    stroke: #06b6d4;
-    stroke-width: 0.6;
-  }
-  body.theme-dark .brand-wordmark {
-    text-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
-    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.45));
-  }
-
-  @media (max-width: 480px) {
-    header { box-shadow: none; }
-    .header-app-icon,
-    body.theme-dark .header-app-icon,
-    .header-app-icon-fallback {
-      width: 56px;
-      height: 56px;
-      box-shadow: none;
-    }
-    .card,
-    body.theme-dark .card,
-    .sync-card,
-    body.theme-dark .sync-card,
-    .total-banner,
-    body.theme-dark .total-banner,
-    .btn-cloud-primary,
-    .btn-success,
-    body.theme-dark .btn-success,
-    body.theme-dark .srv-card,
-    body.theme-dark .stat-row {
-      box-shadow: none;
-    }
-    .brand-wordmark,
-    body.theme-dark .brand-wordmark {
-      filter: none;
-    }
-  }
-
-  .header-app-icon-fallback {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-ctrl);
-    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-    color: #0f172a;
-    font-weight: 900;
-    font-size: 18px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .lock-hint {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    margin: -4px 0 12px;
-    padding: 9px 12px;
-    border-radius: var(--radius-ctrl);
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e3a8a;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-  .card.is-locked .lock-hint { display: flex; }
 
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(3px);
+    background: rgba(4, 10, 12, 0.65);
+    backdrop-filter: blur(4px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1169,17 +1154,13 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     padding: 18px 16px 16px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-  }
-  body.theme-dark .modal-dialog {
-    background: #121820;
-    border-color: rgba(251, 191, 36, 0.4);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
   }
   .modal-title {
     font-size: 16px;
     font-weight: 800;
     color: var(--text);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .modal-body {
     font-size: 13.5px;
@@ -1193,296 +1174,262 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
-  .modal-actions .btn { margin-bottom: 0; padding: 10px 12px; font-size: 14px; }
-  .btn-modal-danger {
-    background: var(--danger);
-    color: #ffffff;
-  }
-
-  .btn-add-service {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px dashed #d97706;
+  .btn-modal {
+    height: 44px;
     border-radius: var(--radius-ctrl);
-    background: #fffbeb;
-    color: #92400e;
     font-size: 14px;
     font-weight: 700;
+    border: none;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    margin-top: 8px;
-    transition: background 0.15s ease, transform 0.12s ease;
   }
-  .btn-add-service:active { transform: scale(0.985); }
-  body.theme-dark .btn-add-service {
-    background: rgba(251, 191, 36, 0.08);
-    border: 1.5px dashed rgba(251, 191, 36, 0.55);
-    color: #fde68a;
-  }
-  .srv-custom {
-    background: #f0fdfa;
-    border-color: rgba(20, 184, 166, 0.35);
-  }
-  .bar-custom {
-    background: linear-gradient(90deg, #0d9488, #2dd4bf);
-  }
-  .sum-chip.chip-custom {
-    background: #f0fdfa;
-    border-color: #5eead4;
-    color: #0f766e;
-  }
-  body.theme-dark .stat-row.srv-custom,
-  body.theme-dark .srv-card.srv-custom {
-    border: 1.2px solid rgba(45, 212, 191, 0.48);
-    background: linear-gradient(135deg, rgba(20, 184, 166, 0.11) 0%, #10161d 65%);
-    box-shadow: 0 0 10px rgba(20, 184, 166, 0.14);
-  }
-  body.theme-dark .sum-chip.chip-custom {
-    background: #132825;
-    border-color: #0f766e;
-    color: #5eead4;
-  }
-  .btn-del-service {
+  .btn-modal-outline {
     background: transparent;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-    color: #ef4444;
-    border-radius: var(--radius-ctrl);
-    padding: 4px 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
+    border: 1px solid var(--border);
+    color: var(--text);
   }
-  .btn-del-service:active { background: rgba(239, 68, 68, 0.15); }
-  .srv-card-head-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+  .btn-modal-primary {
+    background: #0b4f60;
+    color: #ffffff;
   }
-  #addServiceModal .form-group { margin-bottom: 10px; }
-  #addServiceModal label { font-size: 12px; margin-bottom: 3px; }
-  #addServiceModal input { padding: 9px 11px; font-size: 14px; }
+  body.theme-dark .btn-modal-primary {
+    background: #17b6c6;
+    color: #031318;
+  }
+  .btn-modal-danger {
+    background: #e11d48;
+    color: #ffffff;
+  }
 </style>
-</head>
-<body>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body class="theme-dark">
 
 <header>
-  <h1>
-    <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="header-app-icon-fallback" style="display:none;" aria-hidden="true">ДМ</span>
-    <span class="brand-wordmark" style="display: inline-flex; align-items: flex-start; font-size: 1.48em; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #ffffff; text-shadow: 0 0 12px rgba(34, 211, 238, 0.75);">
-      <span class="dm-let-d" style="color: #ffffff; font-size: 0.88em;">Д</span><span class="dm-let-i" style="position: relative; display: inline-block; color: #ffffff; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="4.8" height="5.6" viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -0.06em; left: 56%; transform: translateX(-50%);"><path class="dm-drop-1" d="M6 0.8C7.8 3.6 10.2 6.8 10.2 10C10.2 12.5 8.3 14.3 6 14.3C3.7 14.3 1.8 12.5 1.8 10C1.8 6.8 4.2 3.6 6 0.8Z" fill="#22d3ee"/></svg></span><span class="dm-let-m" style="display: inline-block; color: #ffffff; font-size: 0.76em; transform: translateY(0.02em) scaleY(1.37); transform-origin: top;">М</span><span class="dm-let-yi" style="position: relative; display: inline-block; color: #ffffff; font-size: 0.76em; transform: translateY(0.16em) scaleY(1.18); transform-origin: top;">ı<svg width="5.2" height="6.0" viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: -0.07em; left: 56%; transform: translateX(-50%);"><path class="dm-drop-2" d="M6 0.8C7.8 3.6 10.2 6.8 10.2 10C10.2 12.5 8.3 14.3 6 14.3C3.7 14.3 1.8 12.5 1.8 10C1.8 6.8 4.2 3.6 6 0.8Z" fill="#22d3ee"/></svg></span><span class="dm-let-y" style="display: inline-block; color: #ffffff; font-size: 0.76em; transform: translateY(0.06em) scaleY(1.31); transform-origin: top;">й</span>
+  <div class="header-brand">
+    <span class="header-app-icon-wrap">
+      <img src="./icon.png.jpg" alt="ДіМій" class="header-app-icon" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <svg class="header-app-icon-fallback" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M6.5 16.8L18 7L29.5 16.8" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 15.2V26.2C9.5 27.2 10.3 28 11.3 28H24.7C25.7 28 26.5 27.2 26.5 26.2V15.2" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 21.5L17.2 24.5L23.5 18" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </span>
-  </h1>
+    <svg class="brand-wordmark" viewBox="0 0 84 34" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ДіМій">
+      <defs>
+        <linearGradient id="dmDropGrad" x1="23.6" y1="2.4" x2="23.6" y2="9.6" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#67e8f9"/>
+          <stop offset="55%" stop-color="#06b6d4"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+        <linearGradient id="dmFlameGrad" x1="57.6" y1="2" x2="57.6" y2="9.6" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#ea580c"/>
+        </linearGradient>
+      </defs>
+      <text x="0" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">Д</text>
+      <rect x="21.5" y="11" width="4.2" height="16" rx="1.5" fill="currentColor"/>
+      <path d="M23.6 2.6C25 4.5 26.4 5.9 26.4 7.25C26.4 8.55 25.2 9.5 23.6 9.5C22 9.5 20.8 8.55 20.8 7.25C20.8 5.9 22.2 4.5 23.6 2.6Z" fill="url(#dmDropGrad)"/>
+      <ellipse cx="22.45" cy="7" rx="0.62" ry="1.1" transform="rotate(-14 22.45 7)" fill="#e0f2fe" opacity="0.82"/>
+      <text x="29" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">М</text>
+      <rect x="55.5" y="11" width="4.2" height="16" rx="1.5" fill="currentColor"/>
+      <path d="M57.6 2C58.15 3.3 59.35 4.4 59.95 5.6C60.45 6.6 60.45 7.9 59.75 8.75C59.25 9.35 58.45 9.55 57.6 9.55C56.7 9.55 55.9 9.3 55.4 8.65C54.75 7.8 54.85 6.5 55.45 5.55C56.15 4.45 57.15 3.4 57.6 2Z" fill="url(#dmFlameGrad)"/>
+      <path d="M57.6 5.45C58.25 6.3 58.7 7.1 58.7 7.9C58.7 8.6 58.2 9.05 57.6 9.05C57 9.05 56.5 8.6 56.5 7.9C56.5 7.1 56.95 6.3 57.6 5.45Z" fill="#fef9c3"/>
+      <text x="63" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">й</text>
+    </svg>
+  </div>
+
   <div class="header-right">
-    <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" title="Змінити тему">🌙</button>
-    <div id="syncBadge" class="sync-badge" onclick="manualSync()" title="Натисніть для синхронізації">
-      <div id="syncDot" class="sync-dot"></div>
-      <div class="sync-badge-text">
-        <span id="syncText">Готово</span>
-        <span id="syncTime" class="sync-time"></span>
-      </div>
-    </div>
+    <button type="button" id="syncBadge" class="sync-badge" onclick="manualSync()" title="Статус синхронізації — натисніть для оновлення">
+      <span id="syncIcon" class="sync-ico sync-ico-ok" aria-hidden="true"></span>
+      <span id="syncText" class="sync-time">Готово</span>
+    </button>
+    <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Увімкнути світлу тему" title="Увімкнути світлу тему"></button>
   </div>
 </header>
 
-<div class="container">
+<div id="appContainer" class="container">
 
-  <!-- ВКЛАДКА 1: ТИТУЛКА -->
+  <!-- ==================== ВКЛАДКА 1: ОГЛЯД ==================== -->
   <div id="tab-title" class="tab-content active">
-    <div class="card consumer-card">
-      <div class="card-title">
-        <div class="consumer-title-left">
-          <span class="id-badge" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="1" width="22" height="16" rx="2.5"></rect>
-              <circle cx="7.5" cy="7.2" r="2.3" fill="#f97316" stroke="none"></circle>
-              <path d="M3.8 14.2c.5-2 2-3 3.7-3s3.2 1 3.7 3H3.8z" fill="#f97316" stroke="none"></path>
-              <line x1="14" y1="6.5" x2="19.5" y2="6.5"></line>
-              <line x1="14" y1="10" x2="19.5" y2="10"></line>
-              <line x1="14" y1="13.5" x2="17.5" y2="13.5"></line>
-            </svg>
-          </span>
-          <span>Дані споживача</span>
-        </div>
-        <button type="button" id="profEditBtn" class="card-edit-btn" onclick="toggleProfileEdit()" title="Редагувати"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+    <!-- 1. Дані споживача (позиція та 3 поля без змін) -->
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Дані споживача</h2>
+        <button type="button" id="profEditBtn" class="btn-icon-action" onclick="toggleProfileEdit()" aria-label="Редагувати"></button>
       </div>
       <div class="form-group">
-        <label>Розрахунковий рік</label>
-        <input type="number" id="profYear" disabled>
+        <label for="profYear">Розрахунковий рік</label>
+        <input type="number" inputmode="numeric" id="profYear" disabled>
       </div>
       <div class="form-group">
-        <label>Адреса об'єкта</label>
+        <label for="profAddress">Адреса об'єкта</label>
         <input type="text" id="profAddress" disabled>
       </div>
       <div class="form-group">
-        <label>ПІБ власника рахунку</label>
+        <label for="profOwner">ПІБ власника рахунку</label>
         <input type="text" id="profOwner" disabled>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <div class="card-title" style="justify-content: flex-start;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
-          <line x1="3" y1="20" x2="21" y2="20"/>
-        </svg>
-        <span>Статистика за рік (<span id="statYearLabel">2027</span>)</span>
-      </div>
-
-      <div class="stat-row srv-light">
-        <div class="stat-row-top">
-          <span>⚡ Електроенергія<span class="stat-pct" id="pctLight">0%</span></span>
-          <strong id="statLight">0 кВт·год / 0.00 грн</strong>
-        </div>
-        <div class="stat-bar-track"><div id="barLight" class="stat-bar-fill bar-light"></div></div>
-      </div>
-
-      <div class="stat-row srv-gas">
-        <div class="stat-row-top">
-          <span>🔥 Природний газ<span class="stat-pct" id="pctGas">0%</span></span>
-          <strong id="statGas">0 м³ / 0.00 грн</strong>
-        </div>
-        <div class="stat-bar-track"><div id="barGas" class="stat-bar-fill bar-gas"></div></div>
-      </div>
-
-      <div class="stat-row srv-dist">
-        <div class="stat-row-top">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg> Розподіл газу<span class="stat-pct" id="pctDist">0%</span></span>
-          <strong id="statDist">0.00 грн</strong>
-        </div>
-        <div class="stat-bar-track"><div id="barDist" class="stat-bar-fill bar-dist"></div></div>
-      </div>
-
-      <div class="stat-row srv-water">
-        <div class="stat-row-top">
-          <span>💧 Вода та стоки<span class="stat-pct" id="pctWater">0%</span></span>
-          <strong id="statWater">0 м³ / 0.00 грн</strong>
-        </div>
-        <div class="stat-bar-track"><div id="barWater" class="stat-bar-fill bar-water"></div></div>
-      </div>
-
-      <div class="stat-row srv-garbage">
-        <div class="stat-row-top">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg> Вивіз сміття<span class="stat-pct" id="pctGarbage">0%</span></span>
-          <strong id="statGarbage">0.00 грн</strong>
-        </div>
-        <div class="stat-bar-track"><div id="barGarbage" class="stat-bar-fill bar-garbage"></div></div>
-      </div>
-
-      <div id="customStatsContainer"></div>
-
-      <div class="total-banner" style="margin-bottom:0;">
-        <div class="lbl">РАЗОМ СПЛАЧЕНО ЗА РІК</div>
-        <div class="val" id="statTotalYear">0.00 грн</div>
-        <div class="avg" id="statAvgYear">В середньому: 0.00 грн / міс</div>
-      </div>
-    </div>
-
-    <div class="card sync-card">
-      <div class="sync-card-title">
-        <span>☁️</span>
-        <span>Синхронізація та копії</span>
-      </div>
-
-      <div class="sync-section-label">
-        <span>☁️</span>
-        <span>ХМАРА GOOGLE</span>
-      </div>
-
-      <button type="button" id="btnPullCloud" class="btn-cloud-primary" onclick="pullFromCloud(false)">
-        <span class="btn-main">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
-          <span id="btnPullText">Завантажити з Google Диску</span>
-        </span>
-        <span class="btn-sub">Оновити дані на телефоні</span>
-      </button>
-
-      <button type="button" id="btnPushCloud" class="btn-cloud-outline" onclick="pushToCloud(true)">
-        <span class="btn-main">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 19h14"/></svg>
-          <span id="btnPushText">Відправити в Google Таблицю</span>
-        </span>
-        <span class="btn-sub">Зберегти розрахунки у хмару</span>
-      </button>
-
-      <hr class="sync-divider">
-
-      <div class="sync-section-label">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-        </svg>
-        <span>ЛОКАЛЬНІ ФАЙЛИ</span>
-      </div>
-
-      <div class="local-tiles">
-        <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="9" y1="17" x2="9" y2="13"/>
-              <line x1="12" y1="17" x2="12" y2="11"/>
-              <line x1="15" y1="17" x2="15" y2="14"/>
-            </svg>
+    <!-- 2. Сплачено за рік -->
+    <section class="hero-card">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <span>Сплачено за <span id="statYearLabel">2027</span> рік</span>
+          <span class="hero-count">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="statMonthsCount">0 міс</span>
           </span>
-          <span class="tile-title">Експорт Excel</span>
-          <span class="tile-sub">.csv</span>
+        </div>
+        <div class="hero-val" id="statTotalYear">0.00 грн</div>
+        <div class="hero-avg" id="statAvgYear">В середньому 0.00 грн / міс</div>
+        <div class="hero-stack-bar" id="heroStackBar">
+          <div class="hero-seg bar-light" id="segLight" style="width:0%"></div>
+          <div class="hero-seg bar-gas" id="segGas" style="width:0%"></div>
+          <div class="hero-seg bar-dist" id="segDist" style="width:0%"></div>
+          <div class="hero-seg bar-water" id="segWater" style="width:0%"></div>
+          <div class="hero-seg bar-garbage" id="segGarbage" style="width:0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Витрати за послугами -->
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Витрати за послугами</h2>
+        <span class="block-meta tabular-nums" id="statYearBadge">2027</span>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row">
+          <span class="srv-ico-box ico-light" id="statIcoLight"></span>
+          <div class="stat-row-main">
+            <div class="stat-row-top">
+              <span class="stat-row-name">Електроенергія</span>
+              <span class="stat-row-sum" id="statLight">0.00 грн</span>
+            </div>
+            <div class="stat-row-meta" id="metaLight">0 кВт·год · 0%</div>
+            <div class="stat-bar-track"><div id="barLight" class="stat-bar-fill bar-light"></div></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <span class="srv-ico-box ico-gas" id="statIcoGas"></span>
+          <div class="stat-row-main">
+            <div class="stat-row-top">
+              <span class="stat-row-name">Природний газ</span>
+              <span class="stat-row-sum" id="statGas">0.00 грн</span>
+            </div>
+            <div class="stat-row-meta" id="metaGas">0 м³ · 0%</div>
+            <div class="stat-bar-track"><div id="barGas" class="stat-bar-fill bar-gas"></div></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <span class="srv-ico-box ico-dist" id="statIcoDist"></span>
+          <div class="stat-row-main">
+            <div class="stat-row-top">
+              <span class="stat-row-name">Розподіл газу</span>
+              <span class="stat-row-sum" id="statDist">0.00 грн</span>
+            </div>
+            <div class="stat-row-meta" id="metaDist">Фікс. · 0%</div>
+            <div class="stat-bar-track"><div id="barDist" class="stat-bar-fill bar-dist"></div></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <span class="srv-ico-box ico-water" id="statIcoWater"></span>
+          <div class="stat-row-main">
+            <div class="stat-row-top">
+              <span class="stat-row-name">Вода та водовідведення</span>
+              <span class="stat-row-sum" id="statWater">0.00 грн</span>
+            </div>
+            <div class="stat-row-meta" id="metaWater">0 м³ · 0%</div>
+            <div class="stat-bar-track"><div id="barWater" class="stat-bar-fill bar-water"></div></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <span class="srv-ico-box ico-garbage" id="statIcoGarbage"></span>
+          <div class="stat-row-main">
+            <div class="stat-row-top">
+              <span class="stat-row-name">Вивіз сміття</span>
+              <span class="stat-row-sum" id="statGarbage">0.00 грн</span>
+            </div>
+            <div class="stat-row-meta" id="metaGarbage">Фікс. · 0%</div>
+            <div class="stat-bar-track"><div id="barGarbage" class="stat-bar-fill bar-garbage"></div></div>
+          </div>
+        </div>
+
+        <div id="customStatsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. Синхронізація та копії (Локальні файли в початкових кольорах) -->
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Синхронізація та копії</h2>
+      </div>
+      <div class="cloud-grid">
+        <button type="button" id="btnPullCloud" class="btn-cloud-primary" onclick="pullFromCloud(false)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></svg>
+          <span id="btnPullText">Оновити</span>
         </button>
-
-        <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-              <polyline points="17 21 17 13 7 13 7 21"/>
-              <polyline points="7 3 7 8 15 8"/>
-            </svg>
-          </span>
-          <span class="tile-title">Файл копії</span>
-          <span class="tile-sub">.json</span>
-        </button>
-
-        <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
-          <span class="tile-ico" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-              <line x1="12" y1="17" x2="12" y2="11"/>
-              <polyline points="9 14 12 11 15 14"/>
-            </svg>
-          </span>
-          <span class="tile-title">Відновити з файлу</span>
-          <span class="tile-sub">з резервної копії</span>
+        <button type="button" id="btnPushCloud" class="btn-cloud-secondary" onclick="pushToCloud(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
+          <span id="btnPushText">Зберегти</span>
         </button>
       </div>
-      <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
-    </div>
+
+      <div class="sync-divider">
+        <div class="sync-section-label">Локальні файли</div>
+        <div class="local-tiles">
+          <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+            <span class="tile-title">Excel</span>
+            <span class="tile-sub">.csv</span>
+          </button>
+          <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            <span class="tile-title">Копія</span>
+            <span class="tile-sub">.json</span>
+          </button>
+          <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>
+            <span class="tile-title">Відновити</span>
+            <span class="tile-sub">з копії</span>
+          </button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
+      </div>
+    </section>
   </div>
 
-  <!-- ВКЛАДКА 2: ПЛАТІЖКИ (МІСЯЦІ) -->
+  <!-- ==================== ВКЛАДКА 2: ПЛАТІЖ ==================== -->
   <div id="tab-months" class="tab-content">
-    <div id="monthFormCard" class="card">
-      <div class="month-card-header">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="3"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <span id="formHeaderTitle">Розрахунок за місяць</span>
-        <span id="formLockBadge" class="lock-pill" style="display:none;">🔒 Заблоковано</span>
-        <button class="btn btn-danger" id="cancelEditBtn" style="display:none;" onclick="prepareNewMonthForm()">Скасувати</button>
+    <!-- Закріплена верхня панель: До сплати + Зберегти/Змінити/Оновити -->
+    <div class="pinned-total-bar">
+      <div class="pinned-total-meta">
+        <div class="pinned-total-lbl" id="pinnedBarLabel">До сплати · Січень</div>
+        <div class="pinned-total-val" id="monthTotal">0.00 грн</div>
       </div>
-      <input type="hidden" id="editIndex" value="-1">
-      <div class="lock-hint"><span>ℹ️</span><span>Цей місяць уже збережено. Щоб змінити показники чи тарифи, натисніть <b>«Змінити»</b> у списку нижче.</span></div>
+      <div class="pinned-actions">
+        <button type="button" id="cancelEditBtn" class="btn-pinned-cancel" style="display:none;" onclick="cancelMonthEdit()" aria-label="Скасувати редагування" title="Скасувати"></button>
+        <button type="button" id="editLockedBtn" class="btn-pinned-soft" style="display:none;" onclick="unlockCurrentMonthEdit()"></button>
+        <button type="button" id="saveMonthBtn" class="btn-pinned-primary" onclick="saveMonth()">Зберегти місяць</button>
+      </div>
+    </div>
 
-      <div class="month-select-box">
-        <div class="month-select-wrap">
-          <select id="mName" aria-label="Вибір місяця">
+    <div id="monthFormCard">
+      <input type="hidden" id="editIndex" value="-1">
+
+      <!-- Вибір місяця -->
+      <div class="month-stepper">
+        <button type="button" id="prevMonthBtn" class="stepper-btn" onclick="stepMonth(-1)" aria-label="Попередній місяць"></button>
+        <div class="stepper-center">
+          <select id="mName" class="stepper-month-select" aria-label="Вибір місяця">
             <option value="Січень">Січень</option>
             <option value="Лютий">Лютий</option>
             <option value="Березень">Березень</option>
@@ -1496,144 +1443,163 @@
             <option value="Листопад">Листопад</option>
             <option value="Грудень">Грудень</option>
           </select>
-          <span class="month-select-chevron" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
+          <div id="stepperStatus" class="stepper-status">Розрахунок за місяць</div>
         </div>
+        <button type="button" id="nextMonthBtn" class="stepper-btn" onclick="stepMonth(1)" aria-label="Наступний місяць"></button>
       </div>
 
-      <div class="srv-card srv-light">
-        <div class="tariff-head" style="margin-bottom:8px;"><span>⚡</span><span>Електроенергія</span></div>
-        <div class="grid-2">
-          <div><label>Попередні (кВт·год)</label><input type="number" step="any" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
-          <div><label>Поточні (кВт·год)</label><input type="number" step="any" id="lightCurr" placeholder="Введіть" oninput="recalc()"></div>
+      <!-- 1. Електроенергія -->
+      <section class="card">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-light" id="payIcoLight"></span>
+            <span>Електроенергія</span>
+          </h2>
         </div>
-        <div id="lightWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
-        <div class="grid-2" style="margin-top:6px;">
-          <div><label>Тариф (грн)</label><input type="number" step="any" id="lightTariff" oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="lightOther" placeholder="0.00" oninput="recalc()"></div>
+        <div class="grid-2">
+          <div><label for="lightPrev">Попередні (кВт·год)</label><input type="number" step="any" inputmode="decimal" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
+          <div><label for="lightCurr">Поточні (кВт·год)</label><input type="number" step="any" inputmode="decimal" id="lightCurr" placeholder="Введіть" oninput="recalc()"></div>
+        </div>
+        <div id="lightWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div><label for="lightTariff">Тариф (грн)</label><input type="number" step="any" inputmode="decimal" id="lightTariff" oninput="recalc()"></div>
+          <div><label for="lightOther">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="lightOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>Спожито: <b id="lightUsed">0</b> кВт·год</span>
           <strong id="lightSum">0.00 грн</strong>
         </div>
-      </div>
+      </section>
 
-      <div class="srv-card srv-gas">
-        <div class="tariff-head" style="margin-bottom:8px;"><span>🔥</span><span>Природний газ (постачання)</span></div>
-        <div class="grid-2">
-          <div><label>Попередні (м³)</label><input type="number" step="any" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
-          <div><label>Поточні (м³)</label><input type="number" step="any" id="gasCurr" placeholder="Введіть" oninput="recalc()"></div>
+      <!-- 2. Природний газ -->
+      <section class="card">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-gas" id="payIcoGas"></span>
+            <span>Природний газ (постачання)</span>
+          </h2>
         </div>
-        <div id="gasWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
-        <div class="grid-2" style="margin-top:6px;">
-          <div><label>Тариф (грн)</label><input type="number" step="any" id="gasTariff" oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="gasOther" placeholder="0.00" oninput="recalc()"></div>
+        <div class="grid-2">
+          <div><label for="gasPrev">Попередні (м³)</label><input type="number" step="any" inputmode="decimal" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
+          <div><label for="gasCurr">Поточні (м³)</label><input type="number" step="any" inputmode="decimal" id="gasCurr" placeholder="Введіть" oninput="recalc()"></div>
+        </div>
+        <div id="gasWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div><label for="gasTariff">Тариф (грн)</label><input type="number" step="any" inputmode="decimal" id="gasTariff" oninput="recalc()"></div>
+          <div><label for="gasOther">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="gasOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>Спожито: <b id="gasUsed">0</b> м³</span>
           <strong id="gasSum">0.00 грн</strong>
         </div>
-      </div>
+      </section>
 
-      <div class="srv-card srv-dist">
-        <div class="tariff-head" style="margin-bottom:8px;"><span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg></span><span>Розподіл (доставка) газу</span></div>
+      <!-- 3. Розподіл газу -->
+      <section class="card">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-dist" id="payIcoDist"></span>
+            <span>Розподіл (доставка) газу</span>
+          </h2>
+        </div>
         <div class="grid-2">
-          <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="distTariff" oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="distOther" placeholder="0.00" oninput="recalc()"></div>
+          <div><label for="distTariff">Фікс. платіж (грн)</label><input type="number" step="any" inputmode="decimal" id="distTariff" oninput="recalc()"></div>
+          <div><label for="distOther">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="distOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>До сплати:</span>
           <strong id="distSum">0.00 грн</strong>
         </div>
-      </div>
+      </section>
 
-      <div class="srv-card srv-water">
-        <div class="tariff-head" style="margin-bottom:8px;"><span>💧<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-left:2px;margin-right:3px;display:inline-block"><rect x="2" y="10" width="20" height="6" rx="1" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/><rect x="1" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><rect x="20.5" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><path d="M12 16C12 16 14.5 18.8 14.5 20.3C14.5 21.6 13.4 22.6 12 22.6C10.6 22.6 9.5 21.6 9.5 20.3C9.5 18.8 12 16 12 16Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="1"/></svg></span><span>Холодна вода та водовідведення</span></div>
-        <div class="grid-2">
-          <div><label>Попередні (м³)</label><input type="number" step="any" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
-          <div><label>Поточні (м³)</label><input type="number" step="any" id="waterCurr" placeholder="Введіть" oninput="recalc()"></div>
+      <!-- 4. Вода та водовідведення -->
+      <section class="card">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-water" id="payIcoWater"></span>
+            <span>Вода та водовідведення</span>
+          </h2>
         </div>
-        <div id="waterWarn" class="meter-warning">⚠️ Поточні показники менші за попередні — перевірте цифру!</div>
-        <div class="grid-3" style="margin-top:6px;">
-          <div><label>Вода тариф</label><input type="number" step="any" id="waterTariff" oninput="recalc()"></div>
-          <div><label>Стоки фікс.</label><input type="number" step="any" id="sewageTariff" oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="waterOther" placeholder="0.00" oninput="recalc()"></div>
+        <div class="grid-2">
+          <div><label for="waterPrev">Попередні (м³)</label><input type="number" step="any" inputmode="decimal" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
+          <div><label for="waterCurr">Поточні (м³)</label><input type="number" step="any" inputmode="decimal" id="waterCurr" placeholder="Введіть" oninput="recalc()"></div>
+        </div>
+        <div id="waterWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
+        <div class="grid-3" style="margin-top:10px;">
+          <div><label for="waterTariff">Вода тариф</label><input type="number" step="any" inputmode="decimal" id="waterTariff" oninput="recalc()"></div>
+          <div><label for="sewageTariff">Стоки фікс.</label><input type="number" step="any" inputmode="decimal" id="sewageTariff" oninput="recalc()"></div>
+          <div><label for="waterOther">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="waterOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>Спожито: <b id="waterUsed">0</b> м³</span>
           <strong id="waterSum">0.00 грн</strong>
         </div>
-      </div>
+      </section>
 
-      <div class="srv-card srv-garbage">
-        <div class="tariff-head" style="margin-bottom:8px;"><span><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg></span><span>Вивіз побутових відходів (сміття)</span></div>
+      <!-- 5. Вивіз сміття -->
+      <section class="card">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-garbage" id="payIcoGarbage"></span>
+            <span>Вивіз побутових відходів (сміття)</span>
+          </h2>
+        </div>
         <div class="grid-2">
-          <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="garbageTariff" oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="garbageOther" placeholder="0.00" oninput="recalc()"></div>
+          <div><label for="garbageTariff">Фікс. платіж (грн)</label><input type="number" step="any" inputmode="decimal" id="garbageTariff" oninput="recalc()"></div>
+          <div><label for="garbageOther">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="garbageOther" placeholder="0.00" oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>До сплати:</span>
           <strong id="garbageSum">0.00 грн</strong>
         </div>
-      </div>
+      </section>
 
       <div id="customMonthServicesContainer"></div>
-
-      <div class="summary-chips">
-        <span class="sum-chip chip-light" id="chipLight">⚡ 0.00</span>
-        <span class="sum-chip chip-gas" id="chipGas">🔥 0.00</span>
-        <span class="sum-chip chip-dist" id="chipDist">Розп. 0.00</span>
-        <span class="sum-chip chip-water" id="chipWater">💧 0.00</span>
-        <span class="sum-chip chip-garbage" id="chipGarbage">Сміття 0.00</span>
-      </div>
-
-      <div class="total-banner">
-        <div class="lbl">ВСЬОГО ДО СПЛАТИ ЗА МІСЯЦЬ</div>
-        <div class="val" id="monthTotal">0.00 грн</div>
-      </div>
-
-      <button class="btn btn-success" id="saveMonthBtn" onclick="saveMonth()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.8-5"/></svg><span>Зберегти місяць</span></button>
-      <button class="btn btn-outline" id="newMonthBtn" style="display:none;" onclick="startNextMonth()">➕ Заповнити наступний місяць</button>
     </div>
 
-    <div class="saved-months-header">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
-      <span>ЗБЕРЕЖЕНІ МІСЯЦІ</span>
-    </div>
-    <div id="monthsList"></div>
+    <!-- Збережені місяці -->
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Збережені місяці</h2>
+        <span class="block-meta tabular-nums" id="monthsCountLabel">0 записів</span>
+      </div>
+      <div class="months-list" id="monthsList"></div>
+    </section>
   </div>
 
-  <!-- ВКЛАДКА 3: ДОВІДНИК -->
+  <!-- ==================== ВКЛАДКА 3: ДАНІ ==================== -->
   <div id="tab-ref" class="tab-content">
-    <div class="card">
-      <div class="card-title">Особові рахунки та тарифи</div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-        Натисніть <span style="display:inline-flex;vertical-align:-3px;color:var(--primary);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>, щоб скопіювати особовий рахунок. Зміна тарифу діє для нових місяців.
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Особові рахунки та тарифи</h2>
+        <span class="block-meta" id="refCountLabel">5 послуг</span>
+      </div>
+      <p class="ref-intro">
+        <span>Натисніть</span>
+        <span style="display:inline-flex;color:var(--accent);" id="introCopyIco"></span>
+        <span>щоб скопіювати рахунок. Зміна тарифу діє для нових місяців.</span>
       </p>
       <div id="refList"></div>
       <button type="button" class="btn-add-service" onclick="openAddServiceModal()">
-        <span>➕</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Додати послугу</span>
       </button>
-    </div>
+    </section>
   </div>
 
 </div>
 
 <nav aria-label="Основна навігація">
   <button type="button" data-tab="title" class="active" aria-current="page" onclick="switchTab('title', this)">
-    <span class="ico"><svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg></span>
+    <span class="ico"></span>
     <span>Огляд</span>
   </button>
   <button type="button" data-tab="months" onclick="switchTab('months', this)">
-    <span class="ico"><svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+    <span class="ico"></span>
     <span>Платіж</span>
   </button>
   <button type="button" data-tab="ref" onclick="switchTab('ref', this)">
-    <span class="ico"><svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+    <span class="ico"></span>
     <span>Дані</span>
   </button>
 </nav>
@@ -1644,30 +1610,30 @@
   <div class="modal-dialog">
     <div id="addServiceTitle" class="modal-title">Нова послуга</div>
     <div class="form-group">
-      <label>Назва послуги *</label>
+      <label for="newSrvName">Назва послуги *</label>
       <input type="text" id="newSrvName" placeholder="Наприклад: Інтернет">
     </div>
     <div class="grid-2" style="margin-bottom:10px;">
       <div>
-        <label>Тариф / сума (грн)</label>
-        <input type="number" step="any" id="newSrvRate" placeholder="0.00">
+        <label for="newSrvRate">Тариф (грн)</label>
+        <input type="number" step="any" inputmode="decimal" id="newSrvRate" placeholder="0.00">
       </div>
       <div>
-        <label>Особовий рахунок</label>
+        <label for="newSrvAcc">Особовий рахунок</label>
         <input type="text" id="newSrvAcc" placeholder="Необов'язково">
       </div>
     </div>
     <div class="form-group">
-      <label>Підказка / термін оплати</label>
+      <label for="newSrvHint">Підказка / термін оплати</label>
       <input type="text" id="newSrvHint" placeholder="Щомісяця до 10 числа">
     </div>
     <div class="form-group">
-      <label>Посилання на кабінет (https:// або порожньо)</label>
+      <label for="newSrvUrl">Посилання на кабінет (https:// або порожньо)</label>
       <input type="url" id="newSrvUrl" placeholder="https://...">
     </div>
     <div class="modal-actions" style="margin-top:14px;">
-      <button type="button" class="btn btn-outline" onclick="closeAddServiceModal()">Скасувати</button>
-      <button type="button" class="btn btn-success" onclick="confirmAddService()">Додати</button>
+      <button type="button" class="btn-modal btn-modal-outline" onclick="closeAddServiceModal()">Скасувати</button>
+      <button type="button" class="btn-modal btn-modal-primary" onclick="confirmAddService()">Додати</button>
     </div>
   </div>
 </div>
@@ -1677,13 +1643,78 @@
     <div id="confirmModalTitle" class="modal-title">Підтвердження</div>
     <div id="confirmModalBody" class="modal-body"></div>
     <div class="modal-actions">
-      <button type="button" class="btn btn-outline" id="confirmModalCancel">Скасувати</button>
-      <button type="button" class="btn btn-modal-danger" id="confirmModalOk">Підтвердити</button>
+      <button type="button" class="btn-modal btn-modal-outline" id="confirmModalCancel">Скасувати</button>
+      <button type="button" class="btn-modal btn-modal-danger" id="confirmModalOk">Підтвердити</button>
     </div>
   </div>
 </div>
 
 <script>
+/* ==================== ICONS ==================== */
+const ICONS = {
+  light: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>',
+  gas: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  dist: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg>',
+  water: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="1" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/><rect x="1" y="7.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><rect x="20.5" y="7.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><path d="M12 15C12 15 14.5 17.8 14.5 19.3C14.5 20.6 13.4 21.6 12 21.6C10.6 21.6 9.5 20.6 9.5 19.3C9.5 17.8 12 15 12 15Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="1"/></svg>',
+  garbage: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
+  custom: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>',
+  pencil: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>',
+  check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  checkCircle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+  copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+  trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  chevLeft: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  chevRight: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  extLink: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  sun: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  moon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
+  cloudOff: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>',
+  alert: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>'
+};
+
+const NAV_ICONS_SVG = {
+  title: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  months: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>',
+  ref: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>'
+};
+
+const TAB_META = {
+  title: { label: 'Огляд', pageTitle: 'Огляд — ДіМій' },
+  months: { label: 'Платіж', pageTitle: 'Платіж — ДіМій' },
+  ref: { label: 'Дані', pageTitle: 'Дані — ДіМій' }
+};
+
+function mountStaticIcons() {
+  const map = {
+    statIcoLight: ICONS.light,
+    statIcoGas: ICONS.gas,
+    statIcoDist: ICONS.dist,
+    statIcoWater: ICONS.water,
+    statIcoGarbage: ICONS.garbage,
+    payIcoLight: ICONS.light,
+    payIcoGas: ICONS.gas,
+    payIcoDist: ICONS.dist,
+    payIcoWater: ICONS.water,
+    payIcoGarbage: ICONS.garbage,
+    prevMonthBtn: ICONS.chevLeft,
+    nextMonthBtn: ICONS.chevRight,
+    cancelEditBtn: ICONS.x,
+    editLockedBtn: ICONS.pencil + '<span>Змінити</span>',
+    introCopyIco: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
+  };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = map[id];
+  });
+  ["lightWarn", "gasWarn", "waterWarn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = ICONS.alert + '<span>Поточні показники менші за попередні</span>';
+  });
+}
+
+/* ==================== DIALOG ==================== */
 function showConfirmDialog({ title = "Підтвердження", message = "", okText = "Підтвердити", danger = false } = {}) {
   return new Promise(resolve => {
     const backdrop = document.getElementById("confirmModal");
@@ -1695,7 +1726,7 @@ function showConfirmDialog({ title = "Підтвердження", message = "",
     titleEl.textContent = title;
     bodyEl.textContent = message;
     okBtn.textContent = okText;
-    okBtn.className = "btn " + (danger ? "btn-modal-danger" : "btn-primary");
+    okBtn.className = "btn-modal " + (danger ? "btn-modal-danger" : "btn-modal-primary");
     backdrop.classList.add("open");
 
     const close = (result) => {
@@ -1718,6 +1749,7 @@ function showConfirmDialog({ title = "Підтвердження", message = "",
   });
 }
 
+/* ==================== THEME ==================== */
 const THEME_KEY = "komunalka_theme_v1";
 
 function applyTheme(theme) {
@@ -1725,12 +1757,14 @@ function applyTheme(theme) {
   document.body.classList.toggle("theme-dark", isDark);
   const btn = document.getElementById("themeToggleBtn");
   if (btn) {
-    btn.textContent = isDark ? "☀️" : "🌙";
-    btn.title = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+    btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+    const label = isDark ? "Увімкнути світлу тему" : "Увімкнути темну тему";
+    btn.title = label;
+    btn.setAttribute("aria-label", label);
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute("content", isDark ? "#0d131a" : "#0b2430");
+    metaTheme.setAttribute("content", isDark ? "#07161d" : "#0b3b49");
   }
 }
 
@@ -1742,28 +1776,14 @@ function toggleTheme() {
 
 try {
   const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme === "dark") applyTheme("dark");
-} catch (e) {}
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+} catch (e) {
+  applyTheme("dark");
+}
 
+/* ==================== DATA & SYNC ==================== */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7ZwjdV_ugMjVqa-cCIhbqziUldThyjOUCpJp4vgEeniXVmw_5/exec";
 const STORAGE_KEY = "komunalka_cloud_v1";
-
-const PIPE_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="13" width="20" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.3"/><rect x="1" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="20.5" y="11.5" width="2.5" height="8" rx="0.5" fill="#EAB308" stroke="#CA8A04" stroke-width="1.1"/><rect x="10.5" y="8" width="3" height="5" fill="#94A3B8" stroke="#475569" stroke-width="1.1"/><rect x="6.5" y="5.5" width="11" height="2.8" rx="1.4" fill="#EF4444" stroke="#B91C1C" stroke-width="1.1"/></svg>';
-const BLUE_PIPE_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="2" y="10" width="20" height="6" rx="1" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.3"/><rect x="1" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><rect x="20.5" y="8.5" width="2.5" height="9" rx="0.5" fill="#2563EB" stroke="#1D4ED8" stroke-width="1.1"/><path d="M12 16C12 16 14.5 18.8 14.5 20.3C14.5 21.6 13.4 22.6 12 22.6C10.6 22.6 9.5 21.6 9.5 20.3C9.5 18.8 12 16 12 16Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="1"/></svg>';
-const BIN_SVG_HTML = '<svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:3px;display:inline-block"><rect x="6" y="7" width="12" height="13" rx="1.5" fill="#16A34A" stroke="#14532D" stroke-width="1.3"/><path d="M4.5 7H19.5L18.5 4.5H5.5L4.5 7Z" fill="#22C55E" stroke="#14532D" stroke-width="1.2"/><rect x="9.5" y="2.8" width="5" height="1.7" rx="0.8" fill="#15803D" stroke="#14532D" stroke-width="1"/><line x1="9.5" y1="10" x2="9.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="12" y1="10" x2="12" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><line x1="14.5" y1="10" x2="14.5" y2="17" stroke="#DCFCE7" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.4" fill="#1E293B"/><circle cx="16.5" cy="21" r="1.4" fill="#1E293B"/></svg>';
-const EDIT_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
-const SAVE_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
-const COPY_ICON_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-const NAV_ICONS_SVG = {
-  title: '<svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg>',
-  months: '<svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
-  ref: '<svg class="nav-ico-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
-};
-const TAB_META = {
-  title: { label: 'Огляд', pageTitle: 'Огляд — ДіМій' },
-  months: { label: 'Платіж', pageTitle: 'Платіж — ДіМій' },
-  ref: { label: 'Дані', pageTitle: 'Дані — ДіМій' }
-};
 
 const DEFAULT_DATA = {
   profile: {
@@ -1772,10 +1792,10 @@ const DEFAULT_DATA = {
     owner: "ДРИЩАН Наталія Іванівна"
   },
   tariffs: [
-    { code: "light", name: "⚡ Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)", url: "https://my.soe.com.ua/" },
-    { code: "gas", name: "🔥 Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)", url: "https://my.gas.ua/" },
+    { code: "light", name: "Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)", url: "https://my.soe.com.ua/" },
+    { code: "gas", name: "Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)", url: "https://my.gas.ua/" },
     { code: "dist", name: "Розподіл (доставка) газу", style: "srv-dist", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж", url: "" },
-    { code: "water", name: "💧 Холодна вода (водопостачання)", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)", url: "https://vodokanal.cv.ua/" },
+    { code: "water", name: "Вода та водовідведення", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)", url: "https://vodokanal.cv.ua/" },
     { code: "sewage", name: "Водовідведення (фікс. платіж)", style: "srv-water", rate: 36.58, account: "4198", hint: "Фіксована складова до води", url: "" },
     { code: "garbage", name: "Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж", url: "" }
   ],
@@ -1859,7 +1879,7 @@ function recalcMonthItem(m) {
   m.total = lSum + gSum + dSum + wSum + garSum + customTotal;
 }
 
-function getEffectiveRateForMonth(code, monthName) {
+function getEffectiveRateForMonth(code) {
   return getRate(code);
 }
 
@@ -1868,28 +1888,49 @@ function formatTimeNow() {
   return d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
 }
 
+let toastTimer = null;
 function showToast(msg) {
   const t = document.getElementById("toast");
   if (!t) return;
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2600);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function setSyncStatus(state, text, updateTime = false) {
   const badge = document.getElementById("syncBadge");
-  const dot = document.getElementById("syncDot");
+  const iconEl = document.getElementById("syncIcon");
   const txt = document.getElementById("syncText");
-  const timeEl = document.getElementById("syncTime");
-  if (badge) badge.classList.toggle("is-offline", state === "offline");
-  if (dot) dot.className = "sync-dot" + (state === "offline" ? " offline" : state === "syncing" ? " syncing" : "");
-  if (txt) txt.textContent = text;
   if (updateTime) {
     appData.lastSyncAt = formatTimeNow();
     saveLocal();
   }
-  if (timeEl) {
-    timeEl.textContent = appData.lastSyncAt ? "о " + appData.lastSyncAt : "";
+  if (badge) {
+    badge.classList.toggle("is-offline", state === "offline");
+    badge.classList.toggle("is-syncing", state === "syncing");
+    badge.title = text || "Статус синхронізації";
+  }
+  if (iconEl) {
+    if (state === "offline") {
+      iconEl.className = "sync-ico sync-ico-off";
+      iconEl.innerHTML = ICONS.cloudOff;
+    } else if (state === "syncing") {
+      iconEl.className = "sync-ico sync-ico-sync";
+      iconEl.innerHTML = ICONS.refresh;
+    } else {
+      iconEl.className = "sync-ico sync-ico-ok";
+      iconEl.innerHTML = ICONS.checkCircle;
+    }
+  }
+  if (txt) {
+    if (state === "offline") {
+      txt.textContent = "Офлайн";
+    } else if (state === "syncing") {
+      txt.textContent = "Оновл…";
+    } else {
+      txt.textContent = appData.lastSyncAt ? appData.lastSyncAt : (text || "Онлайн");
+    }
   }
 }
 
@@ -1900,8 +1941,8 @@ function setCloudButtonsBusy(busy, activeAction) {
   const pushTxt = document.getElementById("btnPushText");
   if (pullBtn) pullBtn.disabled = busy;
   if (pushBtn) pushBtn.disabled = busy;
-  if (pullTxt) pullTxt.textContent = (busy && activeAction === "pull") ? "Завантаження..." : "Завантажити з Google Диску";
-  if (pushTxt) pushTxt.textContent = (busy && activeAction === "push") ? "Відправка..." : "Відправити в Google Таблицю";
+  if (pullTxt) pullTxt.textContent = (busy && activeAction === "pull") ? "Оновлення…" : "Оновити";
+  if (pushTxt) pushTxt.textContent = (busy && activeAction === "push") ? "Збереження…" : "Зберегти";
 }
 
 function saveLocal() {
@@ -1914,8 +1955,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
-    return res;
+    return await fetch(url, { ...options, signal: controller.signal });
   } finally {
     clearTimeout(timer);
   }
@@ -1931,7 +1971,7 @@ async function pushToCloud(manual = false, deletedMonth = "") {
   }
 
   setCloudButtonsBusy(true, "push");
-  setSyncStatus("syncing", "Збереження...");
+  setSyncStatus("syncing", "Збереження…");
 
   const payload = JSON.stringify({
     action: deletedMonth ? "sync_with_delete" : "sync",
@@ -1977,7 +2017,7 @@ async function pushToCloud(manual = false, deletedMonth = "") {
       } catch (err) {
         lastErr = err;
         if (attempt < maxAttempts) {
-          setSyncStatus("syncing", "Повтор...");
+          setSyncStatus("syncing", "Повтор…");
           await new Promise(r => setTimeout(r, 1500));
         }
       }
@@ -2002,7 +2042,7 @@ async function pullFromCloud(silent = false) {
   }
 
   setCloudButtonsBusy(true, "pull");
-  setSyncStatus("syncing", "Оновлення...");
+  setSyncStatus("syncing", "Оновлення…");
 
   const maxAttempts = 2;
   let lastErr = null;
@@ -2040,7 +2080,7 @@ async function pullFromCloud(silent = false) {
       } catch (err) {
         lastErr = err;
         if (attempt < maxAttempts) {
-          setSyncStatus("syncing", "Повтор...");
+          setSyncStatus("syncing", "Повтор…");
           await new Promise(r => setTimeout(r, 1500));
         }
       }
@@ -2068,6 +2108,7 @@ window.addEventListener("online", () => {
 });
 window.addEventListener("offline", () => setSyncStatus("offline", "Офлайн режим"));
 
+/* ==================== NAVIGATION ==================== */
 function syncNavLabels() {
   document.querySelectorAll("nav button[data-tab]").forEach(btn => {
     const key = btn.getAttribute("data-tab");
@@ -2095,6 +2136,8 @@ function switchTab(tab, btn) {
     activeBtn.classList.add("active");
     activeBtn.setAttribute("aria-current", "page");
   }
+  const container = document.getElementById("appContainer");
+  if (container) container.classList.toggle("is-payment-tab", meta === "months");
   document.title = TAB_META[meta].pageTitle;
   if (meta === "months" && document.getElementById("editIndex").value === "-1" && !isFormLocked) {
     prepareNewMonthForm();
@@ -2102,21 +2145,27 @@ function switchTab(tab, btn) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* ==================== PROFILE ==================== */
 let isProfileEditing = false;
 
 function renderProfile() {
-  document.getElementById("profYear").value = appData.profile.year || 2027;
+  const yr = appData.profile.year || 2027;
+  document.getElementById("profYear").value = yr;
   document.getElementById("profAddress").value = appData.profile.address || "";
   document.getElementById("profOwner").value = appData.profile.owner || "";
-  document.getElementById("statYearLabel").textContent = appData.profile.year || 2027;
+  document.getElementById("statYearLabel").textContent = yr;
+  const yrBadge = document.getElementById("statYearBadge");
+  if (yrBadge) yrBadge.textContent = yr;
   ["profYear", "profAddress", "profOwner"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.disabled = !isProfileEditing;
   });
   const btn = document.getElementById("profEditBtn");
   if (btn) {
-    btn.innerHTML = isProfileEditing ? (SAVE_ICON_SVG + " <span>Зберегти</span>") : EDIT_ICON_SVG;
-    btn.title = isProfileEditing ? "Зберегти зміни" : "Редагувати";
+    btn.innerHTML = isProfileEditing ? (ICONS.check + "<span>Зберегти</span>") : ICONS.pencil;
+    const lbl = isProfileEditing ? "Зберегти зміни" : "Редагувати";
+    btn.title = lbl;
+    btn.setAttribute("aria-label", lbl);
     btn.classList.toggle("is-saving", isProfileEditing);
   }
 }
@@ -2138,30 +2187,34 @@ function saveProfile() {
   appData.profile.address = document.getElementById("profAddress").value;
   appData.profile.owner = document.getElementById("profOwner").value;
   document.getElementById("statYearLabel").textContent = appData.profile.year;
+  const yrBadge = document.getElementById("statYearBadge");
+  if (yrBadge) yrBadge.textContent = appData.profile.year;
   saveLocal();
   pushToCloud(false);
-  showToast("Дані титулки збережено");
+  showToast("Дані споживача збережено");
 }
 
+/* ==================== TARIFFS (ДАНІ) ==================== */
 function copyAccount(idx) {
-  const val = document.getElementById("t_acc_" + idx).value;
+  const inp = document.getElementById("t_acc_" + idx);
+  if (!inp) return;
+  const val = inp.value;
   const flashCopied = () => {
-    showToast("Рахунок " + val + " скопійовано!");
+    showToast("Рахунок " + val + " скопійовано");
     const btn = document.getElementById("btn_copy_" + idx);
     if (btn) {
       btn.classList.add("is-copied");
-      btn.innerHTML = SAVE_ICON_SVG;
+      btn.innerHTML = ICONS.check;
       clearTimeout(btn._copyTimer);
       btn._copyTimer = setTimeout(() => {
         btn.classList.remove("is-copied");
-        btn.innerHTML = COPY_ICON_SVG;
+        btn.innerHTML = ICONS.copy;
       }, 1300);
     }
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(val).then(flashCopied).catch(flashCopied);
   } else {
-    const inp = document.getElementById("t_acc_" + idx);
     inp.select();
     document.execCommand("copy");
     flashCopied();
@@ -2193,75 +2246,73 @@ function toggleTariffEdit(idx) {
   }
 }
 
+function getTariffIconSpec(code) {
+  if (code === "light") return { cls: "ico-light", svg: ICONS.light };
+  if (code === "gas") return { cls: "ico-gas", svg: ICONS.gas };
+  if (code === "dist") return { cls: "ico-dist", svg: ICONS.dist };
+  if (code === "water" || code === "sewage") return { cls: "ico-water", svg: ICONS.water };
+  if (code === "garbage") return { cls: "ico-garbage", svg: ICONS.garbage };
+  return { cls: "ico-custom", svg: ICONS.custom };
+}
+
 function renderTariffs() {
-  const styleMap = {
-    light: "srv-light",
-    gas: "srv-gas",
-    dist: "srv-dist",
-    water: "srv-water",
-    sewage: "srv-water",
-    garbage: "srv-garbage"
-  };
-  const iconMap = {
-    light: "⚡",
-    gas: "🔥",
-    dist: PIPE_SVG_HTML,
-    water: "💧" + BLUE_PIPE_SVG_HTML,
-    sewage: BLUE_PIPE_SVG_HTML,
-    garbage: BIN_SVG_HTML
-  };
   const sewageIdx = appData.tariffs.findIndex(item => item.code === "sewage");
   const sewageObj = sewageIdx >= 0 ? appData.tariffs[sewageIdx] : null;
+  const visibleCount = appData.tariffs.filter(t => t.code !== "sewage").length;
+  const countEl = document.getElementById("refCountLabel");
+  if (countEl) countEl.textContent = visibleCount + " послуг";
+
   const container = document.getElementById("refList");
   container.innerHTML = appData.tariffs.map((t, idx) => {
     if (t.code === "sewage") return "";
     const isEditing = editingTariffIdx === idx;
     const disabledAttr = isEditing ? "" : "disabled";
-    const cls = (t.style || styleMap[t.code] || "srv-light") + (isEditing ? "" : " is-ref-locked");
     const cleanName = t.code === "water"
-      ? "Холодна вода та водовідведення"
-      : t.name.replace(/^[\s⚡🔥🚚💧🗑️]+/, "");
-    const icoHtml = iconMap[t.code] || "";
+      ? "Вода та водовідведення"
+      : String(t.name || "").replace(/^[\s⚡🔥🚚💧🗑️✨]+/, "");
+    const ico = getTariffIconSpec(t.code);
     const safeUrl = (t.url || "").trim();
     const isValidHttp = /^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(safeUrl);
     const linkLabel = (t.code === "dist" || t.code === "garbage")
-      ? "🔗 Інформація рахунку"
-      : "🔗 Подати показники";
+      ? "Інформація рахунку"
+      : "Подати показники";
     const linkBtn = isValidHttp
-      ? `<a class="btn-portal" href="${safeUrl.replace(/"/g, '&quot;')}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
+      ? `<a class="btn-portal" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.extLink}<span>${linkLabel}</span></a>`
       : "";
 
     const fieldsHtml = (t.code === "water" && sewageObj)
       ? `
-        <div class="grid-water-ref">
-          <div>
-            <label>Вода (грн)</label>
-            <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}" ${disabledAttr}>
+        <div class="ref-grid is-water">
+          <div class="ref-tariff-stack">
+            <div>
+              <label for="t_rate_${idx}">Тариф (грн)</label>
+              <input class="ref-tariff-input" type="number" step="any" inputmode="decimal" id="t_rate_${idx}" value="${t.rate}" ${disabledAttr}>
+            </div>
+            <div>
+              <label for="t_rate_${sewageIdx}">Стоки (грн)</label>
+              <input class="ref-tariff-input" type="number" step="any" inputmode="decimal" id="t_rate_${sewageIdx}" value="${sewageObj.rate}" ${disabledAttr}>
+            </div>
           </div>
-          <div>
-            <label>Стоки (грн)</label>
-            <input type="number" step="any" id="t_rate_${sewageIdx}" value="${sewageObj.rate}" ${disabledAttr}>
-          </div>
-          <div>
-            <label>Особовий рахунок</label>
-            <div class="acc-wrap">
-              <input type="text" id="t_acc_${idx}" value="${t.account}" ${disabledAttr}>
-              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" title="Копіювати">${COPY_ICON_SVG}</button>
+          <div style="min-width:0;">
+            <label for="t_acc_${idx}">Особовий рахунок</label>
+            <div class="ref-acc-wrap">
+              <input class="ref-acc-input" type="text" id="t_acc_${idx}" value="${escapeHtml(t.account)}" ${disabledAttr}>
+              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" aria-label="Копіювати особовий рахунок" title="Копіювати">${ICONS.copy}</button>
             </div>
           </div>
         </div>
       `
       : `
-        <div class="grid-2">
+        <div class="ref-grid">
           <div>
-            <label>Тариф / платіж (грн)</label>
-            <input type="number" step="any" id="t_rate_${idx}" value="${t.rate}" ${disabledAttr}>
+            <label for="t_rate_${idx}">Тариф (грн)</label>
+            <input class="ref-tariff-input" type="number" step="any" inputmode="decimal" id="t_rate_${idx}" value="${t.rate}" ${disabledAttr}>
           </div>
-          <div>
-            <label>Особовий рахунок</label>
-            <div class="acc-wrap">
-              <input type="text" id="t_acc_${idx}" value="${t.account}" ${disabledAttr}>
-              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" title="Копіювати">${COPY_ICON_SVG}</button>
+          <div style="min-width:0;">
+            <label for="t_acc_${idx}">Особовий рахунок</label>
+            <div class="ref-acc-wrap">
+              <input class="ref-acc-input" type="text" id="t_acc_${idx}" value="${escapeHtml(t.account)}" ${disabledAttr}>
+              <button type="button" class="btn-copy" id="btn_copy_${idx}" onclick="copyAccount(${idx})" aria-label="Копіювати особовий рахунок" title="Копіювати">${ICONS.copy}</button>
             </div>
           </div>
         </div>
@@ -2270,26 +2321,27 @@ function renderTariffs() {
     const urlEditHtml = isEditing
       ? `
         <div class="ref-url-group">
-          <label>Посилання на кабінет / бот (https://, tg:// або порожньо)</label>
-          <input type="url" id="t_url_${idx}" value="${safeUrl.replace(/"/g, '&quot;')}" placeholder="https://...">
+          <label for="t_url_${idx}">Посилання на кабінет / бот (https://, tg:// або порожньо)</label>
+          <input type="url" id="t_url_${idx}" value="${escapeHtml(safeUrl)}" placeholder="https://...">
         </div>
       `
       : "";
 
-    const actionsHtml = (!isEditing && linkBtn)
-      ? `<div class="tariff-actions">${linkBtn}</div>`
-      : "";
+    const actionsHtml = (!isEditing && linkBtn) ? linkBtn : "";
 
     return `
-      <div class="srv-card ${cls}">
-        <div class="srv-card-head-row">
-          <div class="tariff-head"><span>${icoHtml}</span><span>${cleanName}</span></div>
-          <div class="srv-card-head-actions">
-            ${!CORE_TARIFF_CODES.includes(t.code) ? `<button type="button" class="btn-del-service" onclick="deleteCustomService(${idx})" title="Видалити послугу">✕</button>` : ""}
-            <button type="button" class="card-edit-btn ${isEditing ? "is-saving" : ""}" onclick="toggleTariffEdit(${idx})" title="${isEditing ? "Зберегти" : "Редагувати"}">${isEditing ? (SAVE_ICON_SVG + " <span>Зберегти</span>") : EDIT_ICON_SVG}</button>
+      <div class="ref-item ${isEditing ? "is-editing" : ""}">
+        <div class="ref-head-row">
+          <div class="ref-head-left">
+            <span class="srv-ico-box sm ${ico.cls}">${ico.svg}</span>
+            <span class="ref-name">${escapeHtml(cleanName)}</span>
+          </div>
+          <div class="ref-head-actions">
+            ${!CORE_TARIFF_CODES.includes(t.code) ? `<button type="button" class="btn-icon-action is-danger" onclick="deleteCustomService(${idx})" aria-label="Видалити послугу" title="Видалити послугу">${ICONS.trash}</button>` : ""}
+            <button type="button" class="btn-icon-action ${isEditing ? "is-saving" : ""}" onclick="toggleTariffEdit(${idx})" aria-label="${isEditing ? "Зберегти" : "Редагувати"}" title="${isEditing ? "Зберегти" : "Редагувати"}">${isEditing ? (ICONS.check + "<span>Зберегти</span>") : ICONS.pencil}</button>
           </div>
         </div>
-        <div class="tariff-sub">🕒 ${t.hint}</div>
+        <div class="ref-hint">${escapeHtml(t.hint)}</div>
         ${fieldsHtml}
         ${urlEditHtml}
         ${actionsHtml}
@@ -2355,7 +2407,7 @@ function saveTariffs() {
   pushToCloud(false);
   showToast(Object.keys(changedFields).length > 0
     ? "Тарифи оновлено з місяця «" + document.getElementById("mName").value + "» і далі"
-    : "Тарифи та рахунки оновлено");
+    : "Тариф, рахунок та посилання оновлено");
 }
 
 function getRate(code) {
@@ -2363,18 +2415,70 @@ function getRate(code) {
   return f ? f.rate : 0;
 }
 
-function setFormLocked(locked, hasSavedMonth = false) {
+/* ==================== PAYMENT TAB ==================== */
+function updateStepperControls() {
+  const sel = document.getElementById("mName");
+  const idx = MONTHS_ORDER.indexOf(sel.value);
+  const prevBtn = document.getElementById("prevMonthBtn");
+  const nextBtn = document.getElementById("nextMonthBtn");
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= 11;
+}
+
+function stepMonth(delta) {
+  const sel = document.getElementById("mName");
+  const idx = MONTHS_ORDER.indexOf(sel.value);
+  const nextIdx = Math.max(0, Math.min(11, (idx < 0 ? 0 : idx) + delta));
+  if (nextIdx === idx) return;
+  sel.value = MONTHS_ORDER[nextIdx];
+  sel.dispatchEvent(new Event("change"));
+}
+
+function updatePinnedBarUI() {
+  const mName = document.getElementById("mName").value;
+  const editIdx = parseInt(document.getElementById("editIndex").value, 10);
+  const isEditingSaved = !isFormLocked && unlockedMonthIndex >= 0 && unlockedMonthIndex === editIdx;
+  const lbl = document.getElementById("pinnedBarLabel");
+  const saveBtn = document.getElementById("saveMonthBtn");
+  const editBtn = document.getElementById("editLockedBtn");
+  const cancelBtn = document.getElementById("cancelEditBtn");
+  const statusEl = document.getElementById("stepperStatus");
+
+  if (isFormLocked) {
+    lbl.textContent = "До сплати · " + mName;
+    lbl.classList.remove("is-editing");
+    saveBtn.style.display = "none";
+    cancelBtn.style.display = "none";
+    editBtn.style.display = "inline-flex";
+    statusEl.className = "stepper-status is-saved";
+    statusEl.innerHTML = ICONS.check + "<span>Збережено</span>";
+  } else if (isEditingSaved) {
+    lbl.textContent = "Редагування · " + mName;
+    lbl.classList.add("is-editing");
+    saveBtn.style.display = "inline-flex";
+    saveBtn.className = "btn-pinned-primary is-update";
+    saveBtn.innerHTML = ICONS.check + "<span>Оновити</span>";
+    cancelBtn.style.display = "inline-flex";
+    editBtn.style.display = "none";
+    statusEl.className = "stepper-status is-editing";
+    statusEl.innerHTML = ICONS.pencil + "<span>Редагується</span>";
+  } else {
+    lbl.textContent = "До сплати · " + mName;
+    lbl.classList.remove("is-editing");
+    saveBtn.style.display = "inline-flex";
+    saveBtn.className = "btn-pinned-primary";
+    saveBtn.innerHTML = "<span>Зберегти місяць</span>";
+    cancelBtn.style.display = "none";
+    editBtn.style.display = "none";
+    statusEl.className = "stepper-status";
+    statusEl.textContent = "Розрахунок за місяць";
+  }
+  updateStepperControls();
+}
+
+function setFormLocked(locked) {
   isFormLocked = locked;
   const card = document.getElementById("monthFormCard");
-  const badge = document.getElementById("formLockBadge");
-  const saveBtn = document.getElementById("saveMonthBtn");
-  const newBtn = document.getElementById("newMonthBtn");
-
-  card.classList.toggle("is-locked", locked);
-  badge.style.display = locked ? "inline-flex" : "none";
-  saveBtn.style.display = locked ? "none" : "flex";
-  newBtn.style.display = (locked && hasSavedMonth) ? "flex" : "none";
-
   card.querySelectorAll("input, select").forEach(el => {
     if (el.id === "editIndex" || el.id === "mName") {
       el.disabled = false;
@@ -2382,6 +2486,26 @@ function setFormLocked(locked, hasSavedMonth = false) {
     }
     el.disabled = locked;
   });
+  updatePinnedBarUI();
+}
+
+function unlockCurrentMonthEdit() {
+  const editIdx = parseInt(document.getElementById("editIndex").value, 10);
+  if (editIdx >= 0 && appData.months[editIdx]) {
+    editMonth(editIdx);
+  }
+}
+
+function cancelMonthEdit() {
+  const editIdx = parseInt(document.getElementById("editIndex").value, 10);
+  if (editIdx >= 0 && appData.months[editIdx]) {
+    unlockedMonthIndex = -1;
+    fillFormWithMonth(appData.months[editIdx]);
+    setFormLocked(true);
+    renderMonthsList();
+  } else {
+    prepareNewMonthForm();
+  }
 }
 
 function fillFormWithMonth(m) {
@@ -2414,9 +2538,6 @@ function fillFormWithMonth(m) {
 function prepareNewMonthForm() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = "-1";
-  document.getElementById("monthFormCard").classList.remove("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-  document.getElementById("cancelEditBtn").style.display = "none";
 
   const last = appData.months[appData.months.length - 1];
   let chosenName = "Січень";
@@ -2452,15 +2573,10 @@ function prepareNewMonthForm() {
   document.getElementById("waterOther").value = "";
   document.getElementById("garbageOther").value = "";
 
-  setFormLocked(false, false);
+  setFormLocked(false);
   renderCustomMonthServices(null);
   recalc();
   renderMonthsList();
-}
-
-function startNextMonth() {
-  prepareNewMonthForm();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function val(id) {
@@ -2507,12 +2623,6 @@ function recalc() {
   const garSum = val("garbageTariff") + val("garbageOther");
   document.getElementById("garbageSum").textContent = garSum.toFixed(2) + " грн";
 
-  document.getElementById("chipLight").textContent = "⚡ " + lSum.toFixed(2);
-  document.getElementById("chipGas").textContent = "🔥 " + gSum.toFixed(2);
-  document.getElementById("chipDist").textContent = "Розп. " + dSum.toFixed(2);
-  document.getElementById("chipWater").textContent = "💧 " + wSum.toFixed(2);
-  document.getElementById("chipGarbage").textContent = "Сміття " + garSum.toFixed(2);
-
   const customItems = collectCustomServicesFromForm();
   let customSum = 0;
   customItems.forEach(ci => {
@@ -2524,11 +2634,16 @@ function recalc() {
   const total = lSum + gSum + dSum + wSum + garSum + customSum;
   document.getElementById("monthTotal").textContent = total.toFixed(2) + " грн";
 
-  return { lUsed, lSum, gUsed, gSum, dSum, wUsed, wSum, garSum, customItems, customSum, total };
+  return { lInvalid, gInvalid, wInvalid, lUsed, lSum, gUsed, gSum, dSum, wUsed, wSum, garSum, customItems, customSum, total };
 }
 
 function saveMonth() {
+  if (isFormLocked) return;
   const c = recalc();
+  if (c.lInvalid || c.gInvalid || c.wInvalid) {
+    showToast("Перевірте показники лічильників");
+    return;
+  }
   const item = {
     name: document.getElementById("mName").value,
     lightPrev: document.getElementById("lightPrev").value === "" ? "" : val("lightPrev"),
@@ -2562,26 +2677,25 @@ function saveMonth() {
     garbageSum: c.garSum,
 
     custom: c.customItems || [],
-
     total: c.total
   };
 
-  let editIdx = parseInt(document.getElementById("editIndex").value);
+  let editIdx = parseInt(document.getElementById("editIndex").value, 10);
   let oldItem = null;
   if (editIdx >= 0 && appData.months[editIdx]) {
     oldItem = appData.months[editIdx];
     appData.months[editIdx] = item;
-    showToast("Місяць оновлено та заблоковано!");
+    showToast(item.name + " оновлено");
   } else {
     const existingIdx = appData.months.findIndex(m => m.name === item.name);
     if (existingIdx >= 0) {
       oldItem = appData.months[existingIdx];
       appData.months[existingIdx] = item;
       editIdx = existingIdx;
-      showToast("Існуючий місяць оновлено та заблоковано!");
+      showToast(item.name + " оновлено");
     } else {
       appData.months.push(item);
-      showToast("Місяць збережено та заблоковано!");
+      showToast(item.name + " збережено");
     }
   }
 
@@ -2644,12 +2758,8 @@ function editMonth(idx) {
   if (!m) return;
   unlockedMonthIndex = idx;
   document.getElementById("editIndex").value = String(idx);
-  document.getElementById("monthFormCard").classList.add("is-editing");
-  document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-  document.getElementById("cancelEditBtn").style.display = "inline-block";
-
-  setFormLocked(false, false);
   fillFormWithMonth(m);
+  setFormLocked(false);
   renderMonthsList();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2671,39 +2781,47 @@ async function deleteMonth(idx) {
   renderStats();
   prepareNewMonthForm();
   pushToCloud(false, deletedName);
-  showToast("Запис видалено");
+  showToast(`Запис за ${deletedName} видалено`);
 }
 
 function renderMonthsList() {
   const list = document.getElementById("monthsList");
+  const countEl = document.getElementById("monthsCountLabel");
+  if (countEl) countEl.textContent = appData.months.length + " записів";
+
   if (appData.months.length === 0) {
-    list.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">Ще немає збережених місяців</div>';
+    list.innerHTML = '<div style="padding:18px 16px;text-align:center;color:var(--muted);font-size:13px;">Ще немає збережених місяців</div>';
     return;
   }
-  const lastIdx = appData.months.length - 1;
-  const activeEditIdx = parseInt(document.getElementById("editIndex").value);
+  const activeEditIdx = parseInt(document.getElementById("editIndex").value, 10);
   list.innerHTML = appData.months.map((m, idx) => {
-    const isLatest = idx === lastIdx;
     const isEditingThis = !isFormLocked && unlockedMonthIndex === idx && idx === activeEditIdx;
-    const otherTotal = (m.lightOther || 0) + (m.gasOther || 0) + (m.distOther || 0) + (m.waterOther || 0) + (m.garbageOther || 0);
-    const otherHtml = otherTotal !== 0 ? '<div class="other-note">+ Інше/коригування: ' + otherTotal.toFixed(2) + ' грн</div>' : "";
+    const otherTotal = (Number(m.lightOther) || 0) + (Number(m.gasOther) || 0) + (Number(m.distOther) || 0) + (Number(m.waterOther) || 0) + (Number(m.garbageOther) || 0);
+    const otherHtml = otherTotal !== 0 ? `<div class="month-other-note">+ Інше: ${otherTotal.toFixed(2)} грн</div>` : "";
     return `
-      <div class="card month-card ${isLatest ? "latest-month" : ""} ${isEditingThis ? "is-active-edit" : ""}">
-        <div class="month-info">
-          <h3>${m.name} ${appData.profile.year}${isLatest ? '<span class="latest-badge">Останній</span>' : ''}</h3>
-          <p>Разом: <strong style="color:var(--primary);">${Number(m.total || 0).toFixed(2)} грн</strong></p>
-          <p style="font-size:11px;">⚡${m.lightUsed} кВт | 🔥${m.gasUsed} м³ | 💧${m.waterUsed} м³</p>
-          ${otherHtml}
+      <div class="month-row ${isEditingThis ? "is-active-edit" : ""}">
+        <div class="month-row-left">
+          <span class="month-check-ico">${ICONS.checkCircle}</span>
+          <div style="min-width:0;">
+            <div>
+              <span class="month-name-txt">${escapeHtml(m.name)} ${appData.profile.year}</span>
+              ${isEditingThis ? '<span class="month-edit-tag">· Редагується</span>' : ""}
+            </div>
+            <div class="month-total-txt">${Number(m.total || 0).toFixed(2)} грн</div>
+            <div class="month-meta-txt">${m.lightUsed} кВт · ${m.gasUsed} м³ · ${m.waterUsed} м³</div>
+            ${otherHtml}
+          </div>
         </div>
         <div class="month-actions">
-          <button type="button" class="btn btn-edit" onclick="editMonth(${idx})">${isEditingThis ? "Редагується" : "Змінити"}</button>
-          <button type="button" class="btn btn-danger" onclick="deleteMonth(${idx})" title="Видалити">✕</button>
+          <button type="button" class="btn-icon-action ${isEditingThis ? "is-saving" : ""}" onclick="${isEditingThis ? "cancelMonthEdit()" : `editMonth(${idx})`}" aria-label="${isEditingThis ? "Скасувати редагування " : "Редагувати "}${escapeHtml(m.name)}" title="${isEditingThis ? "Скасувати" : "Редагувати"}">${isEditingThis ? ICONS.x : ICONS.pencil}</button>
+          <button type="button" class="btn-icon-action is-danger" onclick="deleteMonth(${idx})" aria-label="Видалити ${escapeHtml(m.name)}" title="Видалити">${ICONS.trash}</button>
         </div>
       </div>
     `;
   }).reverse().join("");
 }
 
+/* ==================== STATS (ОГЛЯД) ==================== */
 function renderStats() {
   let lU = 0, lS = 0, gU = 0, gS = 0, dS = 0, wU = 0, wS = 0, garS = 0, tot = 0;
   appData.months.forEach(m => {
@@ -2714,27 +2832,33 @@ function renderStats() {
     garS += m.garbageSum || 0;
     tot += m.total || 0;
   });
-  const avg = appData.months.length > 0 ? (tot / appData.months.length) : 0;
-  document.getElementById("statLight").textContent = `${lU} кВт·год / ${lS.toFixed(2)} грн`;
-  document.getElementById("statGas").textContent = `${gU} м³ / ${gS.toFixed(2)} грн`;
+  const count = appData.months.length;
+  const avg = count > 0 ? (tot / count) : 0;
+
+  document.getElementById("statMonthsCount").textContent = count + " міс";
+  document.getElementById("statLight").textContent = `${lS.toFixed(2)} грн`;
+  document.getElementById("statGas").textContent = `${gS.toFixed(2)} грн`;
   document.getElementById("statDist").textContent = `${dS.toFixed(2)} грн`;
-  document.getElementById("statWater").textContent = `${wU} м³ / ${wS.toFixed(2)} грн`;
+  document.getElementById("statWater").textContent = `${wS.toFixed(2)} грн`;
   document.getElementById("statGarbage").textContent = `${garS.toFixed(2)} грн`;
   document.getElementById("statTotalYear").textContent = `${tot.toFixed(2)} грн`;
-  document.getElementById("statAvgYear").textContent = `В середньому: ${avg.toFixed(2)} грн / міс`;
+  document.getElementById("statAvgYear").textContent = `В середньому ${avg.toFixed(2)} грн / міс`;
 
-  const setBar = (barId, pctId, val) => {
+  const setBar = (barId, segId, metaId, labelPrefix, val) => {
     const pct = tot > 0 ? Math.round((val / tot) * 100) : 0;
+    const exactPct = tot > 0 ? (val / tot) * 100 : 0;
     const bar = document.getElementById(barId);
-    const pctEl = document.getElementById(pctId);
+    const seg = document.getElementById(segId);
+    const meta = document.getElementById(metaId);
     if (bar) bar.style.width = pct + "%";
-    if (pctEl) pctEl.textContent = tot > 0 ? `${pct}%` : "";
+    if (seg) seg.style.width = exactPct + "%";
+    if (meta) meta.textContent = `${labelPrefix} · ${pct}%`;
   };
-  setBar("barLight", "pctLight", lS);
-  setBar("barGas", "pctGas", gS);
-  setBar("barDist", "pctDist", dS);
-  setBar("barWater", "pctWater", wS);
-  setBar("barGarbage", "pctGarbage", garS);
+  setBar("barLight", "segLight", "metaLight", `${lU} кВт·год`, lS);
+  setBar("barGas", "segGas", "metaGas", `${gU} м³`, gS);
+  setBar("barDist", "segDist", "metaDist", "Фікс.", dS);
+  setBar("barWater", "segWater", "metaWater", `${wU} м³`, wS);
+  setBar("barGarbage", "segGarbage", "metaGarbage", "Фікс.", garS);
 
   const customStatsEl = document.getElementById("customStatsContainer");
   if (customStatsEl) {
@@ -2751,14 +2875,17 @@ function renderStats() {
           }
         });
         const pct = tot > 0 ? Math.round((s / tot) * 100) : 0;
-        const pctTxt = tot > 0 ? `${pct}%` : "";
         return `
-          <div class="stat-row srv-custom">
-            <div class="stat-row-top">
-              <span>✨ ${escapeHtml(t.name)}<span class="stat-pct">${pctTxt}</span></span>
-              <strong>${s.toFixed(2)} грн</strong>
+          <div class="stat-row">
+            <span class="srv-ico-box ico-custom">${ICONS.custom}</span>
+            <div class="stat-row-main">
+              <div class="stat-row-top">
+                <span class="stat-row-name">${escapeHtml(t.name)}</span>
+                <span class="stat-row-sum">${s.toFixed(2)} грн</span>
+              </div>
+              <div class="stat-row-meta">Фікс. · ${pct}%</div>
+              <div class="stat-bar-track"><div class="stat-bar-fill bar-custom" style="width:${pct}%"></div></div>
             </div>
-            <div class="stat-bar-track"><div class="stat-bar-fill bar-custom" style="width:${pct}%"></div></div>
           </div>
         `;
       }).join("");
@@ -2766,8 +2893,9 @@ function renderStats() {
   }
 }
 
+/* ==================== EXPORT / IMPORT ==================== */
 function exportCSV() {
-  const lines = ["\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та стоки (грн);Сміття (грн);ВСЬОГО (грн)"];
+  const lines = ["\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та водовідведення (грн);Сміття (грн);ВСЬОГО (грн)"];
   appData.months.forEach(m => {
     lines.push(`${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}`);
   });
@@ -2826,6 +2954,7 @@ function importJSON(e) {
   reader.readAsText(file);
 }
 
+/* ==================== CUSTOM SERVICES ==================== */
 const CORE_TARIFF_CODES = ["light", "gas", "dist", "water", "sewage", "garbage"];
 
 function getCustomTariffs() {
@@ -2928,17 +3057,22 @@ function renderCustomMonthServices(monthObj = null) {
     const otherVal = saved && saved.other ? saved.other : "";
     const sumVal = (Number(tariffVal) || 0) + (Number(otherVal) || 0);
     return `
-      <div class="srv-card srv-custom" data-custom-code="${escapeHtml(t.code)}">
-        <div class="tariff-head" style="margin-bottom:8px;"><span>✨</span><span>${escapeHtml(t.name)}</span></div>
+      <section class="card" data-custom-code="${escapeHtml(t.code)}">
+        <div class="block-header">
+          <h2 class="block-title">
+            <span class="srv-ico-box sm ico-custom">${ICONS.custom}</span>
+            <span>${escapeHtml(t.name)}</span>
+          </h2>
+        </div>
         <div class="grid-2">
-          <div><label>Фікс. платіж (грн)</label><input type="number" step="any" id="c_tariff_${escapeHtml(t.code)}" value="${tariffVal}" ${disabledAttr} oninput="recalc()"></div>
-          <div><label>Інше (грн)</label><input type="number" step="any" id="c_other_${escapeHtml(t.code)}" value="${otherVal}" placeholder="0.00" ${disabledAttr} oninput="recalc()"></div>
+          <div><label for="c_tariff_${escapeHtml(t.code)}">Фікс. платіж (грн)</label><input type="number" step="any" inputmode="decimal" id="c_tariff_${escapeHtml(t.code)}" value="${tariffVal}" ${disabledAttr} oninput="recalc()"></div>
+          <div><label for="c_other_${escapeHtml(t.code)}">Інше (грн)</label><input type="number" step="any" inputmode="decimal" id="c_other_${escapeHtml(t.code)}" value="${otherVal}" placeholder="0.00" ${disabledAttr} oninput="recalc()"></div>
         </div>
         <div class="calc-box">
           <span>До сплати:</span>
           <strong id="c_sum_${escapeHtml(t.code)}">${sumVal.toFixed(2)} грн</strong>
         </div>
-      </div>
+      </section>
     `;
   }).join("");
 }
@@ -2972,23 +3106,14 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("editIndex").value = String(idx);
     fillFormWithMonth(m);
     if (unlockedMonthIndex === idx) {
-      document.getElementById("monthFormCard").classList.add("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-      document.getElementById("cancelEditBtn").style.display = "inline-block";
-      setFormLocked(false, false);
+      setFormLocked(false);
     } else {
-      document.getElementById("monthFormCard").classList.remove("is-editing");
-      document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-      document.getElementById("cancelEditBtn").style.display = "none";
-      setFormLocked(true, true);
+      setFormLocked(true);
     }
     renderMonthsList();
   } else {
     unlockedMonthIndex = -1;
     document.getElementById("editIndex").value = "-1";
-    document.getElementById("monthFormCard").classList.remove("is-editing");
-    document.getElementById("formHeaderTitle").textContent = "Розрахунок за місяць";
-    document.getElementById("cancelEditBtn").style.display = "none";
 
     const chosenOrd = monthOrderIdx(chosen);
     const prevM = appData.months.find(m => monthOrderIdx(m.name) === chosenOrd - 1) || null;
@@ -3014,20 +3139,18 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("waterOther").value = "";
     document.getElementById("garbageOther").value = "";
 
-    setFormLocked(false, false);
+    setFormLocked(false);
+    renderCustomMonthServices(null);
     recalc();
     renderMonthsList();
   }
 });
 
+mountStaticIcons();
 try {
   renderAll();
 } catch (err) {
   console.error("Render error:", err);
-}
-
-if (appData.lastSyncAt) {
-  document.getElementById("syncTime").textContent = "о " + appData.lastSyncAt;
 }
 
 if ("serviceWorker" in navigator) {
