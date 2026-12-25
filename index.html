@@ -868,18 +868,25 @@
   .stepper-center {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
     text-align: center;
     position: relative;
   }
   .stepper-month-select {
     appearance: none;
     -webkit-appearance: none;
+    display: block;
     border: none;
     background: transparent;
     height: auto;
-    padding: 2px 4px;
+    padding: 2px 6px;
     font-size: 16px;
     font-weight: 800;
+    line-height: 1.25;
     color: var(--text);
     text-align: center;
     text-align-last: center;
@@ -888,19 +895,21 @@
     max-width: 100%;
   }
   .stepper-status {
-    margin-top: 2px;
+    margin-top: 0;
     font-size: 11.5px;
     font-weight: 600;
+    line-height: 1.2;
     color: var(--muted);
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 4px;
+    text-align: center;
   }
   .stepper-status.is-saved { color: #d97706; }
   body.theme-dark .stepper-status.is-saved { color: #fcd34d; }
   .stepper-status.is-editing { color: #1a5a68; }
-  body.theme-dark .stepper-status.is-editing { color: #67e8f9; }
+  body.theme-dark .stepper-status.is-editing { color: #64bcc8; }
 
   /* Calc footer inside service card */
   .calc-box {
@@ -1230,9 +1239,154 @@
     background: #e11d48;
     color: #ffffff;
   }
+
+  /* ==================== LAUNCH SPLASH SCREEN ==================== */
+  .app-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #0b161b;
+    background-image: radial-gradient(circle at 50% 42%, rgba(38, 128, 144, 0.40) 0%, rgba(18, 60, 72, 0.30) 36%, rgba(10, 22, 27, 0.94) 68%, #0b161b 100%);
+    color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.38s ease, visibility 0.38s ease;
+  }
+  .app-splash.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .app-splash-icon-stage {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app-splash-halo {
+    position: absolute;
+    inset: -38px;
+    border-radius: 999px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(38, 142, 160, 0.34) 0%, rgba(20, 68, 78, 0.20) 48%, transparent 72%);
+  }
+  .app-splash-icon-wrap {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    background: linear-gradient(155deg, #1f3239 0%, #132329 55%, #0b161b 100%);
+    border: 1.5px solid rgba(164, 200, 210, 0.34);
+    box-shadow:
+      0 0 36px rgba(38, 128, 144, 0.36),
+      0 18px 40px rgba(4, 10, 13, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app-splash-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    mix-blend-mode: lighten;
+  }
+  .app-splash-icon-fallback {
+    width: 72px;
+    height: 72px;
+    display: none;
+  }
+  .app-splash-wordmark {
+    height: 40px;
+    width: auto;
+    color: #ffffff;
+    display: block;
+    margin-top: 24px;
+  }
+  .app-splash-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(179, 203, 209, 0.80);
+    letter-spacing: 0.02em;
+  }
+  .app-splash-bar {
+    margin-top: 38px;
+    width: 112px;
+    height: 4px;
+    border-radius: 999px;
+    background: #152b33;
+    overflow: hidden;
+  }
+  .app-splash-bar-fill {
+    height: 100%;
+    width: 68%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #469fae 0%, #fbbf24 100%);
+    animation: splashProgress 0.9s ease forwards;
+  }
+  @keyframes splashProgress {
+    from { width: 18%; }
+    to { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-splash { transition: opacity 0.12s ease; }
+    .app-splash-bar-fill { animation: none; width: 100%; }
+  }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="theme-dark">
+
+<div id="appSplash" class="app-splash" role="status" aria-label="Запуск застосунку ДіМій" onclick="hideAppSplash()">
+  <div class="app-splash-icon-stage">
+    <span class="app-splash-halo" aria-hidden="true"></span>
+    <span class="app-splash-icon-wrap">
+      <img src="./icon.png.jpg" alt="ДіМій" class="app-splash-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <svg class="app-splash-icon-fallback" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M6.5 16.8L18 7L29.5 16.8" stroke="#4eb0be" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 15.2V26.2C9.5 27.2 10.3 28 11.3 28H24.7C25.7 28 26.5 27.2 26.5 26.2V15.2" stroke="#4eb0be" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 21.5L17.2 24.5L23.5 18" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </div>
+  <svg class="app-splash-wordmark" viewBox="0 1 84 30.5" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ДіМій">
+    <defs>
+      <linearGradient id="dmSplashDropGrad" x1="23.6" y1="2.4" x2="23.6" y2="9.6" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#67e8f9"/>
+        <stop offset="55%" stop-color="#06b6d4"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="dmSplashFlameGrad" x1="57.6" y1="2" x2="57.6" y2="9.6" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="50%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+    </defs>
+    <text x="0" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">Д</text>
+    <rect x="21.5" y="11" width="4.2" height="16" rx="1.5" fill="currentColor"/>
+    <path d="M23.6 2.6C25 4.5 26.4 5.9 26.4 7.25C26.4 8.55 25.2 9.5 23.6 9.5C22 9.5 20.8 8.55 20.8 7.25C20.8 5.9 22.2 4.5 23.6 2.6Z" fill="url(#dmSplashDropGrad)"/>
+    <ellipse cx="22.45" cy="7" rx="0.62" ry="1.1" transform="rotate(-14 22.45 7)" fill="#e0f2fe" opacity="0.82"/>
+    <text x="29" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">М</text>
+    <rect x="55.5" y="11" width="4.2" height="16" rx="1.5" fill="currentColor"/>
+    <path d="M57.6 2C58.15 3.3 59.35 4.4 59.95 5.6C60.45 6.6 60.45 7.9 59.75 8.75C59.25 9.35 58.45 9.55 57.6 9.55C56.7 9.55 55.9 9.3 55.4 8.65C54.75 7.8 54.85 6.5 55.45 5.55C56.15 4.45 57.15 3.4 57.6 2Z" fill="url(#dmSplashFlameGrad)"/>
+    <path d="M57.6 5.45C58.25 6.3 58.7 7.1 58.7 7.9C58.7 8.6 58.2 9.05 57.6 9.05C57 9.05 56.5 8.6 56.5 7.9C56.5 7.1 56.95 6.3 57.6 5.45Z" fill="#fef9c3"/>
+    <text x="63" y="27" fill="currentColor" font-family="Manrope, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.03em">й</text>
+  </svg>
+  <p class="app-splash-sub">Облік комунальних послуг</p>
+  <div class="app-splash-bar" aria-hidden="true">
+    <div class="app-splash-bar-fill"></div>
+  </div>
+</div>
 
 <header>
   <div class="header-brand">
@@ -3191,6 +3345,14 @@ if (navigator.onLine) {
 } else {
   setSyncStatus("offline", "Офлайн режим");
 }
+
+function hideAppSplash() {
+  const splash = document.getElementById("appSplash");
+  if (!splash || splash.classList.contains("is-hidden")) return;
+  splash.classList.add("is-hidden");
+  setTimeout(() => { splash.style.display = "none"; }, 420);
+}
+setTimeout(hideAppSplash, 950);
 </script>
 </body>
 </html>
