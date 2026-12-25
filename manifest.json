@@ -1,5 +1,5 @@
 {
-  "name": "ДіМій — Комунальні послуги",
+  "name": "ДіМій",
   "short_name": "ДіМій",
   "description": "Облік показників лічильників та розрахунок комунальних послуг",
   "id": "/komunalka/",
@@ -7,8 +7,8 @@
   "scope": "/komunalka/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1517",
-  "theme_color": "#0b1517",
+  "background_color": "#0b161b",
+  "theme_color": "#0c191f",
   "icons": [
     {
       "src": "/komunalka/icon-192.png?v=2",
