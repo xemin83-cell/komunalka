@@ -1241,6 +1241,188 @@
     color: #ffffff;
   }
 
+  /* ==================== MONTHLY CHART & DELTA ==================== */
+  .hero-delta-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-delta-label { color: rgba(179, 203, 209, 0.82); }
+  .hero-delta-ref { color: rgba(151, 178, 185, 0.72); }
+  .hero-delta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .hero-delta-pill.is-down {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.28);
+  }
+  .hero-delta-pill.is-up {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+  }
+  .mchart-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .mchart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .mchart-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .mchart-dot.is-peak { background: #fbbf24; }
+  .mchart-dot.is-norm { background: #248391; }
+  body.theme-dark .mchart-dot.is-norm { background: #4eb0be; }
+  .mchart-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 11px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .mchart-summary-left {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mchart-sel-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .mchart-sel-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .mchart-sel-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .mchart-sel-delta.is-down { color: #059669; }
+  body.theme-dark .mchart-sel-delta.is-down { color: #6ee7b7; }
+  .mchart-sel-delta.is-up { color: #d97706; }
+  body.theme-dark .mchart-sel-delta.is-up { color: #fcd34d; }
+  .mchart-sel-delta.is-neutral { color: var(--muted); font-weight: 600; }
+  .mchart-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    align-items: end;
+    height: 112px;
+    padding-top: 12px;
+  }
+  .mchart-col {
+    height: 100%;
+    border: none;
+    background: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    cursor: default;
+  }
+  .mchart-col.has-data { cursor: pointer; }
+  .mchart-bar-wrap {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .mchart-pin {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+    background: #185360;
+  }
+  body.theme-dark .mchart-pin { background: #64bcc8; }
+  .mchart-pin.is-peak { background: #fbbf24; }
+  .mchart-bar {
+    width: 100%;
+    max-width: 16px;
+    border-radius: 6px 6px 0 0;
+    background: rgba(36, 131, 145, 0.70);
+    transition: height 0.25s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  body.theme-dark .mchart-bar { background: rgba(78, 176, 190, 0.55); }
+  .mchart-bar.is-selected {
+    background: #185360;
+  }
+  body.theme-dark .mchart-bar.is-selected {
+    background: #5cb4c0;
+    box-shadow: 0 0 10px rgba(78, 176, 190, 0.42);
+  }
+  .mchart-bar.is-peak { background: rgba(251, 191, 36, 0.75); }
+  .mchart-bar.is-peak.is-selected {
+    background: #fbbf24;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+  }
+  .mchart-empty {
+    width: 100%;
+    max-width: 14px;
+    height: 5px;
+    border-radius: 999px;
+    background: #dbe6e9;
+  }
+  body.theme-dark .mchart-empty { background: #1a313a; }
+  .mchart-lbl {
+    font-size: 9px;
+    line-height: 1;
+    font-weight: 600;
+    color: #8ba0a7;
+    letter-spacing: -0.02em;
+  }
+  body.theme-dark .mchart-lbl { color: rgba(151, 178, 185, 0.35); }
+  .mchart-col.has-data .mchart-lbl { color: #4c646c; }
+  body.theme-dark .mchart-col.has-data .mchart-lbl { color: rgba(179, 203, 209, 0.80); }
+  .mchart-col.is-selected .mchart-lbl { color: var(--text); font-weight: 800; }
+  .mchart-hint {
+    margin-top: 10px;
+    font-size: 10.5px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .mchart-empty-state {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+
   /* ==================== LAUNCH SPLASH SCREEN ==================== */
   .app-splash {
     position: fixed;
@@ -1470,6 +1652,7 @@
         </div>
         <div class="hero-val" id="statTotalYear">0.00 грн</div>
         <div class="hero-avg" id="statAvgYear">В середньому 0.00 грн / міс</div>
+        <div class="hero-delta-row" id="heroDeltaRow" style="display:none;"></div>
         <div class="hero-stack-bar" id="heroStackBar">
           <div class="hero-seg bar-light" id="segLight" style="width:0%"></div>
           <div class="hero-seg bar-gas" id="segGas" style="width:0%"></div>
@@ -1480,7 +1663,21 @@
       </div>
     </section>
 
-    <!-- 3. Витрати за послугами -->
+    <!-- 3. Витрати по місяцях (інтерактивний міні-графік) -->
+    <section class="card" id="monthlyChartCard">
+      <div class="block-header">
+        <h2 class="block-title">Витрати по місяцях</h2>
+        <div class="mchart-legend">
+          <span class="mchart-legend-item"><span class="mchart-dot is-peak"></span>Макс</span>
+          <span class="mchart-legend-item"><span class="mchart-dot is-norm"></span>Місяць</span>
+        </div>
+      </div>
+      <div id="monthlyChartSummary" class="mchart-summary" style="display:none;"></div>
+      <div id="monthlyChartGrid" class="mchart-grid"></div>
+      <div id="monthlyChartHint" class="mchart-hint">Натисни на стовпчик збереженого місяця для деталей</div>
+    </section>
+
+    <!-- 4. Витрати за послугами -->
     <section class="card">
       <div class="block-header">
         <h2 class="block-title">Витрати за послугами</h2>
@@ -1548,45 +1745,6 @@
         </div>
 
         <div id="customStatsContainer"></div>
-      </div>
-    </section>
-
-    <!-- 4. Синхронізація та копії (Локальні файли в початкових кольорах) -->
-    <section class="card">
-      <div class="block-header">
-        <h2 class="block-title">Синхронізація та копії</h2>
-      </div>
-      <div class="cloud-grid">
-        <button type="button" id="btnPullCloud" class="btn-cloud-primary" onclick="pullFromCloud(false)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></svg>
-          <span id="btnPullText">Оновити</span>
-        </button>
-        <button type="button" id="btnPushCloud" class="btn-cloud-secondary" onclick="pushToCloud(true)">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
-          <span id="btnPushText">Зберегти</span>
-        </button>
-      </div>
-
-      <div class="sync-divider">
-        <div class="sync-section-label">Локальні файли</div>
-        <div class="local-tiles">
-          <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
-            <span class="tile-title">Excel</span>
-            <span class="tile-sub">.csv</span>
-          </button>
-          <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
-            <span class="tile-title">Копія</span>
-            <span class="tile-sub">.json</span>
-          </button>
-          <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>
-            <span class="tile-title">Відновити</span>
-            <span class="tile-sub">з копії</span>
-          </button>
-        </div>
-        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
       </div>
     </section>
   </div>
@@ -1768,6 +1926,45 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <span>Додати послугу</span>
       </button>
+    </section>
+
+    <!-- Синхронізація та копії (Локальні файли в початкових кольорах) -->
+    <section class="card">
+      <div class="block-header">
+        <h2 class="block-title">Синхронізація та копії</h2>
+      </div>
+      <div class="cloud-grid">
+        <button type="button" id="btnPullCloud" class="btn-cloud-primary" onclick="pullFromCloud(false)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8l-4-4"/><path d="m12 21 4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></svg>
+          <span id="btnPullText">Оновити</span>
+        </button>
+        <button type="button" id="btnPushCloud" class="btn-cloud-secondary" onclick="pushToCloud(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
+          <span id="btnPushText">Зберегти</span>
+        </button>
+      </div>
+
+      <div class="sync-divider">
+        <div class="sync-section-label">Локальні файли</div>
+        <div class="local-tiles">
+          <button type="button" class="local-tile tile-excel" onclick="exportCSV()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+            <span class="tile-title">Excel</span>
+            <span class="tile-sub">.csv</span>
+          </button>
+          <button type="button" class="local-tile tile-backup" onclick="exportJSON()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+            <span class="tile-title">Копія</span>
+            <span class="tile-sub">.json</span>
+          </button>
+          <button type="button" class="local-tile tile-restore" onclick="document.getElementById('importFile').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m9 13 3-3 3 3"/></svg>
+            <span class="tile-title">Відновити</span>
+            <span class="tile-sub">з копії</span>
+          </button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)">
+      </div>
     </section>
   </div>
 
@@ -3075,6 +3272,138 @@ function renderStats() {
       }).join("");
     }
   }
+
+  renderMonthlyChart();
+}
+
+const SHORT_MONTHS_MAP = {
+  "Січень": "Січ",
+  "Лютий": "Лют",
+  "Березень": "Бер",
+  "Квітень": "Кві",
+  "Травень": "Тра",
+  "Червень": "Чер",
+  "Липень": "Лип",
+  "Серпень": "Сер",
+  "Вересень": "Вер",
+  "Жовтень": "Жов",
+  "Листопад": "Лис",
+  "Грудень": "Гру"
+};
+const TREND_UP_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
+const TREND_DOWN_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>';
+let selectedChartMonth = null;
+
+function selectChartMonth(name) {
+  selectedChartMonth = name;
+  renderMonthlyChart();
+}
+
+function renderMonthlyChart() {
+  const deltaRow = document.getElementById("heroDeltaRow");
+  const summaryEl = document.getElementById("monthlyChartSummary");
+  const gridEl = document.getElementById("monthlyChartGrid");
+  const hintEl = document.getElementById("monthlyChartHint");
+  if (!gridEl) return;
+
+  const sorted = [...appData.months].sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
+  const byName = {};
+  let maxVal = 0;
+  let peakName = null;
+  sorted.forEach(m => {
+    const t = Number(m.total) || 0;
+    byName[m.name] = t;
+    if (t > maxVal) { maxVal = t; peakName = m.name; }
+  });
+
+  const getDelta = (name) => {
+    const idx = sorted.findIndex(m => m.name === name);
+    if (idx <= 0) return null;
+    const curr = Number(sorted[idx].total) || 0;
+    const prev = Number(sorted[idx - 1].total) || 0;
+    const diff = curr - prev;
+    const pct = prev > 0 ? Math.round((diff / prev) * 100) : 0;
+    return { diff, pct, prevName: sorted[idx - 1].name };
+  };
+
+  if (deltaRow) {
+    if (sorted.length >= 2) {
+      const latest = sorted[sorted.length - 1];
+      const d = getDelta(latest.name);
+      if (d) {
+        const isDown = d.diff <= 0;
+        const sign = d.diff > 0 ? "+" : "−";
+        deltaRow.style.display = "flex";
+        deltaRow.innerHTML =
+          '<span class="hero-delta-label">' + escapeHtml(latest.name) + ':</span>' +
+          '<span class="hero-delta-pill ' + (isDown ? 'is-down' : 'is-up') + '">' +
+            (isDown ? TREND_DOWN_SVG : TREND_UP_SVG) +
+            '<span>' + sign + Math.abs(d.diff).toFixed(2) + ' грн (' + (d.diff > 0 ? '+' : '') + d.pct + '%)</span>' +
+          '</span>' +
+          '<span class="hero-delta-ref">до ' + escapeHtml(d.prevName.toLowerCase()) + '</span>';
+      } else {
+        deltaRow.style.display = "none";
+      }
+    } else {
+      deltaRow.style.display = "none";
+    }
+  }
+
+  if (sorted.length === 0) {
+    if (summaryEl) summaryEl.style.display = "none";
+    gridEl.innerHTML = MONTHS_ORDER.map(mName => (
+      '<div class="mchart-col"><div class="mchart-bar-wrap"><div class="mchart-empty"></div></div>' +
+      '<span class="mchart-lbl">' + SHORT_MONTHS_MAP[mName] + '</span></div>'
+    )).join("");
+    if (hintEl) hintEl.textContent = "Додайте перший місяць на вкладці «Платіж»";
+    return;
+  }
+
+  const activeName = (selectedChartMonth && Object.prototype.hasOwnProperty.call(byName, selectedChartMonth))
+    ? selectedChartMonth
+    : sorted[sorted.length - 1].name;
+  selectedChartMonth = activeName;
+
+  if (summaryEl) {
+    const val = byName[activeName] || 0;
+    const d = getDelta(activeName);
+    let deltaHtml = '<span class="mchart-sel-delta is-neutral">Перший збережений місяць</span>';
+    if (d) {
+      const isDown = d.diff <= 0;
+      const sign = d.diff > 0 ? "+" : "−";
+      deltaHtml = '<span class="mchart-sel-delta ' + (isDown ? 'is-down' : 'is-up') + '">' +
+        (isDown ? TREND_DOWN_SVG : TREND_UP_SVG) +
+        '<span>' + sign + Math.abs(d.diff).toFixed(2) + ' грн (' + (d.diff > 0 ? '+' : '') + d.pct + '%)</span></span>';
+    }
+    summaryEl.style.display = "flex";
+    summaryEl.innerHTML =
+      '<div class="mchart-summary-left">' +
+        '<span class="mchart-sel-name">' + escapeHtml(activeName) + '</span>' +
+        '<span class="mchart-sel-val">' + val.toFixed(2) + ' грн</span>' +
+      '</div>' + deltaHtml;
+  }
+
+  gridEl.innerHTML = MONTHS_ORDER.map(mName => {
+    const hasData = Object.prototype.hasOwnProperty.call(byName, mName);
+    if (!hasData) {
+      return '<div class="mchart-col" title="' + escapeHtml(mName) + ': немає даних">' +
+        '<div class="mchart-bar-wrap"><div class="mchart-empty"></div></div>' +
+        '<span class="mchart-lbl">' + SHORT_MONTHS_MAP[mName] + '</span></div>';
+    }
+    const v = byName[mName];
+    const pct = maxVal > 0 ? Math.max(18, Math.round((v / maxVal) * 100)) : 18;
+    const isSel = mName === activeName;
+    const isPeak = mName === peakName;
+    return '<button type="button" class="mchart-col has-data' + (isSel ? ' is-selected' : '') + '" ' +
+      'onclick="selectChartMonth(\'' + mName + '\')" ' +
+      'title="' + escapeHtml(mName) + ': ' + v.toFixed(2) + ' грн">' +
+      '<div class="mchart-bar-wrap">' +
+        (isSel ? '<span class="mchart-pin' + (isPeak ? ' is-peak' : '') + '"></span>' : '') +
+        '<div class="mchart-bar' + (isPeak ? ' is-peak' : '') + (isSel ? ' is-selected' : '') + '" style="height:' + pct + '%"></div>' +
+      '</div>' +
+      '<span class="mchart-lbl">' + SHORT_MONTHS_MAP[mName] + '</span></button>';
+  }).join("");
+  if (hintEl) hintEl.textContent = "Натисни на стовпчик збереженого місяця для деталей";
 }
 
 /* ==================== EXPORT / IMPORT ==================== */
