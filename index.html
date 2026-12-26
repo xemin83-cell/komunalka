@@ -49,6 +49,22 @@
     --radius-ctrl: 12px;
     --radius-sm: 10px;
     --sticky-bar-h: 64px;
+    /* Градація як рамка логотипа (світла тема) */
+    --surf-card-bg: linear-gradient(155deg, #ffffff 0%, #f4f8f9 58%, #e8f1f3 100%);
+    --surf-card-border: rgba(24, 83, 96, 0.24);
+    --surf-card-shadow: 0 6px 18px rgba(15, 35, 41, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --surf-input-bg: linear-gradient(155deg, #f9fcfc 0%, #edf4f6 100%);
+    --surf-input-border: rgba(24, 83, 96, 0.26);
+    --surf-input-shadow: 0 2px 6px rgba(15, 35, 41, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --surf-dis-bg: linear-gradient(155deg, #eef3f5 0%, #e0eaed 100%);
+    --surf-dis-border: rgba(24, 83, 96, 0.20);
+    --surf-dis-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    --surf-btn-bg: linear-gradient(155deg, #f4f9fa 0%, #dce8ec 100%);
+    --surf-btn-border: rgba(24, 83, 96, 0.24);
+    --surf-btn-shadow: 0 2px 6px rgba(15, 35, 41, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --surf-primary-bg: linear-gradient(155deg, #247888 0%, #185360 62%, #113c46 100%);
+    --surf-primary-border: rgba(164, 214, 224, 0.35);
+    --surf-primary-shadow: 0 4px 12px rgba(24, 83, 96, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
   body.theme-dark {
@@ -63,6 +79,22 @@
     --card-sub: #0c181d;
     --input-bg: #0a151a;
     --input-border: #274954;
+    /* Градація як рамка логотипа (темна тема) */
+    --surf-card-bg: linear-gradient(155deg, #1b3038 0%, #102026 54%, #0b161b 100%);
+    --surf-card-border: rgba(164, 200, 210, 0.24);
+    --surf-card-shadow: 0 8px 22px rgba(3, 8, 11, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --surf-input-bg: linear-gradient(155deg, #1f3239 0%, #132329 56%, #0b161b 100%);
+    --surf-input-border: rgba(164, 200, 210, 0.31);
+    --surf-input-shadow: 0 3px 10px rgba(4, 10, 13, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --surf-dis-bg: linear-gradient(155deg, #192c33 0%, #101f25 58%, #0a1419 100%);
+    --surf-dis-border: rgba(164, 200, 210, 0.22);
+    --surf-dis-shadow: 0 2px 8px rgba(4, 10, 13, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --surf-btn-bg: linear-gradient(155deg, #25404a 0%, #162b33 56%, #0d1b21 100%);
+    --surf-btn-border: rgba(164, 200, 210, 0.33);
+    --surf-btn-shadow: 0 0 10px rgba(38, 128, 144, 0.16), 0 4px 10px rgba(4, 10, 13, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --surf-primary-bg: linear-gradient(155deg, #329eae 0%, #248391 52%, #154e59 100%);
+    --surf-primary-border: rgba(173, 228, 236, 0.42);
+    --surf-primary-shadow: 0 0 14px rgba(38, 128, 144, 0.34), 0 5px 12px rgba(4, 10, 13, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     --input-dis-bg: #152b33;
     --input-dis-border: #213d47;
     --input-dis-text: rgba(204, 224, 229, 0.82);
@@ -275,8 +307,9 @@
 
   /* ==================== CARDS & HEADERS ==================== */
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--surf-card-bg);
+    border: 1px solid var(--surf-card-border);
+    box-shadow: var(--surf-card-shadow);
     border-radius: var(--radius-card);
     padding: 16px;
     margin-bottom: 12px;
@@ -316,8 +349,9 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    background: var(--input-dis-bg);
-    border: 1px solid var(--input-dis-border);
+    background: var(--surf-dis-bg);
+    border: 1px solid var(--surf-dis-border);
+    box-shadow: var(--surf-dis-shadow);
     color: var(--input-dis-text);
     cursor: default;
   }
@@ -377,12 +411,13 @@
     height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-ctrl);
-    border: 1px solid var(--input-border);
-    background: var(--input-bg);
+    border: 1px solid var(--surf-input-border);
+    background: var(--surf-input-bg);
+    box-shadow: var(--surf-input-shadow);
     color: var(--text);
     font-size: 16px;
     font-weight: 600;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   input:focus, select:focus {
     outline: none;
@@ -395,8 +430,9 @@
 
   input:disabled,
   select:disabled:not(#mName) {
-    background: var(--input-dis-bg);
-    border-color: var(--input-dis-border);
+    background: var(--surf-dis-bg);
+    border-color: var(--surf-dis-border);
+    box-shadow: var(--surf-dis-shadow);
     color: var(--input-dis-text);
     -webkit-text-fill-color: var(--input-dis-text);
     opacity: 1;
@@ -496,8 +532,9 @@
     width: 40px;
     height: 44px;
     padding: 0;
-    background: var(--btn-soft);
-    border: 1px solid var(--input-dis-border);
+    background: var(--surf-btn-bg);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
     border-radius: var(--radius-ctrl);
     color: var(--btn-soft-text);
     display: inline-flex;
@@ -506,9 +543,9 @@
     cursor: pointer;
     flex-shrink: 0;
     margin-bottom: 0;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    transition: filter 0.15s ease, color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
   }
-  .camera-btn:hover { background: var(--btn-soft-hover); }
+  .camera-btn:hover { filter: brightness(1.08); }
   .camera-btn:active { transform: scale(0.95); }
   .camera-btn.is-disabled {
     opacity: 0.42;
@@ -531,14 +568,73 @@
   .ocr-status.error { color: #e11d48; }
   body.theme-dark .ocr-status.error { color: #fda4af; }
 
+  /* Підблок нового лічильника при заміні */
+  .replacement-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 10px 11px;
+    border-radius: 13px;
+    background: var(--surf-dis-bg);
+    border: 1px solid rgba(36, 131, 145, 0.34);
+    box-shadow: var(--surf-dis-shadow);
+  }
+  .replacement-box.show { display: block; }
+  body.theme-dark .replacement-box {
+    border-color: rgba(78, 176, 190, 0.34);
+  }
+  .replacement-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .replacement-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 0;
+  }
+  .replacement-meta {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .btn-rep-remove {
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid var(--surf-btn-border);
+    background: var(--surf-btn-bg);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .btn-rep-remove:hover { color: var(--danger); border-color: #f43f5e; }
+  .btn-rep-remove:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
+  .replacement-summary {
+    margin-top: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .replacement-summary b { color: var(--text); }
+
   /* ==================== BUTTONS ==================== */
   .btn-icon-action {
     height: 36px;
     min-width: 36px;
     padding: 0 10px;
-    border: none;
+    border: 1px solid var(--surf-btn-border);
     border-radius: 10px;
-    background: var(--btn-soft);
+    background: var(--surf-btn-bg);
+    box-shadow: var(--surf-btn-shadow);
     color: var(--btn-soft-text);
     font-size: 12px;
     font-weight: 700;
@@ -548,21 +644,25 @@
     gap: 5px;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, transform 0.12s ease;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
-  .btn-icon-action:hover { background: var(--btn-soft-hover); }
+  .btn-icon-action:hover { filter: brightness(1.08); }
   .btn-icon-action:active { transform: scale(0.96); }
   .btn-icon-action.is-saving {
-    background: #185360;
+    background: var(--surf-primary-bg);
+    border-color: var(--surf-primary-border);
+    box-shadow: var(--surf-primary-shadow);
     color: #ffffff;
   }
   body.theme-dark .btn-icon-action.is-saving {
-    background: #fbbf24;
+    background: linear-gradient(155deg, #fcd34d 0%, #f59e0b 100%);
+    border-color: rgba(254, 243, 199, 0.55);
     color: #0c191f;
   }
   .btn-icon-action.is-danger {
-    background: transparent;
-    border: 1px solid var(--input-dis-border);
+    background: var(--surf-dis-bg);
+    border: 1px solid var(--surf-dis-border);
+    box-shadow: var(--surf-dis-shadow);
     color: var(--muted);
     padding: 0;
     width: 36px;
@@ -575,21 +675,23 @@
   .btn-copy {
     width: 40px;
     height: 40px;
-    border: none;
+    border: 1px solid var(--surf-btn-border);
     border-radius: 11px;
-    background: var(--btn-soft);
+    background: var(--surf-btn-bg);
+    box-shadow: var(--surf-btn-shadow);
     color: var(--btn-soft-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    transition: filter 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
-  .btn-copy:hover { background: var(--btn-soft-hover); }
+  .btn-copy:hover { filter: brightness(1.08); }
   .btn-copy:active { transform: scale(0.95); }
   .btn-copy.is-copied {
     background: #fbbf24 !important;
+    border-color: #fde68a !important;
     color: #07161c !important;
   }
 
@@ -869,7 +971,8 @@
   .btn-pinned-primary {
     height: 44px;
     padding: 0 15px;
-    border: none;
+    border: 1px solid var(--surf-primary-border);
+    box-shadow: var(--surf-primary-shadow);
     border-radius: var(--radius-ctrl);
     font-size: 13px;
     font-weight: 700;
@@ -879,26 +982,30 @@
     gap: 6px;
     cursor: pointer;
     white-space: nowrap;
-    background: #185360;
+    background: var(--surf-primary-bg);
     color: #ffffff;
-    transition: background-color 0.15s ease, transform 0.12s ease;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
+  .btn-pinned-primary:hover { filter: brightness(1.07); }
+  .btn-pinned-primary:active { transform: scale(0.97); }
   body.theme-dark .btn-pinned-primary {
-    background: #248391;
+    background: var(--surf-primary-bg);
     color: #f2f6f7;
   }
   .btn-pinned-primary.is-update {
-    background: #185360;
+    background: var(--surf-primary-bg);
     color: #ffffff;
   }
   body.theme-dark .btn-pinned-primary.is-update {
-    background: #fbbf24;
+    background: linear-gradient(155deg, #fcd34d 0%, #f59e0b 100%);
+    border-color: rgba(254, 243, 199, 0.55);
     color: #0c191f;
   }
   .btn-pinned-soft {
     height: 44px;
     padding: 0 14px;
-    border: none;
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
     border-radius: var(--radius-ctrl);
     font-size: 13px;
     font-weight: 700;
@@ -908,8 +1015,9 @@
     gap: 6px;
     cursor: pointer;
     white-space: nowrap;
-    background: var(--btn-soft);
+    background: var(--surf-btn-bg);
     color: var(--btn-soft-text);
+    transition: filter 0.15s ease;
   }
   body.theme-dark .btn-pinned-soft {
     color: #fcd34d;
@@ -918,19 +1026,24 @@
     width: 40px;
     height: 44px;
     border-radius: var(--radius-ctrl);
-    border: 1px solid var(--input-border);
-    background: transparent;
-    color: var(--muted);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
+    background: var(--surf-btn-bg);
+    color: var(--btn-soft-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
+  .btn-pinned-cancel:hover { filter: brightness(1.08); }
+  .btn-pinned-cancel:active { transform: scale(0.95); }
 
   /* Month Stepper Card */
   .month-stepper {
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--surf-card-bg);
+    border: 1px solid var(--surf-card-border);
+    box-shadow: var(--surf-card-shadow);
     border-radius: var(--radius-card);
     padding: 6px;
     margin-bottom: 12px;
@@ -1139,8 +1252,9 @@
     height: 34px;
     padding: 0 12px;
     border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--card);
+    border: 1px solid var(--surf-btn-border);
+    background: var(--surf-btn-bg);
+    box-shadow: var(--surf-btn-shadow);
     color: var(--accent);
     font-size: 12px;
     font-weight: 700;
@@ -1148,9 +1262,10 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    transition: background-color 0.15s ease;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
-  .btn-portal:hover { background: var(--btn-soft); }
+  .btn-portal:hover { filter: brightness(1.08); }
+  .btn-portal:active { transform: translateY(1px); }
 
   .btn-add-service {
     margin-top: 12px;
@@ -1937,7 +2052,7 @@
         <div class="grid-2-meter">
           <div><label for="lightPrev">Попередні (кВт·год)</label><input type="number" step="any" inputmode="decimal" id="lightPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div>
-            <label for="lightCurr">Поточні (кВт·год)</label>
+            <label for="lightCurr" id="lightCurrLabel">Поточні (кВт·год)</label>
             <div class="input-with-camera">
               <input type="number" step="any" inputmode="decimal" id="lightCurr" placeholder="Введіть" oninput="recalc()">
               <label class="camera-btn" for="lightCamera" id="lightCameraBtn" title="Розпізнати показники з фото (без червоних цифр)" aria-label="Розпізнати показники електроенергії з фото"></label>
@@ -1945,6 +2060,17 @@
             </div>
             <div class="ocr-status" id="lightOcrStatus"></div>
           </div>
+        </div>
+        <div id="lightRepBox" class="replacement-box">
+          <div class="replacement-head">
+            <div class="replacement-title">Новий лічильник<span class="replacement-meta" id="lightRepMeta"></span></div>
+            <button type="button" class="btn-rep-remove" id="lightRepRemove" onclick="cancelServiceReplacement('light')">Скасувати</button>
+          </div>
+          <div class="grid-2">
+            <div><label for="lightNewInit">Початкові (кВт·год)</label><input type="number" step="any" inputmode="decimal" id="lightNewInit" oninput="onNewMeterInput('light')"></div>
+            <div><label for="lightNewCurr">Поточні (кВт·год)</label><input type="number" step="any" inputmode="decimal" id="lightNewCurr" oninput="onNewMeterInput('light')"></div>
+          </div>
+          <div class="replacement-summary" id="lightRepSummary"></div>
         </div>
         <div id="lightWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
         <div class="grid-2" style="margin-top:10px;">
@@ -1969,7 +2095,7 @@
         <div class="grid-2-meter">
           <div><label for="gasPrev">Попередні (м³)</label><input type="number" step="any" inputmode="decimal" id="gasPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div>
-            <label for="gasCurr">Поточні (м³)</label>
+            <label for="gasCurr" id="gasCurrLabel">Поточні (м³)</label>
             <div class="input-with-camera">
               <input type="number" step="any" inputmode="decimal" id="gasCurr" placeholder="Введіть" oninput="recalc()">
               <label class="camera-btn" for="gasCamera" id="gasCameraBtn" title="Розпізнати показники з фото (без червоних цифр)" aria-label="Розпізнати показники газу з фото"></label>
@@ -1977,6 +2103,17 @@
             </div>
             <div class="ocr-status" id="gasOcrStatus"></div>
           </div>
+        </div>
+        <div id="gasRepBox" class="replacement-box">
+          <div class="replacement-head">
+            <div class="replacement-title">Новий лічильник<span class="replacement-meta" id="gasRepMeta"></span></div>
+            <button type="button" class="btn-rep-remove" id="gasRepRemove" onclick="cancelServiceReplacement('gas')">Скасувати</button>
+          </div>
+          <div class="grid-2">
+            <div><label for="gasNewInit">Початкові (м³)</label><input type="number" step="any" inputmode="decimal" id="gasNewInit" oninput="onNewMeterInput('gas')"></div>
+            <div><label for="gasNewCurr">Поточні (м³)</label><input type="number" step="any" inputmode="decimal" id="gasNewCurr" oninput="onNewMeterInput('gas')"></div>
+          </div>
+          <div class="replacement-summary" id="gasRepSummary"></div>
         </div>
         <div id="gasWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
         <div class="grid-2" style="margin-top:10px;">
@@ -2020,7 +2157,7 @@
         <div class="grid-2-meter">
           <div><label for="waterPrev">Попередні (м³)</label><input type="number" step="any" inputmode="decimal" id="waterPrev" placeholder="Введіть" oninput="recalc()"></div>
           <div>
-            <label for="waterCurr">Поточні (м³)</label>
+            <label for="waterCurr" id="waterCurrLabel">Поточні (м³)</label>
             <div class="input-with-camera">
               <input type="number" step="any" inputmode="decimal" id="waterCurr" placeholder="Введіть" oninput="recalc()">
               <label class="camera-btn" for="waterCamera" id="waterCameraBtn" title="Розпізнати показники з фото (без червоних цифр)" aria-label="Розпізнати показники води з фото"></label>
@@ -2028,6 +2165,17 @@
             </div>
             <div class="ocr-status" id="waterOcrStatus"></div>
           </div>
+        </div>
+        <div id="waterRepBox" class="replacement-box">
+          <div class="replacement-head">
+            <div class="replacement-title">Новий лічильник<span class="replacement-meta" id="waterRepMeta"></span></div>
+            <button type="button" class="btn-rep-remove" id="waterRepRemove" onclick="cancelServiceReplacement('water')">Скасувати</button>
+          </div>
+          <div class="grid-2">
+            <div><label for="waterNewInit">Початкові (м³)</label><input type="number" step="any" inputmode="decimal" id="waterNewInit" oninput="onNewMeterInput('water')"></div>
+            <div><label for="waterNewCurr">Поточні (м³)</label><input type="number" step="any" inputmode="decimal" id="waterNewCurr" oninput="onNewMeterInput('water')"></div>
+          </div>
+          <div class="replacement-summary" id="waterRepSummary"></div>
         </div>
         <div id="waterWarn" class="meter-warning"><span>Поточні показники менші за попередні</span></div>
         <div class="grid-3" style="margin-top:10px;">
@@ -2483,19 +2631,45 @@ function sortMonthsArray() {
   appData.months.sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
 }
 
+function getClosingReading(m, serviceId) {
+  if (!m) return "";
+  const rep = m.anomalies && m.anomalies[serviceId];
+  if (rep && rep.type === "meter_replacement" && rep.newMeterCurr !== "" && rep.newMeterCurr !== undefined && rep.newMeterCurr !== null) {
+    return rep.newMeterCurr;
+  }
+  const curr = m[serviceId + "Curr"];
+  return (curr !== "" && curr !== undefined && curr !== null) ? curr : "";
+}
+
+function calcServiceUsage(prevRaw, currRaw, rep) {
+  const hasPrev = prevRaw !== "" && prevRaw !== null && prevRaw !== undefined;
+  const hasCurr = currRaw !== "" && currRaw !== null && currRaw !== undefined;
+  const prev = Number(prevRaw) || 0;
+  if (rep && rep.type === "meter_replacement") {
+    const oldFinal = Number(rep.oldMeterFinal);
+    const newInit = Number(rep.newMeterInitial) || 0;
+    const newCurr = Number(rep.newMeterCurr);
+    const hasOldFinal = Number.isFinite(oldFinal) && rep.oldMeterFinal !== "" && rep.oldMeterFinal !== undefined;
+    const hasNewCurr = Number.isFinite(newCurr) && rep.newMeterCurr !== "" && rep.newMeterCurr !== undefined;
+    const oldUsed = (hasPrev && hasOldFinal && oldFinal >= prev) ? (oldFinal - prev) : 0;
+    const newUsed = (hasNewCurr && newCurr >= newInit) ? (newCurr - newInit) : 0;
+    return oldUsed + newUsed;
+  }
+  const curr = Number(currRaw) || 0;
+  return (hasCurr && hasPrev && curr >= prev) ? Math.max(0, curr - prev) : 0;
+}
+
 function recalcMonthItem(m) {
-  const lUsed = (m.lightCurr !== "" && m.lightPrev !== "" && Number(m.lightCurr) >= Number(m.lightPrev))
-    ? Math.max(0, Number(m.lightCurr) - Number(m.lightPrev)) : 0;
+  const anom = m.anomalies || {};
+  const lUsed = calcServiceUsage(m.lightPrev, m.lightCurr, anom.light);
   const lSum = lUsed * (Number(m.lightTariff) || 0) + (Number(m.lightOther) || 0);
 
-  const gUsed = (m.gasCurr !== "" && m.gasPrev !== "" && Number(m.gasCurr) >= Number(m.gasPrev))
-    ? Math.max(0, Number(m.gasCurr) - Number(m.gasPrev)) : 0;
+  const gUsed = calcServiceUsage(m.gasPrev, m.gasCurr, anom.gas);
   const gSum = gUsed * (Number(m.gasTariff) || 0) + (Number(m.gasOther) || 0);
 
   const dSum = (Number(m.distTariff) || 0) + (Number(m.distOther) || 0);
 
-  const wUsed = (m.waterCurr !== "" && m.waterPrev !== "" && Number(m.waterCurr) >= Number(m.waterPrev))
-    ? Math.max(0, Number(m.waterCurr) - Number(m.waterPrev)) : 0;
+  const wUsed = calcServiceUsage(m.waterPrev, m.waterCurr, anom.water);
   const wSum = wUsed * (Number(m.waterTariff) || 0) + (Number(m.sewageTariff) || 0) + (Number(m.waterOther) || 0);
 
   const garSum = (Number(m.garbageTariff) || 0) + (Number(m.garbageOther) || 0);
@@ -3186,6 +3360,9 @@ function setFormLocked(locked) {
     btn.classList.toggle("is-disabled", locked);
     btn.setAttribute("aria-disabled", locked ? "true" : "false");
   });
+  card.querySelectorAll(".btn-rep-remove").forEach(btn => {
+    btn.disabled = locked;
+  });
   updatePinnedBarUI();
 }
 
@@ -3218,6 +3395,70 @@ function cancelMonthEdit() {
   }
 }
 
+const SERVICE_UNITS = {
+  light: "кВт·год",
+  gas: "м³",
+  water: "м³"
+};
+
+let activeAnomalies = {};
+
+function renderMeterReplacementUI() {
+  ["light", "gas", "water"].forEach(svc => {
+    const rep = activeAnomalies && activeAnomalies[svc];
+    const isRep = Boolean(rep && rep.type === "meter_replacement");
+    const box = document.getElementById(svc + "RepBox");
+    const lbl = document.getElementById(svc + "CurrLabel");
+    const meta = document.getElementById(svc + "RepMeta");
+    const initEl = document.getElementById(svc + "NewInit");
+    const currEl = document.getElementById(svc + "NewCurr");
+    const rmBtn = document.getElementById(svc + "RepRemove");
+    const unit = SERVICE_UNITS[svc];
+
+    if (lbl) lbl.textContent = isRep ? `На момент заміни (${unit})` : `Поточні (${unit})`;
+    if (box) box.classList.toggle("show", isRep);
+    if (rmBtn) rmBtn.disabled = isFormLocked;
+    if (initEl) initEl.disabled = isFormLocked;
+    if (currEl) currEl.disabled = isFormLocked;
+
+    if (isRep) {
+      const parts = [];
+      if (rep.replacementDate) {
+        const d = String(rep.replacementDate).split("-");
+        parts.push(d.length === 3 ? `заміна ${d[2]}.${d[1]}.${d[0]}` : `заміна ${rep.replacementDate}`);
+      }
+      if (rep.newMeterSerial) parts.push(`№ ${rep.newMeterSerial}`);
+      if (meta) meta.textContent = parts.join(" · ");
+      if (initEl && document.activeElement !== initEl) initEl.value = rep.newMeterInitial ?? 0;
+      if (currEl && document.activeElement !== currEl) currEl.value = rep.newMeterCurr ?? "";
+    } else if (meta) {
+      meta.textContent = "";
+    }
+  });
+}
+
+function onNewMeterInput(svc) {
+  const rep = activeAnomalies && activeAnomalies[svc];
+  if (!rep || rep.type !== "meter_replacement") return;
+  const initRaw = document.getElementById(svc + "NewInit").value;
+  const currRaw = document.getElementById(svc + "NewCurr").value;
+  rep.newMeterInitial = initRaw === "" ? 0 : parseFloat(initRaw);
+  rep.newMeterCurr = currRaw === "" ? "" : parseFloat(currRaw);
+  recalc();
+}
+
+function cancelServiceReplacement(svc) {
+  if (isFormLocked) return;
+  const rep = activeAnomalies && activeAnomalies[svc];
+  if (rep && rep.type === "meter_replacement" && rep.newMeterCurr !== "" && rep.newMeterCurr !== undefined) {
+    document.getElementById(svc + "Curr").value = rep.newMeterCurr;
+  }
+  delete activeAnomalies[svc];
+  renderMeterReplacementUI();
+  recalc();
+  showToast("Заміну лічильника скасовано");
+}
+
 function fillFormWithMonth(m) {
   document.getElementById("mName").value = m.name;
   document.getElementById("lightPrev").value = m.lightPrev;
@@ -3241,6 +3482,11 @@ function fillFormWithMonth(m) {
 
   document.getElementById("garbageTariff").value = m.garbageTariff;
   document.getElementById("garbageOther").value = m.garbageOther || "";
+
+  activeAnomalies = (m.anomalies && typeof m.anomalies === "object")
+    ? JSON.parse(JSON.stringify(m.anomalies))
+    : {};
+  renderMeterReplacementUI();
   renderCustomMonthServices(m);
   clearOcrStatuses();
   recalc();
@@ -3249,6 +3495,7 @@ function fillFormWithMonth(m) {
 function prepareNewMonthForm() {
   unlockedMonthIndex = -1;
   document.getElementById("editIndex").value = "-1";
+  activeAnomalies = {};
 
   const last = appData.months[appData.months.length - 1];
   let chosenName = "Січень";
@@ -3257,9 +3504,9 @@ function prepareNewMonthForm() {
     const nextIdx = (MONTHS_ORDER.indexOf(last.name) + 1) % 12;
     chosenName = MONTHS_ORDER[nextIdx];
     document.getElementById("mName").value = chosenName;
-    document.getElementById("lightPrev").value = last.lightCurr !== "" ? last.lightCurr : "";
-    document.getElementById("gasPrev").value = last.gasCurr !== "" ? last.gasCurr : "";
-    document.getElementById("waterPrev").value = last.waterCurr !== "" ? last.waterCurr : "";
+    document.getElementById("lightPrev").value = getClosingReading(last, "light");
+    document.getElementById("gasPrev").value = getClosingReading(last, "gas");
+    document.getElementById("waterPrev").value = getClosingReading(last, "water");
   } else {
     document.getElementById("mName").value = "Січень";
     document.getElementById("lightPrev").value = "";
@@ -3285,6 +3532,7 @@ function prepareNewMonthForm() {
   document.getElementById("garbageOther").value = "";
 
   setFormLocked(false);
+  renderMeterReplacementUI();
   renderCustomMonthServices(null);
   clearOcrStatuses();
   recalc();
@@ -3296,40 +3544,96 @@ function val(id) {
   return isNaN(v) ? 0 : v;
 }
 
-function checkMeterOrder(prevId, currId, warnId) {
+function checkMeterOrder(prevId, currId, warnId, svc) {
   const prevEl = document.getElementById(prevId);
   const currEl = document.getElementById(currId);
   const warnEl = document.getElementById(warnId);
+  const rep = svc && activeAnomalies && activeAnomalies[svc];
+  const isRep = Boolean(rep && rep.type === "meter_replacement");
   const hasBoth = prevEl.value !== "" && currEl.value !== "";
-  const isInvalid = hasBoth && (parseFloat(currEl.value) < parseFloat(prevEl.value));
-  currEl.classList.toggle("input-error", isInvalid);
-  if (warnEl) warnEl.classList.toggle("show", isInvalid);
+  const oldInvalid = hasBoth && (parseFloat(currEl.value) < parseFloat(prevEl.value));
+
+  let newInvalid = false;
+  if (isRep) {
+    const newInitEl = document.getElementById(svc + "NewInit");
+    const newCurrEl = document.getElementById(svc + "NewCurr");
+    if (newInitEl && newCurrEl && newCurrEl.value !== "") {
+      newInvalid = parseFloat(newCurrEl.value) < (parseFloat(newInitEl.value) || 0);
+    }
+    if (newCurrEl) newCurrEl.classList.toggle("input-error", newInvalid);
+  }
+  const isInvalid = isRep ? (oldInvalid || newInvalid) : oldInvalid;
+  currEl.classList.toggle("input-error", oldInvalid);
+  if (warnEl) {
+    warnEl.classList.toggle("show", isInvalid);
+    if (isInvalid) {
+      const span = warnEl.querySelector("span");
+      if (span) {
+        span.textContent = newInvalid
+          ? "Поточні показники нового лічильника менші за початкові"
+          : (isRep ? "Показник на момент заміни менший за попередні" : "Поточні показники менші за попередні");
+      }
+    }
+  }
   return isInvalid;
 }
 
+function calcLiveService(svc) {
+  const prevEl = document.getElementById(svc + "Prev");
+  const currEl = document.getElementById(svc + "Curr");
+  const invalid = checkMeterOrder(svc + "Prev", svc + "Curr", svc + "Warn", svc);
+  const prev = val(svc + "Prev");
+  const curr = val(svc + "Curr");
+  const rep = activeAnomalies && activeAnomalies[svc];
+  const isRep = Boolean(rep && rep.type === "meter_replacement");
+  const sumEl = document.getElementById(svc + "RepSummary");
+  const unit = SERVICE_UNITS[svc];
+
+  if (isRep) {
+    const oldFinal = currEl.value === "" ? prev : curr;
+    rep.oldMeterFinal = oldFinal;
+    const newInitRaw = document.getElementById(svc + "NewInit").value;
+    const newCurrRaw = document.getElementById(svc + "NewCurr").value;
+    const newInit = newInitRaw === "" ? 0 : (parseFloat(newInitRaw) || 0);
+    const newCurr = newCurrRaw === "" ? null : (parseFloat(newCurrRaw) || 0);
+    rep.newMeterInitial = newInit;
+    rep.newMeterCurr = newCurrRaw === "" ? "" : newCurr;
+
+    const oldUsed = (prevEl.value !== "" && currEl.value !== "" && oldFinal >= prev) ? (oldFinal - prev) : 0;
+    const newUsed = (newCurr !== null && newCurr >= newInit) ? (newCurr - newInit) : 0;
+    const totalUsed = oldUsed + newUsed;
+    if (sumEl) {
+      const fmtU = (n) => Number(n).toFixed(2).replace(/\.00$/, "");
+      sumEl.innerHTML = `Старий: ${fmtU(prev)} → ${fmtU(oldFinal)} (<b>${fmtU(oldUsed)}</b>) + Новий: ${fmtU(newInit)} → ${newCurr === null ? "—" : fmtU(newCurr)} (<b>${fmtU(newUsed)}</b>) = <b>${fmtU(totalUsed)} ${unit}</b>`;
+    }
+    return { invalid, used: totalUsed };
+  }
+
+  if (sumEl) sumEl.textContent = "";
+  const used = (currEl.value !== "" && !invalid) ? Math.max(0, curr - prev) : 0;
+  return { invalid, used };
+}
+
 function recalc() {
-  const lInvalid = checkMeterOrder("lightPrev", "lightCurr", "lightWarn");
-  const lPrev = val("lightPrev"), lCurr = val("lightCurr"), lTar = val("lightTariff"), lOth = val("lightOther");
-  const lUsed = (document.getElementById("lightCurr").value !== "" && !lInvalid) ? Math.max(0, lCurr - lPrev) : 0;
-  const lSum = lUsed * lTar + lOth;
-  document.getElementById("lightUsed").textContent = lUsed.toFixed(2).replace(/\.00$/, "");
+  const l = calcLiveService("light");
+  const lTar = val("lightTariff"), lOth = val("lightOther");
+  const lSum = l.used * lTar + lOth;
+  document.getElementById("lightUsed").textContent = l.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("lightSum").textContent = lSum.toFixed(2) + " грн";
 
-  const gInvalid = checkMeterOrder("gasPrev", "gasCurr", "gasWarn");
-  const gPrev = val("gasPrev"), gCurr = val("gasCurr"), gTar = val("gasTariff"), gOth = val("gasOther");
-  const gUsed = (document.getElementById("gasCurr").value !== "" && !gInvalid) ? Math.max(0, gCurr - gPrev) : 0;
-  const gSum = gUsed * gTar + gOth;
-  document.getElementById("gasUsed").textContent = gUsed.toFixed(2).replace(/\.00$/, "");
+  const g = calcLiveService("gas");
+  const gTar = val("gasTariff"), gOth = val("gasOther");
+  const gSum = g.used * gTar + gOth;
+  document.getElementById("gasUsed").textContent = g.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("gasSum").textContent = gSum.toFixed(2) + " грн";
 
   const dSum = val("distTariff") + val("distOther");
   document.getElementById("distSum").textContent = dSum.toFixed(2) + " грн";
 
-  const wInvalid = checkMeterOrder("waterPrev", "waterCurr", "waterWarn");
-  const wPrev = val("waterPrev"), wCurr = val("waterCurr"), wTar = val("waterTariff"), sTar = val("sewageTariff"), wOth = val("waterOther");
-  const wUsed = (document.getElementById("waterCurr").value !== "" && !wInvalid) ? Math.max(0, wCurr - wPrev) : 0;
-  const wSum = wUsed * wTar + sTar + wOth;
-  document.getElementById("waterUsed").textContent = wUsed.toFixed(2).replace(/\.00$/, "");
+  const w = calcLiveService("water");
+  const wTar = val("waterTariff"), sTar = val("sewageTariff"), wOth = val("waterOther");
+  const wSum = w.used * wTar + sTar + wOth;
+  document.getElementById("waterUsed").textContent = w.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("waterSum").textContent = wSum.toFixed(2) + " грн";
 
   const garSum = val("garbageTariff") + val("garbageOther");
@@ -3346,13 +3650,27 @@ function recalc() {
   const total = lSum + gSum + dSum + wSum + garSum + customSum;
   document.getElementById("monthTotal").textContent = total.toFixed(2) + " грн";
 
-  return { lInvalid, gInvalid, wInvalid, lUsed, lSum, gUsed, gSum, dSum, wUsed, wSum, garSum, customItems, customSum, total };
+  return {
+    lInvalid: l.invalid,
+    gInvalid: g.invalid,
+    wInvalid: w.invalid,
+    lUsed: l.used,
+    lSum,
+    gUsed: g.used,
+    gSum,
+    dSum,
+    wUsed: w.used,
+    wSum,
+    garSum,
+    customItems,
+    customSum,
+    total
+  };
 }
 
 // Змінні для модального вікна аномалій (заміна лічильника)
 let currentAnomalyService = null;
 let anomalyConfirmed = false;
-let pendingAnomalies = null;
 
 function saveMonth() {
   if (isFormLocked) return;
@@ -3453,20 +3771,32 @@ function saveMonth() {
     renderTariffs();
   }
 
+  // Зберігаємо реальні дані про заміни лічильників (без підміни показника штучною сумою)
+  const cleanAnomalies = {};
+  ["light", "gas", "water"].forEach(svc => {
+    const rep = activeAnomalies && activeAnomalies[svc];
+    if (rep && rep.type === "meter_replacement") {
+      cleanAnomalies[svc] = { ...rep };
+    }
+  });
+  if (Object.keys(cleanAnomalies).length > 0) {
+    item.anomalies = cleanAnomalies;
+  }
+
+  // Переносимо на наступний місяць саме кінцевий показник (для заміни — показник нового лічильника!)
   if (editIdx >= 0 && editIdx + 1 < appData.months.length) {
     const nextM = appData.months[editIdx + 1];
     if (monthOrderIdx(nextM.name) === curOrd + 1) {
-      nextM.lightPrev = item.lightCurr !== "" ? item.lightCurr : nextM.lightPrev;
-      nextM.gasPrev = item.gasCurr !== "" ? item.gasCurr : nextM.gasPrev;
-      nextM.waterPrev = item.waterCurr !== "" ? item.waterCurr : nextM.waterPrev;
+      const lClose = getClosingReading(item, "light");
+      const gClose = getClosingReading(item, "gas");
+      const wClose = getClosingReading(item, "water");
+      if (lClose !== "") nextM.lightPrev = lClose;
+      if (gClose !== "") nextM.gasPrev = gClose;
+      if (wClose !== "") nextM.waterPrev = wClose;
       recalcMonthItem(nextM);
     }
   }
 
-  if (pendingAnomalies) {
-    item.anomalies = Object.assign({}, item.anomalies || {}, pendingAnomalies);
-    pendingAnomalies = null;
-  }
   saveLocal();
   renderMonthsList();
   renderStats();
@@ -3483,6 +3813,7 @@ function showAnomalyModal(serviceId) {
   const prevValue = parseFloat(document.getElementById(serviceId + "Prev").value) || 0;
   document.getElementById("oldMeterFinal").value = prevValue;
   document.getElementById("newMeterInitial").value = 0;
+  document.getElementById("newMeterSerial").value = "";
   document.getElementById("replacementDate").value = new Date().toISOString().split("T")[0];
   const errRadio = document.querySelector('input[name="anomalyReason"][value="error"]');
   if (errRadio) errRadio.checked = true;
@@ -3504,32 +3835,40 @@ function confirmAnomaly() {
     return;
   }
   if (reason === "replacement" && currentAnomalyService) {
-    const oldFinal = parseFloat(document.getElementById("oldMeterFinal").value) || 0;
+    const svc = currentAnomalyService;
+    const prev = parseFloat(document.getElementById(svc + "Prev").value) || 0;
+    const oldFinal = parseFloat(document.getElementById("oldMeterFinal").value);
     const newInitial = parseFloat(document.getElementById("newMeterInitial").value) || 0;
-    const currId = currentAnomalyService + "Curr";
-    const curr = parseFloat(document.getElementById(currId).value) || 0;
-    const prev = parseFloat(document.getElementById(currentAnomalyService + "Prev").value) || 0;
-    const rec = {
+    const currRaw = document.getElementById(svc + "Curr").value;
+    const newCurr = currRaw === "" ? 0 : (parseFloat(currRaw) || 0);
+
+    if (!Number.isFinite(oldFinal) || oldFinal < prev) {
+      showToast("Останні показники старого лічильника мають бути не меншими за попередні");
+      return;
+    }
+    if (newCurr < newInitial) {
+      showToast("Поточні показники нового лічильника не можуть бути меншими за початкові");
+      return;
+    }
+
+    // Реальне роздільне зберігання: старий -> oldFinal, новий -> newInitial..newCurr
+    activeAnomalies[svc] = {
       type: "meter_replacement",
       replacementDate: document.getElementById("replacementDate").value,
       oldMeterFinal: oldFinal,
       newMeterInitial: newInitial,
-      newMeterSerial: document.getElementById("newMeterSerial").value
+      newMeterCurr: newCurr,
+      newMeterSerial: document.getElementById("newMeterSerial").value.trim()
     };
-    const editIdx = parseInt(document.getElementById("editIndex").value, 10);
-    if (editIdx >= 0 && appData.months[editIdx]) {
-      if (!appData.months[editIdx].anomalies) appData.months[editIdx].anomalies = {};
-      appData.months[editIdx].anomalies[currentAnomalyService] = rec;
-    } else {
-      pendingAnomalies = pendingAnomalies || {};
-      pendingAnomalies[currentAnomalyService] = rec;
-    }
-    const consumption = (oldFinal - prev) + (curr - newInitial);
-    document.getElementById(currId).value = prev + consumption;
+
+    // У верхньому полі залишаємо реальний показник старого лічильника на момент заміни
+    document.getElementById(svc + "Curr").value = oldFinal;
+
     anomalyConfirmed = true;
     closeAnomalyModal();
+    renderMeterReplacementUI();
     recalc();
-    saveMonth();
+    showToast("Заміну лічильника зафіксовано. Перевірте й натисніть «Зберегти місяць».");
   }
 }
 
@@ -4411,11 +4750,15 @@ document.querySelectorAll('input[type="file"][id$="Camera"]').forEach(input => {
       return;
     }
 
-    const targetId = this.getAttribute("data-target");
-    const targetInput = document.getElementById(targetId);
     const serviceId = this.getAttribute("data-service");
+    const activeRep = activeAnomalies && activeAnomalies[serviceId];
+    const isRep = Boolean(activeRep && activeRep.type === "meter_replacement");
+    const targetId = isRep ? (serviceId + "NewCurr") : this.getAttribute("data-target");
+    const targetInput = document.getElementById(targetId);
     const statusEl = document.getElementById(serviceId + "OcrStatus");
-    const prevRaw = document.getElementById(serviceId + "Prev").value;
+    const prevRaw = isRep
+      ? document.getElementById(serviceId + "NewInit").value
+      : document.getElementById(serviceId + "Prev").value;
     const prevValue = prevRaw !== "" ? parseFloat(prevRaw) : 0;
 
     if (typeof Tesseract === "undefined") {
@@ -4469,6 +4812,7 @@ document.querySelectorAll('input[type="file"][id$="Camera"]').forEach(input => {
         statusEl.className = "ocr-status error";
       } else {
         targetInput.value = best.digits;
+        if (isRep && activeRep) activeRep.newMeterCurr = Number(best.digits);
         recalc();
         if (best.usedFallbackTrim) {
           statusEl.textContent = `Розпізнано: ${best.digits} (відкинуто дробові цифри, перевірте)`;
@@ -4616,6 +4960,47 @@ async function generateReceiptPDF() {
       ? `${Number(tariff || 0).toFixed(2)} / ${Number(extraTariff).toFixed(2)}`
       : `${Number(tariff || 0).toFixed(2)}`;
     const otherNum = Number(other) || 0;
+    const rep = monthData.anomalies && monthData.anomalies[code];
+    if (rep && rep.type === "meter_replacement") {
+      const oldFinal = Number(rep.oldMeterFinal);
+      const newInit = Number(rep.newMeterInitial) || 0;
+      const newCurr = Number(rep.newMeterCurr) || 0;
+      const prevNum = Number(prev) || 0;
+      const oldUsed = Math.max(0, (Number.isFinite(oldFinal) ? oldFinal : prevNum) - prevNum);
+      const newUsed = Math.max(0, newCurr - newInit);
+      const totalUsed = oldUsed + newUsed;
+      let dateTxt = "";
+      if (rep.replacementDate) {
+        const dp = String(rep.replacementDate).split("-");
+        dateTxt = dp.length === 3 ? `${dp[2]}.${dp[1]}.${dp[0]}` : rep.replacementDate;
+      }
+      const serialTxt = rep.newMeterSerial ? `, № ${rep.newMeterSerial}` : "";
+      const repNote = dateTxt ? `заміна ${dateTxt}${serialTxt}` : `заміна${serialTxt}`;
+
+      rows.push({
+        name: `${name} (старий лічильник)`,
+        account: getAcc(code),
+        prev: fmtReceiptNum(prev),
+        curr: fmtReceiptNum(rep.oldMeterFinal),
+        diff: `${fmtReceiptNum(oldUsed)} ${unit}`,
+        tariff: tariffLine,
+        otherNote: "",
+        sumLabel: "у підсумку",
+        sum: 0
+      });
+      rows.push({
+        name: `${name} (новий лічильник)`,
+        account: repNote,
+        prev: fmtReceiptNum(newInit),
+        curr: fmtReceiptNum(newCurr),
+        diff: `${fmtReceiptNum(newUsed)} ${unit}`,
+        diffNote: `разом ${fmtReceiptNum(totalUsed)} ${unit}`,
+        tariff: tariffLine,
+        otherNote: otherNum > 0 ? `+${fmtReceiptMoney(otherNum)} інше` : "",
+        sum: sumNum
+      });
+      return;
+    }
     rows.push({
       name,
       account: getAcc(code),
@@ -4736,7 +5121,7 @@ async function generateReceiptPDF() {
     pCtx.font = `700 21px ${FONT}`;
     const nameLines = wrapCanvasLines(pCtx, r.name, cols[0].w - 28);
     const leftH = nameLines.length * 28 + (r.account ? 22 : 0);
-    const rightH = r.otherNote ? 50 : 28;
+    const rightH = (r.otherNote || r.diffNote) ? 50 : 28;
     const rowH = Math.max(70, Math.max(leftH, rightH) + 30);
     return { ...r, nameLines, rowH };
   });
@@ -4914,9 +5299,18 @@ async function generateReceiptPDF() {
     rx += cols[2].w;
 
     // 4. Різниця (спожито)
-    ctx.fillStyle = r.diff === "—" ? "#8ca2a8" : (r.diff === "Фікс." ? "#506970" : "#185360");
-    ctx.font = r.diff === "Фікс." ? `600 19px ${FONT}` : `700 20px ${FONT}`;
-    ctx.fillText(r.diff, rx + cols[3].w - 16, midY);
+    if (r.diffNote) {
+      ctx.fillStyle = "#185360";
+      ctx.font = `700 19px ${FONT}`;
+      ctx.fillText(r.diff, rx + cols[3].w - 16, midY - 12);
+      ctx.fillStyle = "#506970";
+      ctx.font = `600 14px ${FONT}`;
+      ctx.fillText(r.diffNote, rx + cols[3].w - 16, midY + 13);
+    } else {
+      ctx.fillStyle = r.diff === "—" ? "#8ca2a8" : (r.diff === "Фікс." ? "#506970" : "#185360");
+      ctx.font = r.diff === "Фікс." ? `600 19px ${FONT}` : `700 20px ${FONT}`;
+      ctx.fillText(r.diff, rx + cols[3].w - 16, midY);
+    }
     rx += cols[3].w;
 
     // 5. Тариф / Інше
@@ -4935,9 +5329,15 @@ async function generateReceiptPDF() {
     rx += cols[4].w;
 
     // 6. Сума
-    ctx.fillStyle = "#0f2329";
-    ctx.font = `800 22px ${FONT}`;
-    ctx.fillText(fmtReceiptMoney(r.sum), rx + cols[5].w - 16, midY);
+    if (r.sumLabel) {
+      ctx.fillStyle = "#7a9399";
+      ctx.font = `600 17px ${FONT}`;
+      ctx.fillText(r.sumLabel, rx + cols[5].w - 16, midY);
+    } else {
+      ctx.fillStyle = "#0f2329";
+      ctx.font = `800 22px ${FONT}`;
+      ctx.fillText(fmtReceiptMoney(r.sum), rx + cols[5].w - 16, midY);
+    }
 
     y += r.rowH;
   });
@@ -5018,10 +5418,11 @@ document.getElementById("mName").addEventListener("change", function () {
 
     const chosenOrd = monthOrderIdx(chosen);
     const prevM = appData.months.find(m => monthOrderIdx(m.name) === chosenOrd - 1) || null;
+    activeAnomalies = {};
 
-    document.getElementById("lightPrev").value = (prevM && prevM.lightCurr !== "") ? prevM.lightCurr : "";
-    document.getElementById("gasPrev").value = (prevM && prevM.gasCurr !== "") ? prevM.gasCurr : "";
-    document.getElementById("waterPrev").value = (prevM && prevM.waterCurr !== "") ? prevM.waterCurr : "";
+    document.getElementById("lightPrev").value = getClosingReading(prevM, "light");
+    document.getElementById("gasPrev").value = getClosingReading(prevM, "gas");
+    document.getElementById("waterPrev").value = getClosingReading(prevM, "water");
 
     document.getElementById("lightCurr").value = "";
     document.getElementById("gasCurr").value = "";
@@ -5041,7 +5442,9 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("garbageOther").value = "";
 
     setFormLocked(false);
+    renderMeterReplacementUI();
     renderCustomMonthServices(null);
+    clearOcrStatuses();
     recalc();
     renderMonthsList();
   }
