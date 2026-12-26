@@ -1962,7 +1962,7 @@
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-gas" id="payIcoGas"></span>
-            <span>Природний газ (постачання)</span>
+            <span>Природний газ</span>
           </h2>
           <span class="pay-acc-cell" id="payAccGas" aria-label="Особовий рахунок"></span>
         </div>
@@ -2046,7 +2046,7 @@
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-garbage" id="payIcoGarbage"></span>
-            <span>Вивіз побутових відходів (сміття)</span>
+            <span>Вивіз побутових відходів</span>
           </h2>
           <span class="pay-acc-cell" id="payAccGarbage" aria-label="Особовий рахунок"></span>
         </div>
@@ -2415,16 +2415,33 @@ const DEFAULT_DATA = {
   },
   tariffs: [
     { code: "light", name: "Електроенергія", style: "srv-light", rate: 4.32, account: "333077", hint: "з 30 по 3 число (Кабінет)", url: "https://my.soe.com.ua/" },
-    { code: "gas", name: "Природний газ (постачання)", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)", url: "https://my.gas.ua/" },
+    { code: "gas", name: "Природний газ", style: "srv-gas", rate: 8.00, account: "400140728", hint: "з 1 по 5 число (Застосунок КУБ)", url: "https://my.gas.ua/" },
     { code: "dist", name: "Розподіл (доставка) газу", style: "srv-dist", rate: 244.17, account: "1600182439", hint: "Фіксований щомісячний платіж", url: "" },
     { code: "water", name: "Вода та водовідведення", style: "srv-water", rate: 63.56, account: "4198", hint: "Щомісяця (Бот GKH.IN.UA)", url: "https://vodokanal.cv.ua/" },
     { code: "sewage", name: "Водовідведення (фікс. платіж)", style: "srv-water", rate: 36.58, account: "4198", hint: "Фіксована складова до води", url: "" },
-    { code: "garbage", name: "Вивіз побутових відходів (сміття)", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж", url: "" }
+    { code: "garbage", name: "Вивіз побутових відходів", style: "srv-garbage", rate: 299.99, account: "22600", hint: "Фіксований щомісячний платіж", url: "" }
   ],
   months: [],
   pendingSync: false,
   lastSyncAt: ""
 };
+
+function cleanServiceName(code, rawName) {
+  if (code === "water") return "Вода та водовідведення";
+  if (code === "gas") return "Природний газ";
+  if (code === "garbage") return "Вивіз побутових відходів";
+  return String(rawName || "").replace(/^[\s⚡🔥🚚💧🗑️✨]+/, "");
+}
+
+function normalizeTariffNames(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map(t => {
+    if (!t || typeof t !== "object") return t;
+    if (t.code === "gas") return { ...t, name: "Природний газ" };
+    if (t.code === "garbage") return { ...t, name: "Вивіз побутових відходів" };
+    return t;
+  });
+}
 
 function loadInitialData() {
   try {
@@ -2440,7 +2457,7 @@ function loadInitialData() {
           }
         : JSON.parse(JSON.stringify(DEFAULT_DATA.profile)),
       tariffs: (parsed && Array.isArray(parsed.tariffs) && parsed.tariffs.length > 0)
-        ? parsed.tariffs
+        ? normalizeTariffNames(parsed.tariffs)
         : JSON.parse(JSON.stringify(DEFAULT_DATA.tariffs)),
       months: (parsed && Array.isArray(parsed.months)) ? parsed.months : [],
       pendingSync: Boolean(parsed && parsed.pendingSync),
@@ -2727,7 +2744,7 @@ async function pullFromCloud(silent = false) {
             };
           }
           if (Array.isArray(data.tariffs) && data.tariffs.length > 0) {
-            appData.tariffs = data.tariffs;
+            appData.tariffs = normalizeTariffNames(data.tariffs);
           }
           if (Array.isArray(data.months)) {
             appData.months = data.months;
@@ -2948,9 +2965,7 @@ function renderTariffs() {
     if (t.code === "sewage") return "";
     const isEditing = editingTariffIdx === idx;
     const disabledAttr = isEditing ? "" : "disabled";
-    const cleanName = t.code === "water"
-      ? "Вода та водовідведення"
-      : String(t.name || "").replace(/^[\s⚡🔥🚚💧🗑️✨]+/, "");
+    const cleanName = cleanServiceName(t.code, t.name);
     const ico = getTariffIconSpec(t.code);
     const safeUrl = (t.url || "").trim();
     const isValidHttp = /^(https?:\/\/|intent:\/\/|tg:\/\/)/i.test(safeUrl);
@@ -4483,12 +4498,69 @@ document.querySelectorAll('input[type="file"][id$="Camera"]').forEach(input => {
   });
 });
 
-/* ==================== PDF КВИТАНЦІЯ ==================== */
-function generateReceiptPDF() {
+/* ==================== PDF КВИТАНЦІЯ (КИРИЛИЦЯ ЧЕРЕЗ CANVAS -> A4 PDF) ==================== */
+function wrapCanvasLines(ctx, text, maxWidth) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  if (words.length === 0) return ["—"];
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? (line + " " + w) : w;
+    if (ctx.measureText(test).width <= maxWidth) {
+      line = test;
+    } else {
+      if (line) lines.push(line);
+      // Якщо одне слово довше за колонку — ріжемо по символах
+      if (ctx.measureText(w).width > maxWidth) {
+        let chunk = "";
+        for (const ch of w) {
+          if (ctx.measureText(chunk + ch).width <= maxWidth) {
+            chunk += ch;
+          } else {
+            if (chunk) lines.push(chunk);
+            chunk = ch;
+          }
+        }
+        line = chunk;
+      } else {
+        line = w;
+      }
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function fmtReceiptMoney(n) {
+  const num = Number(n) || 0;
+  return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+function fmtReceiptNum(v) {
+  if (v === "" || v === null || v === undefined) return "—";
+  const num = Number(v);
+  if (!Number.isFinite(num)) return String(v);
+  return Number.isInteger(num)
+    ? String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+    : num.toFixed(2).replace(/\.?0+$/, "").replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+async function generateReceiptPDF() {
   if (!window.jspdf || !window.jspdf.jsPDF) {
     showToast("Модуль PDF ще не завантажився");
     return;
   }
+
+  // Коротке очікування завантаження Manrope, не блокуючи офлайн-режим
+  if (document.fonts && document.fonts.ready) {
+    try {
+      await Promise.race([
+        document.fonts.ready,
+        new Promise(res => setTimeout(res, 450))
+      ]);
+    } catch (_) {}
+  }
+
   const editIdx = parseInt(document.getElementById("editIndex").value, 10);
   let monthData = null;
 
@@ -4528,61 +4600,392 @@ function generateReceiptPDF() {
     };
   }
 
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
+  const getAcc = (code) => {
+    const t = appData.tariffs.find(item => item.code === code);
+    return (t && t.account) ? String(t.account).trim() : "";
+  };
 
-  doc.setFontSize(18);
-  doc.setFont("helvetica", "bold");
-  doc.text("Kvitantsiia", 105, 20, { align: "center" });
+  // Формуємо рядки квитанції з усіма показниками, різницею, тарифами й сумами
+  const rows = [];
+  const pushMeterRow = ({ code, name, prev, curr, used, unit, tariff, extraTariff, other, sum }) => {
+    const hasReading = curr !== "" && curr !== null && curr !== undefined;
+    const sumNum = Number(sum) || 0;
+    if (!hasReading && sumNum === 0) return;
+    const diffVal = hasReading ? (Number(used) || 0) : null;
+    let tariffLine = extraTariff > 0
+      ? `${Number(tariff || 0).toFixed(2)} / ${Number(extraTariff).toFixed(2)}`
+      : `${Number(tariff || 0).toFixed(2)}`;
+    const otherNum = Number(other) || 0;
+    rows.push({
+      name,
+      account: getAcc(code),
+      prev: hasReading ? fmtReceiptNum(prev) : "—",
+      curr: hasReading ? fmtReceiptNum(curr) : "—",
+      diff: hasReading ? `${fmtReceiptNum(diffVal)} ${unit}` : "—",
+      tariff: tariffLine,
+      otherNote: otherNum > 0 ? `+${fmtReceiptMoney(otherNum)} інше` : "",
+      sum: sumNum
+    });
+  };
+  const pushFixedRow = ({ code, name, tariff, other, sum }) => {
+    const sumNum = Number(sum) || 0;
+    const otherNum = Number(other) || 0;
+    rows.push({
+      name,
+      account: getAcc(code),
+      prev: "—",
+      curr: "—",
+      diff: "Фікс.",
+      tariff: `${Number(tariff || 0).toFixed(2)}`,
+      otherNote: otherNum > 0 ? `+${fmtReceiptMoney(otherNum)} інше` : "",
+      sum: sumNum
+    });
+  };
 
-  doc.setFontSize(11);
-  doc.setFont("helvetica", "normal");
-  doc.text("pro narakhuvannia komunalnykh posluh", 105, 28, { align: "center" });
-
-  doc.setFontSize(10);
-  doc.text(`Period: ${monthData.name} ${appData.profile.year}`, 14, 45);
-  doc.text(`Data: ${new Date().toLocaleDateString("uk-UA")}`, 14, 52);
-  doc.text(`Spozhyvach: ${appData.profile.owner || "—"}`, 14, 62);
-  doc.text(`Adresa: ${appData.profile.address || "—"}`, 14, 69);
-
-  const tableData = [];
-  if (monthData.lightCurr !== "") {
-    tableData.push(["Електроенергія", `${monthData.lightPrev} -> ${monthData.lightCurr} (${monthData.lightUsed} кВт·год)`, `${monthData.lightSum.toFixed(2)} грн`]);
-  }
-  if (monthData.gasCurr !== "") {
-    tableData.push(["Природний газ", `${monthData.gasPrev} -> ${monthData.gasCurr} (${monthData.gasUsed} м³)`, `${monthData.gasSum.toFixed(2)} грн`]);
-  }
-  tableData.push(["Розподіл газу", "Фікс. платіж", `${monthData.distSum.toFixed(2)} грн`]);
-  if (monthData.waterCurr !== "") {
-    tableData.push(["Вода та водовідведення", `${monthData.waterPrev} -> ${monthData.waterCurr} (${monthData.waterUsed} м³)`, `${monthData.waterSum.toFixed(2)} грн`]);
-  }
-  tableData.push(["Вивіз сміття", "Фікс. платіж", `${monthData.garbageSum.toFixed(2)} грн`]);
+  pushMeterRow({
+    code: "light",
+    name: "Електроенергія",
+    prev: monthData.lightPrev,
+    curr: monthData.lightCurr,
+    used: monthData.lightUsed,
+    unit: "кВт·год",
+    tariff: monthData.lightTariff,
+    other: monthData.lightOther,
+    sum: monthData.lightSum
+  });
+  pushMeterRow({
+    code: "gas",
+    name: "Природний газ",
+    prev: monthData.gasPrev,
+    curr: monthData.gasCurr,
+    used: monthData.gasUsed,
+    unit: "м³",
+    tariff: monthData.gasTariff,
+    other: monthData.gasOther,
+    sum: monthData.gasSum
+  });
+  pushFixedRow({
+    code: "dist",
+    name: "Розподіл (доставка) газу",
+    tariff: monthData.distTariff,
+    other: monthData.distOther,
+    sum: monthData.distSum
+  });
+  pushMeterRow({
+    code: "water",
+    name: "Вода та водовідведення",
+    prev: monthData.waterPrev,
+    curr: monthData.waterCurr,
+    used: monthData.waterUsed,
+    unit: "м³",
+    tariff: monthData.waterTariff,
+    extraTariff: Number(monthData.sewageTariff) || 0,
+    other: monthData.waterOther,
+    sum: monthData.waterSum
+  });
+  pushFixedRow({
+    code: "garbage",
+    name: "Вивіз побутових відходів",
+    tariff: monthData.garbageTariff,
+    other: monthData.garbageOther,
+    sum: monthData.garbageSum
+  });
   if (Array.isArray(monthData.custom)) {
     monthData.custom.forEach(c => {
-      tableData.push([c.name, "Фікс. платіж", `${c.sum.toFixed(2)} грн`]);
+      pushFixedRow({
+        code: c.code,
+        name: cleanServiceName(c.code, c.name),
+        tariff: c.tariff,
+        other: c.other,
+        sum: c.sum
+      });
     });
   }
 
-  doc.autoTable({
-    startY: 80,
-    head: [["Posluha", "Pokaznyky", "Suma"]],
-    body: tableData,
-    theme: "striped",
-    headStyles: { fillColor: [24, 83, 96], textColor: 255 },
-    styles: { fontSize: 9, cellPadding: 3 },
-    columnStyles: {
-      0: { cellWidth: 60 },
-      1: { cellWidth: 80 },
-      2: { cellWidth: 40, halign: "right" }
-    }
+  // Геометрія полотна A4 (висока чіткість для друку та пересилання у месенджерах)
+  const W = 1240;
+  const PAD = 72;
+  const CONTENT_W = W - PAD * 2; // 1096
+  const FONT = '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+  const MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace';
+
+  // Колонки таблиці (сума ширин = CONTENT_W = 1096)
+  const cols = [
+    { key: "name",   label: "Послуга",    w: 316, align: "left"   },
+    { key: "prev",   label: "Попередні",  w: 132, align: "right"  },
+    { key: "curr",   label: "Поточні",    w: 132, align: "right"  },
+    { key: "diff",   label: "Різниця",    w: 150, align: "right"  },
+    { key: "tariff", label: "Тариф, грн", w: 166, align: "right"  },
+    { key: "sum",    label: "Сума, грн",  w: 200, align: "right"  }
+  ];
+
+  // Спочатку вимірюємо висоту тексту для точного розміщення
+  const probe = document.createElement("canvas");
+  probe.width = 10;
+  probe.height = 10;
+  const pCtx = probe.getContext("2d");
+
+  const ownerText = (appData.profile.owner || "—").trim() || "—";
+  const addrText = (appData.profile.address || "—").trim() || "—";
+  pCtx.font = `600 22px ${FONT}`;
+  const ownerLines = wrapCanvasLines(pCtx, ownerText, CONTENT_W - 220);
+  const addrLines = wrapCanvasLines(pCtx, addrText, CONTENT_W - 220);
+  const infoBoxH = 44 + ownerLines.length * 32 + 12 + addrLines.length * 32 + 24;
+
+  const measuredRows = rows.map(r => {
+    pCtx.font = `700 21px ${FONT}`;
+    const nameLines = wrapCanvasLines(pCtx, r.name, cols[0].w - 28);
+    const leftH = nameLines.length * 28 + (r.account ? 22 : 0);
+    const rightH = r.otherNote ? 50 : 28;
+    const rowH = Math.max(70, Math.max(leftH, rightH) + 30);
+    return { ...r, nameLines, rowH };
   });
 
-  const finalY = doc.lastAutoTable.finalY + 10;
-  doc.setFontSize(12);
-  doc.setFont("helvetica", "bold");
-  doc.text(`RAZOM DO SPLATY: ${monthData.total.toFixed(2)} UAH`, 196, finalY, { align: "right" });
+  const tableHeaderH = 56;
+  const rowsTotalH = measuredRows.reduce((s, r) => s + r.rowH, 0);
+  const contentNeededH =
+    PAD + 116 + 28 + infoBoxH + 34 + tableHeaderH + rowsTotalH + 34 + 92 + 76 + PAD;
+  const H = Math.max(1754, Math.ceil(contentNeededH));
 
-  doc.save(`Kvitantsia_${monthData.name}_${appData.profile.year}.pdf`);
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // Білий аркуш A4
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+
+  // Тонка верхня фірмова смужка
+  ctx.fillStyle = "#185360";
+  ctx.fillRect(0, 0, W, 14);
+
+  const drawRoundedRect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  };
+
+  let y = PAD + 10;
+
+  // Заголовок ліворуч
+  ctx.fillStyle = "#0f2329";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.font = `800 44px ${FONT}`;
+  ctx.fillText("ДіМій · Квитанція", PAD, y);
+
+  ctx.fillStyle = "#506970";
+  ctx.font = `500 22px ${FONT}`;
+  ctx.fillText("про нарахування комунальних послуг", PAD, y + 56);
+
+  // Період та дата праворуч
+  const todayStr = new Date().toLocaleDateString("uk-UA");
+  const periodStr = `${monthData.name} ${appData.profile.year}`;
+  drawRoundedRect(W - PAD - 290, y + 2, 290, 86, 16);
+  ctx.fillStyle = "#eef4f6";
+  ctx.fill();
+  ctx.strokeStyle = "#c6d7dc";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#185360";
+  ctx.font = `800 26px ${FONT}`;
+  ctx.fillText(periodStr, W - PAD - 145, y + 18);
+  ctx.fillStyle = "#506970";
+  ctx.font = `600 18px ${FONT}`;
+  ctx.fillText(`Дата: ${todayStr}`, W - PAD - 145, y + 54);
+
+  y += 126;
+
+  // Роздільна лінія
+  ctx.fillStyle = "#d5e1e5";
+  ctx.fillRect(PAD, y, CONTENT_W, 2);
+  y += 28;
+
+  // Картка "Дані споживача"
+  drawRoundedRect(PAD, y, CONTENT_W, infoBoxH, 18);
+  ctx.fillStyle = "#f5f8f9";
+  ctx.fill();
+  ctx.strokeStyle = "#c6d7dc";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#185360";
+  ctx.font = `800 17px ${FONT}`;
+  ctx.fillText("ДАНІ СПОЖИВАЧА", PAD + 28, y + 18);
+
+  let iy = y + 48;
+  ctx.fillStyle = "#506970";
+  ctx.font = `600 21px ${FONT}`;
+  ctx.fillText("Споживач:", PAD + 28, iy);
+  ctx.fillStyle = "#0f2329";
+  ctx.font = `700 22px ${FONT}`;
+  ownerLines.forEach((ln, idx) => {
+    ctx.fillText(ln, PAD + 190, iy + idx * 32);
+  });
+  iy += ownerLines.length * 32 + 10;
+
+  ctx.fillStyle = "#506970";
+  ctx.font = `600 21px ${FONT}`;
+  ctx.fillText("Адреса:", PAD + 28, iy);
+  ctx.fillStyle = "#0f2329";
+  ctx.font = `600 22px ${FONT}`;
+  addrLines.forEach((ln, idx) => {
+    ctx.fillText(ln, PAD + 190, iy + idx * 32);
+  });
+
+  y += infoBoxH + 34;
+
+  // Шапка таблиці
+  drawRoundedRect(PAD, y, CONTENT_W, tableHeaderH, 12);
+  ctx.fillStyle = "#185360";
+  ctx.fill();
+
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `700 18px ${FONT}`;
+  let cx = PAD;
+  cols.forEach(col => {
+    if (col.align === "left") {
+      ctx.textAlign = "left";
+      ctx.fillText(col.label, cx + 18, y + tableHeaderH / 2);
+    } else {
+      ctx.textAlign = "right";
+      ctx.fillText(col.label, cx + col.w - 16, y + tableHeaderH / 2);
+    }
+    cx += col.w;
+  });
+  y += tableHeaderH;
+
+  // Рядки таблиці
+  measuredRows.forEach((r, idx) => {
+    if (idx % 2 === 1) {
+      ctx.fillStyle = "#f4f8f9";
+      ctx.fillRect(PAD, y, CONTENT_W, r.rowH);
+    }
+    // Нижня лінія рядка
+    ctx.fillStyle = "#dde7ea";
+    ctx.fillRect(PAD, y + r.rowH - 1.5, CONTENT_W, 1.5);
+
+    const midY = y + r.rowH / 2;
+    let rx = PAD;
+
+    // 1. Послуга + особовий рахунок
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    const blockH = r.nameLines.length * 28 + (r.account ? 22 : 0);
+    let ty = y + (r.rowH - blockH) / 2;
+    ctx.fillStyle = "#0f2329";
+    ctx.font = `700 21px ${FONT}`;
+    r.nameLines.forEach(ln => {
+      ctx.fillText(ln, rx + 18, ty);
+      ty += 28;
+    });
+    if (r.account) {
+      ctx.fillStyle = "#506970";
+      ctx.font = `600 16px ${MONO}`;
+      ctx.fillText(`о/р ${r.account}`, rx + 18, ty + 1);
+    }
+    rx += cols[0].w;
+
+    // 2. Попередні
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = r.prev === "—" ? "#8ca2a8" : "#223b42";
+    ctx.font = `600 20px ${FONT}`;
+    ctx.fillText(r.prev, rx + cols[1].w - 16, midY);
+    rx += cols[1].w;
+
+    // 3. Поточні
+    ctx.fillStyle = r.curr === "—" ? "#8ca2a8" : "#0f2329";
+    ctx.font = r.curr === "—" ? `600 20px ${FONT}` : `700 20px ${FONT}`;
+    ctx.fillText(r.curr, rx + cols[2].w - 16, midY);
+    rx += cols[2].w;
+
+    // 4. Різниця (спожито)
+    ctx.fillStyle = r.diff === "—" ? "#8ca2a8" : (r.diff === "Фікс." ? "#506970" : "#185360");
+    ctx.font = r.diff === "Фікс." ? `600 19px ${FONT}` : `700 20px ${FONT}`;
+    ctx.fillText(r.diff, rx + cols[3].w - 16, midY);
+    rx += cols[3].w;
+
+    // 5. Тариф / Інше
+    if (r.otherNote) {
+      ctx.fillStyle = "#223b42";
+      ctx.font = `600 19px ${FONT}`;
+      ctx.fillText(r.tariff, rx + cols[4].w - 16, midY - 12);
+      ctx.fillStyle = "#506970";
+      ctx.font = `500 15px ${FONT}`;
+      ctx.fillText(r.otherNote, rx + cols[4].w - 16, midY + 13);
+    } else {
+      ctx.fillStyle = "#223b42";
+      ctx.font = `600 19px ${FONT}`;
+      ctx.fillText(r.tariff, rx + cols[4].w - 16, midY);
+    }
+    rx += cols[4].w;
+
+    // 6. Сума
+    ctx.fillStyle = "#0f2329";
+    ctx.font = `800 22px ${FONT}`;
+    ctx.fillText(fmtReceiptMoney(r.sum), rx + cols[5].w - 16, midY);
+
+    y += r.rowH;
+  });
+
+  y += 30;
+
+  // Підсумкова плашка "Разом до сплати"
+  drawRoundedRect(PAD, y, CONTENT_W, 88, 16);
+  ctx.fillStyle = "#12343d";
+  ctx.fill();
+
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#c9dfe4";
+  ctx.font = `700 23px ${FONT}`;
+  ctx.fillText("РАЗОМ ДО СПЛАТИ", PAD + 32, y + 44);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 34px ${FONT}`;
+  ctx.fillText(`${fmtReceiptMoney(monthData.total)} грн`, W - PAD - 32, y + 44);
+
+  // Примітка внизу
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.fillStyle = "#7a9399";
+  ctx.font = `500 18px ${FONT}`;
+  ctx.fillText(`Сформовано у застосунку «ДіМій» · ${todayStr}`, W / 2, H - 46);
+
+  // Експорт в A4 PDF
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const pageW = 210;
+  const pageH = 297;
+  const margin = 0;
+
+  const usableW = pageW - margin * 2;
+  const usableH = pageH - margin * 2;
+  const ratio = Math.min(usableW / W, usableH / H);
+  const drawW = W * ratio;
+  const drawH = H * ratio;
+  const offsetX = (pageW - drawW) / 2;
+
+  const imgData = canvas.toDataURL("image/png");
+  doc.addImage(imgData, "PNG", offsetX, margin, drawW, drawH, undefined, "FAST");
+
+  const safePeriod = `${monthData.name}_${appData.profile.year}`.replace(/\s+/g, "_");
+  doc.save(`Kvitantsia_${safePeriod}.pdf`);
   showToast("Квитанцію PDF збережено!");
 }
 
