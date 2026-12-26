@@ -1226,37 +1226,38 @@ color: #f2f6f7;
 background: #e11d48;
 color: #ffffff;
 }
-/* Ще компактніші відступи для модального вікна аномалій */
-#anomalyModal .modal-body > div > label {
-    padding: 6px 8px !important;
-    margin-bottom: 4px !important;
+/* ===== ФІНАЛЬНИЙ ФІКС МОДАЛЬНОГО ВІКНА АНОМАЛІЙ ===== */
+#anomalyModal .modal-body {
+    white-space: normal !important;
+    margin-bottom: 10px !important;
+    font-size: 13px !important;
 }
-
-#anomalyModal .form-group {
+#anomalyModal .modal-title {
     margin-bottom: 6px !important;
+    font-size: 15px !important;
 }
-
-#replacementFields {
-    margin-top: 8px !important;
-}
-
-#anomalyModal .modal-body > p {
-    margin-bottom: 8px !important;
-}
-
 #anomalyModal .modal-dialog {
     padding: 14px 12px 12px !important;
 }
-
-#anomalyModal .modal-title {
-    margin-bottom: 8px !important;
-    font-size: 15px !important;
+#anomalyModal .modal-body > div:first-of-type {
+    gap: 6px !important;
 }
-
-#anomalyModal .modal-body {
-    margin-bottom: 10px !important;
-    font-size: 13px !important;
-}  
+#anomalyModal .modal-body > div:first-of-type > label {
+    padding: 7px 10px !important;
+    margin-bottom: 0 !important;
+}
+#replacementFields {
+    margin-top: 8px !important;
+}
+#anomalyModal .form-group {
+    margin-bottom: 6px !important;
+}
+#anomalyModal .form-group label {
+    margin-bottom: 3px !important;
+}
+#anomalyModal .modal-body > p {
+    margin-bottom: 8px !important;
+}    
 /* ==================== MONTHLY CHART & DELTA ==================== */
 .hero-delta-row {
 margin-top: 10px;
