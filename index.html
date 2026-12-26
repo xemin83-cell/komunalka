@@ -374,25 +374,78 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    border: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 6px rgba(15, 35, 41, 0.06);
   }
   .srv-ico-box.sm {
     width: 32px;
     height: 32px;
     border-radius: 9px;
   }
-  .ico-light { background: rgba(245, 158, 11, 0.14); color: #d97706; }
-  .ico-gas { background: rgba(249, 115, 22, 0.14); color: #ea580c; }
-  .ico-dist { background: rgba(234, 179, 8, 0.14); color: #ca8a04; }
-  .ico-water { background: rgba(14, 165, 233, 0.14); color: #0284c7; }
-  .ico-garbage { background: rgba(16, 185, 129, 0.14); color: #059669; }
-  .ico-custom { background: rgba(20, 184, 166, 0.14); color: #0d9488; }
+  .ico-light {
+    background: linear-gradient(155deg, #fef3c7 0%, #fde68a 100%);
+    border-color: rgba(217, 119, 6, 0.28);
+    color: #d97706;
+  }
+  .ico-gas {
+    background: linear-gradient(155deg, #ffedd5 0%, #fed7aa 100%);
+    border-color: rgba(234, 88, 12, 0.28);
+    color: #ea580c;
+  }
+  .ico-dist {
+    background: linear-gradient(155deg, #fef9c3 0%, #fde047 100%);
+    border-color: rgba(202, 138, 4, 0.28);
+    color: #ca8a04;
+  }
+  .ico-water {
+    background: linear-gradient(155deg, #e0f2fe 0%, #bae6fd 100%);
+    border-color: rgba(2, 132, 199, 0.28);
+    color: #0284c7;
+  }
+  .ico-garbage {
+    background: linear-gradient(155deg, #d1fae5 0%, #a7f3d0 100%);
+    border-color: rgba(5, 150, 105, 0.28);
+    color: #059669;
+  }
+  .ico-custom {
+    background: linear-gradient(155deg, #ccfbf1 0%, #99f6e4 100%);
+    border-color: rgba(13, 148, 136, 0.28);
+    color: #0d9488;
+  }
 
-  body.theme-dark .ico-light { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
-  body.theme-dark .ico-gas { background: rgba(251, 146, 60, 0.14); color: #fb923c; }
-  body.theme-dark .ico-dist { background: rgba(250, 204, 21, 0.12); color: #facc15; }
-  body.theme-dark .ico-water { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
-  body.theme-dark .ico-garbage { background: rgba(52, 211, 153, 0.14); color: #34d399; }
-  body.theme-dark .ico-custom { background: rgba(45, 212, 191, 0.14); color: #2dd4bf; }
+  body.theme-dark .srv-ico-box {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 8px rgba(4, 10, 13, 0.36);
+  }
+  body.theme-dark .ico-light {
+    background: linear-gradient(155deg, rgba(251, 191, 36, 0.24) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(251, 191, 36, 0.34);
+    color: #fbbf24;
+  }
+  body.theme-dark .ico-gas {
+    background: linear-gradient(155deg, rgba(251, 146, 60, 0.24) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(251, 146, 60, 0.34);
+    color: #fb923c;
+  }
+  body.theme-dark .ico-dist {
+    background: linear-gradient(155deg, rgba(250, 204, 21, 0.22) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(250, 204, 21, 0.32);
+    color: #facc15;
+  }
+  body.theme-dark .ico-water {
+    background: linear-gradient(155deg, rgba(56, 189, 248, 0.24) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+    color: #38bdf8;
+  }
+  body.theme-dark .ico-garbage {
+    background: linear-gradient(155deg, rgba(52, 211, 153, 0.22) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(52, 211, 153, 0.34);
+    color: #34d399;
+  }
+  body.theme-dark .ico-custom {
+    background: linear-gradient(155deg, rgba(45, 212, 191, 0.24) 0%, rgba(18, 35, 41, 0.92) 100%);
+    border-color: rgba(45, 212, 191, 0.34);
+    color: #2dd4bf;
+  }
 
   /* ==================== FORMS & INPUTS ==================== */
   .form-group { margin-bottom: 10px; }
@@ -840,24 +893,27 @@
     transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
   }
   .btn-cloud-primary {
-    border: none;
-    background: #185360;
+    border: 1px solid var(--surf-primary-border);
+    background: var(--surf-primary-bg);
+    box-shadow: var(--surf-primary-shadow);
     color: #ffffff;
   }
   body.theme-dark .btn-cloud-primary {
-    background: #248391;
+    background: var(--surf-primary-bg);
+    border-color: var(--surf-primary-border);
     color: #f2f6f7;
   }
-  .btn-cloud-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-cloud-primary:hover:not(:disabled) { filter: brightness(1.07); }
   .btn-cloud-secondary {
-    background: var(--btn-soft);
+    background: var(--surf-btn-bg);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
   }
   body.theme-dark .btn-cloud-secondary {
-    border-color: #274954;
+    border-color: var(--surf-btn-border);
   }
-  .btn-cloud-secondary:hover:not(:disabled) { background: var(--btn-soft-hover); }
+  .btn-cloud-secondary:hover:not(:disabled) { filter: brightness(1.08); }
   .btn-cloud-primary:disabled,
   .btn-cloud-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-cloud-primary:active:not(:disabled),
@@ -909,13 +965,43 @@
   body.theme-dark .local-tile .tile-title { color: #f1f5f9; }
   body.theme-dark .local-tile .tile-sub { color: #94a3b8; }
 
-  .tile-excel { background: #ecfdf5; border-color: #10b981; color: #047857; }
-  .tile-backup { background: #eff6ff; border-color: #38bdf8; color: #0284c7; }
-  .tile-restore { background: #fef9c3; border-color: #f59e0b; color: #d97706; }
+  .tile-excel {
+    background: linear-gradient(155deg, #f0fdf7 0%, #dcf7ea 100%);
+    border-color: #10b981;
+    box-shadow: 0 3px 8px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #047857;
+  }
+  .tile-backup {
+    background: linear-gradient(155deg, #f2f8ff 0%, #dceeff 100%);
+    border-color: #38bdf8;
+    box-shadow: 0 3px 8px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #0284c7;
+  }
+  .tile-restore {
+    background: linear-gradient(155deg, #fefce8 0%, #fdf0b3 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #d97706;
+  }
 
-  body.theme-dark .tile-excel { background: #0f1d19; border-color: rgba(16, 185, 129, 0.55); color: #34d399; }
-  body.theme-dark .tile-backup { background: #0f1924; border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; }
-  body.theme-dark .tile-restore { background: #1e190f; border-color: rgba(245, 158, 11, 0.55); color: #fbbf24; }
+  body.theme-dark .tile-excel {
+    background: linear-gradient(155deg, #163028 0%, #0d1d18 58%, #091310 100%);
+    border-color: rgba(16, 185, 129, 0.55);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.14), 0 4px 10px rgba(4, 10, 13, 0.42), inset 0 1px 0 rgba(167, 243, 208, 0.18);
+    color: #34d399;
+  }
+  body.theme-dark .tile-backup {
+    background: linear-gradient(155deg, #152b3d 0%, #0d1924 58%, #081118 100%);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.14), 0 4px 10px rgba(4, 10, 13, 0.42), inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    color: #38bdf8;
+  }
+  body.theme-dark .tile-restore {
+    background: linear-gradient(155deg, #312714 0%, #1c160c 58%, #120e08 100%);
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.14), 0 4px 10px rgba(4, 10, 13, 0.42), inset 0 1px 0 rgba(254, 243, 199, 0.18);
+    color: #fbbf24;
+  }
 
   /* ==================== PAYMENT TAB ==================== */
   .pinned-total-bar {
@@ -1055,18 +1141,21 @@
   .stepper-btn {
     width: 44px;
     height: 44px;
-    border: none;
+    border: 1px solid var(--surf-btn-border);
     border-radius: 12px;
-    background: transparent;
+    background: var(--surf-btn-bg);
+    box-shadow: var(--surf-btn-shadow);
     color: var(--btn-soft-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
+    transition: filter 0.15s ease, transform 0.12s ease;
   }
-  .stepper-btn:hover:not(:disabled) { background: var(--btn-soft); }
-  .stepper-btn:disabled { opacity: 0.3; cursor: default; }
+  .stepper-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .stepper-btn:active:not(:disabled) { transform: scale(0.95); }
+  .stepper-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
 
   .stepper-center {
     flex: 1;
@@ -1203,14 +1292,26 @@
   .ref-item {
     border-radius: var(--radius-ctrl);
     padding: 12px;
-    background: var(--card-sub);
-    border: 1px solid var(--divider);
+    background: var(--surf-card-bg);
+    border: 1px solid var(--surf-card-border);
+    box-shadow: var(--surf-card-shadow);
     margin-bottom: 10px;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  body.theme-dark .ref-item {
+    background: linear-gradient(155deg, #213942 0%, #14262d 56%, #0c181d 100%);
+    border-color: rgba(164, 200, 210, 0.28);
+    box-shadow: 0 5px 14px rgba(3, 8, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.13);
   }
   .ref-item:last-child { margin-bottom: 0; }
-  .ref-item.is-editing { border-color: #266e7c; }
-  body.theme-dark .ref-item.is-editing { border-color: #4eb0be; }
+  .ref-item.is-editing {
+    border-color: #266e7c;
+    box-shadow: 0 0 0 1px rgba(38, 110, 124, 0.25), var(--surf-card-shadow);
+  }
+  body.theme-dark .ref-item.is-editing {
+    border-color: #4eb0be;
+    box-shadow: 0 0 14px rgba(78, 176, 190, 0.26), 0 6px 16px rgba(3, 8, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
 
   .ref-head-row {
     display: flex;
@@ -1272,8 +1373,9 @@
     width: 100%;
     height: 44px;
     border-radius: var(--radius-ctrl);
-    border: 1px dashed #7e9ca4;
-    background: transparent;
+    border: 1px dashed var(--surf-btn-border);
+    background: var(--surf-dis-bg);
+    box-shadow: var(--surf-dis-shadow);
     color: #185360;
     font-size: 13.5px;
     font-weight: 700;
@@ -1282,13 +1384,13 @@
     justify-content: center;
     gap: 7px;
     cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition: border-color 0.15s ease, color 0.15s ease, filter 0.15s ease;
   }
   body.theme-dark .btn-add-service {
-    border-color: #274954;
-    color: #a3c0c7;
+    border-color: rgba(164, 200, 210, 0.34);
+    color: #c8dfe4;
   }
-  .btn-add-service:hover { border-color: #266e7c; }
+  .btn-add-service:hover { border-color: #266e7c; filter: brightness(1.06); }
   body.theme-dark .btn-add-service:hover { border-color: #4eb0be; }
 
   /* ==================== BOTTOM NAV ==================== */
@@ -1399,12 +1501,12 @@
   .modal-dialog {
     width: 100%;
     max-width: 380px;
-    background: var(--card);
+    background: var(--surf-card-bg);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--surf-card-border);
     border-radius: var(--radius-card);
     padding: 18px 16px 16px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
   .modal-title {
     font-size: 16px;
@@ -1456,8 +1558,9 @@
     padding: 8px 10px;
     margin-bottom: 0;
     border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card-sub);
+    border: 1px solid var(--surf-dis-border);
+    background: var(--surf-dis-bg);
+    box-shadow: var(--surf-dis-shadow);
     font-size: 13px;
     font-weight: 600;
     color: var(--text);
@@ -1473,20 +1576,26 @@
   #anomalyModal .form-group { margin-bottom: 6px; }
   #anomalyModal .form-group label { margin-bottom: 3px; }
   .btn-modal-outline {
-    background: transparent;
-    border: 1px solid var(--border);
+    background: var(--surf-btn-bg);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
     color: var(--text);
   }
   .btn-modal-primary {
-    background: #185360;
+    background: var(--surf-primary-bg);
+    border: 1px solid var(--surf-primary-border);
+    box-shadow: var(--surf-primary-shadow);
     color: #ffffff;
   }
   body.theme-dark .btn-modal-primary {
-    background: #248391;
+    background: var(--surf-primary-bg);
+    border-color: var(--surf-primary-border);
     color: #f2f6f7;
   }
   .btn-modal-danger {
-    background: #e11d48;
+    background: linear-gradient(155deg, #f43f5e 0%, #be123c 100%);
+    border: 1px solid rgba(254, 205, 211, 0.36);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     color: #ffffff;
   }
 
@@ -4940,6 +5049,7 @@ async function generateReceiptPDF() {
       garbageOther: val("garbageOther"),
       garbageSum: c.garSum,
       custom: c.customItems || [],
+      anomalies: activeAnomalies ? JSON.parse(JSON.stringify(activeAnomalies)) : {},
       total: c.total
     };
   }
@@ -4952,14 +5062,15 @@ async function generateReceiptPDF() {
   // Формуємо рядки квитанції з усіма показниками, різницею, тарифами й сумами
   const rows = [];
   const pushMeterRow = ({ code, name, prev, curr, used, unit, tariff, extraTariff, other, sum }) => {
+    const hasPrev = prev !== "" && prev !== null && prev !== undefined;
     const hasReading = curr !== "" && curr !== null && curr !== undefined;
     const sumNum = Number(sum) || 0;
-    if (!hasReading && sumNum === 0) return;
     const diffVal = hasReading ? (Number(used) || 0) : null;
-    let tariffLine = extraTariff > 0
+    const tariffLine = extraTariff > 0
       ? `${Number(tariff || 0).toFixed(2)} / ${Number(extraTariff).toFixed(2)}`
       : `${Number(tariff || 0).toFixed(2)}`;
     const otherNum = Number(other) || 0;
+    const acc = getAcc(code);
     const rep = monthData.anomalies && monthData.anomalies[code];
     if (rep && rep.type === "meter_replacement") {
       const oldFinal = Number(rep.oldMeterFinal);
@@ -4979,8 +5090,8 @@ async function generateReceiptPDF() {
 
       rows.push({
         name: `${name} (старий лічильник)`,
-        account: getAcc(code),
-        prev: fmtReceiptNum(prev),
+        subline: acc ? `о/р ${acc}` : "",
+        prev: hasPrev ? fmtReceiptNum(prev) : "—",
         curr: fmtReceiptNum(rep.oldMeterFinal),
         diff: `${fmtReceiptNum(oldUsed)} ${unit}`,
         tariff: tariffLine,
@@ -4990,7 +5101,7 @@ async function generateReceiptPDF() {
       });
       rows.push({
         name: `${name} (новий лічильник)`,
-        account: repNote,
+        subline: repNote,
         prev: fmtReceiptNum(newInit),
         curr: fmtReceiptNum(newCurr),
         diff: `${fmtReceiptNum(newUsed)} ${unit}`,
@@ -5003,8 +5114,8 @@ async function generateReceiptPDF() {
     }
     rows.push({
       name,
-      account: getAcc(code),
-      prev: hasReading ? fmtReceiptNum(prev) : "—",
+      subline: acc ? `о/р ${acc}` : "",
+      prev: hasPrev ? fmtReceiptNum(prev) : "—",
       curr: hasReading ? fmtReceiptNum(curr) : "—",
       diff: hasReading ? `${fmtReceiptNum(diffVal)} ${unit}` : "—",
       tariff: tariffLine,
@@ -5015,9 +5126,10 @@ async function generateReceiptPDF() {
   const pushFixedRow = ({ code, name, tariff, other, sum }) => {
     const sumNum = Number(sum) || 0;
     const otherNum = Number(other) || 0;
+    const acc = getAcc(code);
     rows.push({
       name,
-      account: getAcc(code),
+      subline: acc ? `о/р ${acc}` : "",
       prev: "—",
       curr: "—",
       diff: "Фікс.",
@@ -5096,12 +5208,12 @@ async function generateReceiptPDF() {
 
   // Колонки таблиці (сума ширин = CONTENT_W = 1096)
   const cols = [
-    { key: "name",   label: "Послуга",    w: 316, align: "left"   },
-    { key: "prev",   label: "Попередні",  w: 132, align: "right"  },
-    { key: "curr",   label: "Поточні",    w: 132, align: "right"  },
-    { key: "diff",   label: "Різниця",    w: 150, align: "right"  },
-    { key: "tariff", label: "Тариф, грн", w: 166, align: "right"  },
-    { key: "sum",    label: "Сума, грн",  w: 200, align: "right"  }
+    { key: "name",   label: "Послуга",    w: 372, align: "left"   },
+    { key: "prev",   label: "Попередні",  w: 120, align: "right"  },
+    { key: "curr",   label: "Поточні",    w: 120, align: "right"  },
+    { key: "diff",   label: "Різниця",    w: 148, align: "right"  },
+    { key: "tariff", label: "Тариф, грн", w: 156, align: "right"  },
+    { key: "sum",    label: "Сума, грн",  w: 180, align: "right"  }
   ];
 
   // Спочатку вимірюємо висоту тексту для точного розміщення
@@ -5120,7 +5232,7 @@ async function generateReceiptPDF() {
   const measuredRows = rows.map(r => {
     pCtx.font = `700 21px ${FONT}`;
     const nameLines = wrapCanvasLines(pCtx, r.name, cols[0].w - 28);
-    const leftH = nameLines.length * 28 + (r.account ? 22 : 0);
+    const leftH = nameLines.length * 28 + (r.subline ? 22 : 0);
     const rightH = (r.otherNote || r.diffNote) ? 50 : 28;
     const rowH = Math.max(70, Math.max(leftH, rightH) + 30);
     return { ...r, nameLines, rowH };
@@ -5266,10 +5378,10 @@ async function generateReceiptPDF() {
     const midY = y + r.rowH / 2;
     let rx = PAD;
 
-    // 1. Послуга + особовий рахунок
+    // 1. Послуга + особовий рахунок / примітка про заміну
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    const blockH = r.nameLines.length * 28 + (r.account ? 22 : 0);
+    const blockH = r.nameLines.length * 28 + (r.subline ? 22 : 0);
     let ty = y + (r.rowH - blockH) / 2;
     ctx.fillStyle = "#0f2329";
     ctx.font = `700 21px ${FONT}`;
@@ -5277,10 +5389,10 @@ async function generateReceiptPDF() {
       ctx.fillText(ln, rx + 18, ty);
       ty += 28;
     });
-    if (r.account) {
+    if (r.subline) {
       ctx.fillStyle = "#506970";
       ctx.font = `600 16px ${MONO}`;
-      ctx.fillText(`о/р ${r.account}`, rx + 18, ty + 1);
+      ctx.fillText(r.subline, rx + 18, ty + 1);
     }
     rx += cols[0].w;
 
