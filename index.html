@@ -2635,12 +2635,17 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7Z
 const STORAGE_KEY = "komunalka_cloud_v1";
 const SYNC_TOKEN_KEY = "dimiy_sync_token";
 
-function getSyncToken() {
-  let token = "";
+function getSavedSyncToken() {
   try {
-    token = (localStorage.getItem(SYNC_TOKEN_KEY) || "").trim();
-  } catch (e) {}
-  if (!token) {
+    return (localStorage.getItem(SYNC_TOKEN_KEY) || "").trim();
+  } catch (e) {
+    return "";
+  }
+}
+
+function getSyncToken(allowPrompt = true) {
+  let token = getSavedSyncToken();
+  if (!token && allowPrompt) {
     const entered = prompt("Введіть пароль синхронізації з Google Таблицею:");
     if (entered !== null && entered.trim() !== "") {
       token = entered.trim();
@@ -2680,7 +2685,8 @@ const DEFAULT_DATA = {
   ],
   months: [],
   pendingSync: false,
-  lastSyncAt: ""
+  lastSyncAt: "",
+  updatedAt: ""
 };
 
 function cleanServiceName(code, rawName) {
@@ -2718,7 +2724,8 @@ function loadInitialData() {
         : JSON.parse(JSON.stringify(DEFAULT_DATA.tariffs)),
       months: (parsed && Array.isArray(parsed.months)) ? parsed.months : [],
       pendingSync: Boolean(parsed && parsed.pendingSync),
-      lastSyncAt: (parsed && parsed.lastSyncAt) ? parsed.lastSyncAt : ""
+      lastSyncAt: (parsed && parsed.lastSyncAt) ? parsed.lastSyncAt : "",
+      updatedAt: (parsed && parsed.updatedAt) ? String(parsed.updatedAt) : ""
     };
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -2867,10 +2874,53 @@ function setCloudButtonsBusy(busy, activeAction) {
   if (pushTxt) pushTxt.textContent = (busy && activeAction === "push") ? "Збереження…" : "Зберегти";
 }
 
-function saveLocal() {
+function saveLocal(markChanged = false) {
+  if (markChanged) {
+    appData.updatedAt = new Date().toISOString();
+    appData.pendingSync = true;
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
   } catch (e) {}
+}
+
+let isSyncInFlight = false;
+let lastAutoPullAt = 0;
+const AUTO_SYNC_COOLDOWN_MS = 45000;
+
+function parseIsoTs(val) {
+  if (!val) return 0;
+  const n = typeof val === "number" ? val : Date.parse(String(val));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function computeDataSignature(data) {
+  try {
+    return JSON.stringify({
+      profile: data && data.profile ? data.profile : {},
+      tariffs: Array.isArray(data && data.tariffs) ? data.tariffs : [],
+      months: Array.isArray(data && data.months) ? data.months : []
+    });
+  } catch (e) {
+    return "";
+  }
+}
+
+function isUserActivelyEditing() {
+  if (typeof isProfileEditing !== "undefined" && isProfileEditing) return true;
+  if (typeof editingTariffIdx !== "undefined" && editingTariffIdx >= 0) return true;
+  if (typeof unlockedMonthIndex !== "undefined" && unlockedMonthIndex >= 0) return true;
+  if (document.querySelector(".modal-backdrop.open")) return true;
+  const editIdxEl = document.getElementById("editIndex");
+  const isNewDraft = !isFormLocked && editIdxEl && parseInt(editIdxEl.value, 10) < 0;
+  if (isNewDraft) {
+    const ids = ["lightCurr", "gasCurr", "waterCurr", "lightNewCurr", "gasNewCurr", "waterNewCurr"];
+    if (ids.some(id => {
+      const el = document.getElementById(id);
+      return el && el.value.trim() !== "";
+    })) return true;
+  }
+  return false;
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 25000) {
@@ -2892,21 +2942,32 @@ async function pushToCloud(manual = false, deletedMonth = "") {
     return;
   }
 
-  setCloudButtonsBusy(true, "push");
-  setSyncStatus("syncing", "Збереження…");
-
-  const syncToken = getSyncToken();
+  const syncToken = getSyncToken(manual);
   if (!syncToken) {
-    setCloudButtonsBusy(false, "");
     setSyncStatus("offline", "Потрібен пароль");
     if (manual) showToast("Синхронізацію скасовано: не введено пароль");
     return;
+  }
+
+  if (isSyncInFlight) {
+    if (manual) showToast("Синхронізація вже триває…");
+    return;
+  }
+
+  isSyncInFlight = true;
+  setCloudButtonsBusy(true, "push");
+  setSyncStatus("syncing", "Збереження…");
+
+  if (!appData.updatedAt) {
+    appData.updatedAt = new Date().toISOString();
+    saveLocal();
   }
 
   const payload = JSON.stringify({
     action: deletedMonth ? "sync_with_delete" : "sync",
     deletedMonth: deletedMonth || "",
     token: syncToken,
+    updatedAt: appData.updatedAt,
     profile: appData.profile,
     tariffs: appData.tariffs,
     months: appData.months
@@ -2954,6 +3015,7 @@ async function pushToCloud(manual = false, deletedMonth = "") {
         if (!serverOk) throw new Error(serverMsg ? ("Server: " + serverMsg) : "Server returned error status");
 
         appData.pendingSync = false;
+        lastAutoPullAt = Date.now();
         setSyncStatus("online", "Збережено", true);
         if (manual) showToast("Успішно збережено в Google Таблицю!");
         return;
@@ -2973,31 +3035,36 @@ async function pushToCloud(manual = false, deletedMonth = "") {
     if (manual) showToast("Помилка відправки: " + errDetail);
     console.warn("pushToCloud failed:", lastErr);
   } finally {
+    isSyncInFlight = false;
     setCloudButtonsBusy(false, "");
   }
 }
 
-async function pullFromCloud(silent = false) {
+async function pullFromCloud(silent = false, isAuto = false) {
   if (!navigator.onLine) {
     setSyncStatus("offline", "Офлайн режим");
     if (!silent) showToast("Немає підключення до інтернету");
     return;
   }
 
-  const syncToken = getSyncToken();
+  const syncToken = getSyncToken(!isAuto);
   if (!syncToken) {
-    setSyncStatus("offline", "Потрібен пароль");
+    setSyncStatus("offline", isAuto ? "Потрібен пароль" : "Потрібен пароль");
     if (!silent) showToast("Синхронізацію скасовано: не введено пароль");
     return;
   }
 
-  setCloudButtonsBusy(true, "pull");
+  if (isSyncInFlight) return;
+  if (isAuto && isUserActivelyEditing()) return;
+
+  isSyncInFlight = true;
+  if (!isAuto) setCloudButtonsBusy(true, "pull");
   setSyncStatus("syncing", "Оновлення…");
 
   const sep = SCRIPT_URL.includes("?") ? "&" : "?";
   const pullUrl = SCRIPT_URL + sep + "token=" + encodeURIComponent(syncToken);
 
-  const maxAttempts = 2;
+  const maxAttempts = isAuto ? 1 : 2;
   let lastErr = null;
 
   try {
@@ -3012,30 +3079,64 @@ async function pullFromCloud(silent = false) {
           if (isInvalidTokenMessage(serverMsg)) {
             try { localStorage.removeItem(SYNC_TOKEN_KEY); } catch (_) {}
             setSyncStatus("offline", "Невірний пароль");
-            showToast(serverMsg || "Невірний пароль синхронізації. Спробуйте ще раз.");
+            if (!isAuto) showToast(serverMsg || "Невірний пароль синхронізації. Спробуйте ще раз.");
             return;
           }
           throw new Error(serverMsg);
         }
 
+        lastAutoPullAt = Date.now();
+
         if (data && data.status !== "empty") {
-          if (data.profile && (data.profile.owner || data.profile.address)) {
-            appData.profile = {
-              year: data.profile.year || appData.profile.year,
-              address: data.profile.address || appData.profile.address,
-              owner: data.profile.owner || appData.profile.owner
-            };
+          const cloudTs = parseIsoTs(data.updatedAt);
+          const localTs = parseIsoTs(appData.updatedAt);
+
+          // Якщо автоперевірка бачить, що локальні дані новіші — не перезаписуємо їх
+          if (isAuto && cloudTs > 0 && localTs > 0 && localTs > cloudTs) {
+            setSyncStatus("online", "Локальні дані новіші", true);
+            return;
           }
-          if (Array.isArray(data.tariffs) && data.tariffs.length > 0) {
-            appData.tariffs = normalizeTariffNames(data.tariffs);
+
+          const nextProfile = (data.profile && (data.profile.owner || data.profile.address))
+            ? {
+                year: data.profile.year || appData.profile.year,
+                address: data.profile.address || appData.profile.address,
+                owner: data.profile.owner || appData.profile.owner
+              }
+            : appData.profile;
+          const nextTariffs = (Array.isArray(data.tariffs) && data.tariffs.length > 0)
+            ? normalizeTariffNames(data.tariffs)
+            : appData.tariffs;
+          const nextMonths = Array.isArray(data.months) ? data.months : appData.months;
+
+          const prevSig = computeDataSignature(appData);
+          const nextSig = computeDataSignature({
+            profile: nextProfile,
+            tariffs: nextTariffs,
+            months: nextMonths
+          });
+
+          if (isAuto && (prevSig === nextSig || isUserActivelyEditing())) {
+            if (cloudTs > localTs && data.updatedAt) appData.updatedAt = String(data.updatedAt);
+            appData.pendingSync = false;
+            setSyncStatus("online", "Актуально", true);
+            return;
           }
-          if (Array.isArray(data.months)) {
-            appData.months = data.months;
+
+          appData.profile = nextProfile;
+          appData.tariffs = nextTariffs;
+          appData.months = nextMonths;
+          if (data.updatedAt) {
+            appData.updatedAt = String(data.updatedAt);
           }
           appData.pendingSync = false;
           renderAll();
           setSyncStatus("online", "Оновлено", true);
-          if (!silent) showToast("Дані оновлено з Google Диску!");
+          if (!silent) {
+            showToast("Дані оновлено з Google Таблиці!");
+          } else if (prevSig !== nextSig) {
+            showToast("Підтягнуто свіжі дані з Google Таблиці");
+          }
         } else {
           setSyncStatus("online", "Хмара готова", true);
           if (!silent) showToast("У хмарі ще немає записів — збережіть перший!");
@@ -3054,23 +3155,42 @@ async function pullFromCloud(silent = false) {
     if (!silent) showToast("Не вдалося оновити з хмари");
     console.warn("pullFromCloud failed:", lastErr);
   } finally {
-    setCloudButtonsBusy(false, "");
+    isSyncInFlight = false;
+    if (!isAuto) setCloudButtonsBusy(false, "");
   }
+}
+
+function autoSyncCheck(force = false) {
+  if (!navigator.onLine) return;
+  if (!getSavedSyncToken()) return;
+  if (isSyncInFlight) return;
+  if (appData.pendingSync) {
+    pushToCloud(false);
+    return;
+  }
+  if (!force && (Date.now() - lastAutoPullAt < AUTO_SYNC_COOLDOWN_MS)) return;
+  if (isUserActivelyEditing()) return;
+  pullFromCloud(true, true);
 }
 
 function manualSync() {
   if (appData.pendingSync) {
     pushToCloud(true);
   } else {
-    pullFromCloud(false);
+    pullFromCloud(false, false);
   }
 }
 
 window.addEventListener("online", () => {
   if (appData.pendingSync) pushToCloud(false);
-  else setSyncStatus("online", "Онлайн");
+  else autoSyncCheck(true);
 });
 window.addEventListener("offline", () => setSyncStatus("offline", "Офлайн режим"));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    autoSyncCheck(false);
+  }
+});
 
 /* ==================== NAVIGATION ==================== */
 function syncNavLabels() {
@@ -3153,7 +3273,7 @@ function saveProfile() {
   document.getElementById("statYearLabel").textContent = appData.profile.year;
   const yrBadge = document.getElementById("statYearBadge");
   if (yrBadge) yrBadge.textContent = appData.profile.year;
-  saveLocal();
+  saveLocal(true);
   pushToCloud(false);
   showToast("Дані споживача збережено");
 }
@@ -3382,7 +3502,7 @@ function saveTariffs() {
     renderStats();
   }
 
-  saveLocal();
+  saveLocal(true);
   pushToCloud(false);
   showToast(Object.keys(changedFields).length > 0
     ? "Тарифи оновлено з місяця «" + document.getElementById("mName").value + "» і далі"
@@ -3906,7 +4026,7 @@ function saveMonth() {
     }
   }
 
-  saveLocal();
+  saveLocal(true);
   renderMonthsList();
   renderStats();
 
@@ -4011,7 +4131,7 @@ async function deleteMonth(idx) {
   if (!ok) return;
   const deletedName = target.name;
   appData.months.splice(idx, 1);
-  saveLocal();
+  saveLocal(true);
   renderMonthsList();
   renderStats();
   prepareNewMonthForm();
@@ -4305,7 +4425,7 @@ function importJSON(e) {
           pendingSync: false,
           lastSyncAt: formatTimeNow()
         };
-        saveLocal();
+        saveLocal(true);
         renderAll();
         pushToCloud(false);
         showToast("Дані успішно відновлено!");
@@ -4377,7 +4497,7 @@ function confirmAddService() {
     isCustom: true
   });
 
-  saveLocal();
+  saveLocal(true);
   closeAddServiceModal();
   renderTariffs();
   renderCustomMonthServices();
@@ -4399,7 +4519,7 @@ async function deleteCustomService(idx) {
   if (!ok) return;
   if (editingTariffIdx === idx) editingTariffIdx = -1;
   appData.tariffs.splice(idx, 1);
-  saveLocal();
+  saveLocal(true);
   renderTariffs();
   renderCustomMonthServices();
   recalc();
@@ -5575,6 +5695,7 @@ if ("serviceWorker" in navigator) {
 
 if (navigator.onLine) {
   if (appData.pendingSync) pushToCloud(false);
+  else if (getSavedSyncToken()) autoSyncCheck(true);
   else setSyncStatus("online", "Онлайн");
 } else {
   setSyncStatus("offline", "Офлайн режим");
