@@ -819,7 +819,15 @@
     align-items: center;
     gap: 12px;
   }
-  .stat-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .stat-row:last-child,
+  .stat-row.is-last-visible { border-bottom: none; padding-bottom: 2px; }
+  .stat-row.is-archived .stat-row-name::after {
+    content: " · вимк.";
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    opacity: 0.78;
+  }
   .stat-row-main { flex: 1; min-width: 0; }
   .stat-row-top {
     display: flex;
@@ -1279,14 +1287,76 @@
   .month-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
   /* ==================== DATA TAB ==================== */
+  .ref-intro-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
   .ref-intro {
     font-size: 12px;
     color: var(--muted);
-    margin-bottom: 12px;
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 5px;
+  }
+  .ref-intro-row .block-meta {
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .btn-services-filter {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--surf-btn-border);
+    background: var(--surf-btn-bg);
+    box-shadow: var(--surf-btn-shadow);
+    color: var(--btn-soft-text);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: filter 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+  }
+  .btn-services-filter:hover { filter: brightness(1.08); }
+  .btn-services-filter:active { transform: scale(0.96); }
+  .btn-services-filter .srv-filter-badge {
+    display: none;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: #d97706;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-services-filter.is-filtered {
+    border-color: rgba(217, 119, 6, 0.5);
+  }
+  body.theme-dark .btn-services-filter.is-filtered {
+    border-color: rgba(251, 191, 36, 0.5);
+  }
+  .btn-services-filter.is-filtered .srv-filter-badge {
+    display: inline-flex;
+  }
+  body.theme-dark .btn-services-filter .srv-filter-badge {
+    background: #fbbf24;
+    color: #0c191f;
   }
 
   .ref-item {
@@ -1761,6 +1831,150 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Модальне вікно видимості послуг */
+  #servicesVisibilityModal .modal-dialog {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .srv-vis-hint {
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .srv-vis-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .srv-vis-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--surf-dis-border);
+    background: var(--surf-dis-bg);
+    box-shadow: var(--surf-dis-shadow);
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+  .srv-vis-row.is-hidden-srv {
+    opacity: 0.64;
+  }
+  .srv-vis-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+  .srv-vis-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .srv-vis-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .srv-vis-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .srv-vis-switch {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    border-radius: 99px;
+    border: 1px solid var(--surf-btn-border);
+    background: #cbd8dc;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  body.theme-dark .srv-vis-switch {
+    background: #172a32;
+    border-color: rgba(164, 200, 210, 0.28);
+  }
+  .srv-vis-switch.is-on {
+    background: #185360;
+    border-color: #248391;
+  }
+  body.theme-dark .srv-vis-switch.is-on {
+    background: #248391;
+    border-color: #4eb0be;
+  }
+  .srv-vis-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s ease;
+  }
+  .srv-vis-switch.is-on .srv-vis-thumb {
+    transform: translateX(18px);
+  }
+  .srv-vis-actions {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+  }
+  .srv-vis-actions .btn-modal {
+    flex: 1;
+    height: 42px;
+    font-size: 13px;
+  }
+  .all-hidden-note {
+    padding: 20px 14px;
+    text-align: center;
+    border-radius: 13px;
+    border: 1px dashed var(--surf-btn-border);
+    background: var(--surf-dis-bg);
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .all-hidden-note button {
+    margin-top: 10px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--surf-btn-border);
+    background: var(--surf-btn-bg);
+    color: var(--btn-soft-text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .archived-pay-note {
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px dashed var(--surf-btn-border);
+    background: var(--surf-dis-bg);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .archived-pay-note strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
   /* ==================== MONTHLY CHART & DELTA ==================== */
   .hero-delta-row {
     margin-top: 10px;
@@ -2175,11 +2389,11 @@
         <div class="hero-avg" id="statAvgYear">В середньому 0.00 грн / міс</div>
         <div class="hero-delta-row" id="heroDeltaRow" style="display:none;"></div>
         <div class="hero-stack-bar" id="heroStackBar">
-          <div class="hero-seg bar-light" id="segLight" style="width:0%"></div>
-          <div class="hero-seg bar-gas" id="segGas" style="width:0%"></div>
-          <div class="hero-seg bar-dist" id="segDist" style="width:0%"></div>
-          <div class="hero-seg bar-water" id="segWater" style="width:0%"></div>
-          <div class="hero-seg bar-garbage" id="segGarbage" style="width:0%"></div>
+          <div class="hero-seg bar-light" id="segLight" data-hero-seg="light" style="width:0%"></div>
+          <div class="hero-seg bar-gas" id="segGas" data-hero-seg="gas" style="width:0%"></div>
+          <div class="hero-seg bar-dist" id="segDist" data-hero-seg="dist" style="width:0%"></div>
+          <div class="hero-seg bar-water" id="segWater" data-hero-seg="water" style="width:0%"></div>
+          <div class="hero-seg bar-garbage" id="segGarbage" data-hero-seg="garbage" style="width:0%"></div>
         </div>
       </div>
     </section>
@@ -2205,7 +2419,7 @@
         <span class="block-meta tabular-nums" id="statYearBadge">2027</span>
       </div>
       <div class="stat-list">
-        <div class="stat-row">
+        <div class="stat-row" data-stat-service="light">
           <span class="srv-ico-box ico-light" id="statIcoLight"></span>
           <div class="stat-row-main">
             <div class="stat-row-top">
@@ -2217,7 +2431,7 @@
           </div>
         </div>
 
-        <div class="stat-row">
+        <div class="stat-row" data-stat-service="gas">
           <span class="srv-ico-box ico-gas" id="statIcoGas"></span>
           <div class="stat-row-main">
             <div class="stat-row-top">
@@ -2229,7 +2443,7 @@
           </div>
         </div>
 
-        <div class="stat-row">
+        <div class="stat-row" data-stat-service="dist">
           <span class="srv-ico-box ico-dist" id="statIcoDist"></span>
           <div class="stat-row-main">
             <div class="stat-row-top">
@@ -2241,7 +2455,7 @@
           </div>
         </div>
 
-        <div class="stat-row">
+        <div class="stat-row" data-stat-service="water">
           <span class="srv-ico-box ico-water" id="statIcoWater"></span>
           <div class="stat-row-main">
             <div class="stat-row-top">
@@ -2253,7 +2467,7 @@
           </div>
         </div>
 
-        <div class="stat-row">
+        <div class="stat-row" data-stat-service="garbage">
           <span class="srv-ico-box ico-garbage" id="statIcoGarbage"></span>
           <div class="stat-row-main">
             <div class="stat-row-top">
@@ -2313,7 +2527,7 @@
       </div>
 
       <!-- 1. Електроенергія -->
-      <section class="card">
+      <section class="card" data-pay-service="light">
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-light" id="payIcoLight"></span>
@@ -2356,7 +2570,7 @@
       </section>
 
       <!-- 2. Природний газ -->
-      <section class="card">
+      <section class="card" data-pay-service="gas">
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-gas" id="payIcoGas"></span>
@@ -2399,7 +2613,7 @@
       </section>
 
       <!-- 3. Розподіл газу -->
-      <section class="card">
+      <section class="card" data-pay-service="dist">
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-dist" id="payIcoDist"></span>
@@ -2418,7 +2632,7 @@
       </section>
 
       <!-- 4. Вода та водовідведення -->
-      <section class="card">
+      <section class="card" data-pay-service="water">
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-water" id="payIcoWater"></span>
@@ -2462,7 +2676,7 @@
       </section>
 
       <!-- 5. Вивіз сміття -->
-      <section class="card">
+      <section class="card" data-pay-service="garbage">
         <div class="block-header">
           <h2 class="block-title">
             <span class="srv-ico-box sm ico-garbage" id="payIcoGarbage"></span>
@@ -2481,6 +2695,11 @@
       </section>
 
       <div id="customMonthServicesContainer"></div>
+      <div id="archivedMonthPayNote" class="archived-pay-note" style="display:none;"></div>
+      <div id="allServicesHiddenPayNote" class="all-hidden-note" style="display:none;margin-bottom:12px;">
+        <div>Усі комунальні послуги зараз приховано.</div>
+        <button type="button" onclick="openServicesVisibilityModal()">Налаштувати послуги</button>
+      </div>
     </div>
 
     <!-- Збережені місяці -->
@@ -2498,13 +2717,16 @@
     <section class="card">
       <div class="block-header">
         <h2 class="block-title">Особові рахунки та тарифи</h2>
+        <button type="button" id="manageServicesBtn" class="btn-services-filter" onclick="openServicesVisibilityModal()" aria-label="Налаштування послуг" title="Налаштувати видимість послуг"></button>
+      </div>
+      <div class="ref-intro-row">
+        <p class="ref-intro">
+          <span>Натисніть</span>
+          <span style="display:inline-flex;color:var(--accent);" id="introCopyIco"></span>
+          <span>щоб скопіювати рахунок. Зміна тарифу діє для нових місяців.</span>
+        </p>
         <span class="block-meta" id="refCountLabel">5 послуг</span>
       </div>
-      <p class="ref-intro">
-        <span>Натисніть</span>
-        <span style="display:inline-flex;color:var(--accent);" id="introCopyIco"></span>
-        <span>щоб скопіювати рахунок. Зміна тарифу діє для нових місяців.</span>
-      </p>
       <div id="refList"></div>
       <button type="button" class="btn-add-service" onclick="openAddServiceModal()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -2732,6 +2954,21 @@
   </div>
 </div>
 
+<div id="servicesVisibilityModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="servicesVisModalTitle">
+  <div class="modal-dialog">
+    <div class="settings-head">
+      <div id="servicesVisModalTitle" class="modal-title">Налаштування послуг</div>
+      <button type="button" id="servicesVisCloseBtn" class="settings-close-btn" onclick="closeServicesVisibilityModal()" aria-label="Закрити"></button>
+    </div>
+    <p class="srv-vis-hint">Вимкніть неактуальні послуги — вони одразу зникнуть на всіх сторінках, у графіках і квитанціях. За потреби їх можна увімкнути знову.</p>
+    <div id="servicesVisList" class="srv-vis-list"></div>
+    <div class="srv-vis-actions">
+      <button type="button" id="showAllServicesBtn" class="btn-modal btn-modal-outline" style="display:none;" onclick="showAllHiddenServices()">Увімкнути всі</button>
+      <button type="button" class="btn-modal btn-modal-primary" onclick="closeServicesVisibilityModal()">Готово</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ==================== ICONS ==================== */
 const ICONS = {
@@ -2758,6 +2995,7 @@ const ICONS = {
   camera: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
   fileText: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
   settings: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  sliders: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>',
   eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',
   eyeOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>'
 };
@@ -2796,10 +3034,12 @@ function mountStaticIcons() {
     waterCameraBtn: ICONS.camera,
     settingsBtn: ICONS.settings,
     settingsCloseBtn: ICONS.x,
+    servicesVisCloseBtn: ICONS.x,
     toggleSyncTokenBtn: ICONS.eye,
     testConnBtnIco: ICONS.refresh,
     openSheetIco: ICONS.extLink,
     resetLocalBtnIco: ICONS.trash,
+    manageServicesBtn: ICONS.sliders + '<span>Послуги</span><span class="srv-filter-badge" id="manageServicesBadge">0</span>',
     introCopyIco: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
   };
   Object.keys(map).forEach(id => {
@@ -3619,17 +3859,149 @@ function renderPaymentAccounts() {
   });
 }
 
+function canonicalServiceCode(code) {
+  return code === "sewage" ? "water" : code;
+}
+
+function isServiceHidden(code) {
+  const target = canonicalServiceCode(code);
+  const t = appData && Array.isArray(appData.tariffs)
+    ? appData.tariffs.find(item => item && item.code === target)
+    : null;
+  return Boolean(t && t.hidden);
+}
+
+function formatServicesCount(n) {
+  const abs = Math.abs(Number(n) || 0);
+  const mod100 = abs % 100;
+  const mod10 = abs % 10;
+  if (mod100 >= 11 && mod100 <= 14) return abs + " послуг";
+  if (mod10 === 1) return abs + " послуга";
+  if (mod10 >= 2 && mod10 <= 4) return abs + " послуги";
+  return abs + " послуг";
+}
+
+function getVisibleMonthTotal(m) {
+  if (!m) return 0;
+  let total = 0;
+  if (!isServiceHidden("light") || (Number(m.lightSum) || 0) !== 0) total += Number(m.lightSum) || 0;
+  if (!isServiceHidden("gas") || (Number(m.gasSum) || 0) !== 0) total += Number(m.gasSum) || 0;
+  if (!isServiceHidden("dist") || (Number(m.distSum) || 0) !== 0) total += Number(m.distSum) || 0;
+  if (!isServiceHidden("water") || (Number(m.waterSum) || 0) !== 0) total += Number(m.waterSum) || 0;
+  if (!isServiceHidden("garbage") || (Number(m.garbageSum) || 0) !== 0) total += Number(m.garbageSum) || 0;
+  if (Array.isArray(m.custom)) {
+    m.custom.forEach(c => {
+      if (c && (!isServiceHidden(c.code) || (Number(c.sum) || 0) !== 0)) {
+        total += Number(c.sum) || 0;
+      }
+    });
+  }
+  return total;
+}
+
+function getLastSavedClosingReading(beforeOrd, serviceId) {
+  if (!appData || !Array.isArray(appData.months) || appData.months.length === 0) return "";
+  const sorted = [...appData.months].sort((a, b) => monthOrderIdx(a.name) - monthOrderIdx(b.name));
+  for (let i = sorted.length - 1; i >= 0; i--) {
+    const m = sorted[i];
+    if (monthOrderIdx(m.name) >= beforeOrd) continue;
+    const closing = getClosingReading(m, serviceId);
+    if (closing !== "" && closing !== undefined && closing !== null) {
+      return closing;
+    }
+  }
+  return "";
+}
+
+function updateArchivedMonthPayNote() {
+  const noteEl = document.getElementById("archivedMonthPayNote");
+  if (!noteEl) return;
+  const editIdxEl = document.getElementById("editIndex");
+  const idx = editIdxEl ? parseInt(editIdxEl.value, 10) : -1;
+  if (!(idx >= 0 && appData && Array.isArray(appData.months) && appData.months[idx])) {
+    noteEl.style.display = "none";
+    noteEl.innerHTML = "";
+    return;
+  }
+  const m = appData.months[idx];
+  const parts = [];
+  if (isServiceHidden("light") && (Number(m.lightSum) || 0) !== 0) {
+    parts.push("Світло (" + (Number(m.lightSum) || 0).toFixed(2) + " грн)");
+  }
+  if (isServiceHidden("gas") && (Number(m.gasSum) || 0) !== 0) {
+    parts.push("Газ (" + (Number(m.gasSum) || 0).toFixed(2) + " грн)");
+  }
+  if (isServiceHidden("dist") && (Number(m.distSum) || 0) !== 0) {
+    parts.push("Розподіл газу (" + (Number(m.distSum) || 0).toFixed(2) + " грн)");
+  }
+  if (isServiceHidden("water") && (Number(m.waterSum) || 0) !== 0) {
+    parts.push("Вода (" + (Number(m.waterSum) || 0).toFixed(2) + " грн)");
+  }
+  if (isServiceHidden("garbage") && (Number(m.garbageSum) || 0) !== 0) {
+    parts.push("Сміття (" + (Number(m.garbageSum) || 0).toFixed(2) + " грн)");
+  }
+  if (Array.isArray(m.custom)) {
+    m.custom.forEach(c => {
+      if (c && isServiceHidden(c.code) && (Number(c.sum) || 0) !== 0) {
+        parts.push(escapeHtml(cleanServiceName(c.code, c.name)) + " (" + (Number(c.sum) || 0).toFixed(2) + " грн)");
+      }
+    });
+  }
+  if (parts.length === 0) {
+    noteEl.style.display = "none";
+    noteEl.innerHTML = "";
+    return;
+  }
+  noteEl.innerHTML = "<strong>У цьому місяці також оплачено (вимк.):</strong> " + parts.join(" · ");
+  noteEl.style.display = "block";
+}
+
+function applyServiceVisibilityUI() {
+  const toggleables = (appData && Array.isArray(appData.tariffs))
+    ? appData.tariffs.filter(t => t && t.code !== "sewage")
+    : [];
+  const hiddenCount = toggleables.filter(t => Boolean(t.hidden)).length;
+  const visibleCount = Math.max(0, toggleables.length - hiddenCount);
+
+  document.querySelectorAll("[data-pay-service]").forEach(el => {
+    const code = el.getAttribute("data-pay-service");
+    el.style.display = isServiceHidden(code) ? "none" : "";
+  });
+
+  const allHiddenPay = visibleCount === 0;
+  const payEmptyEl = document.getElementById("allServicesHiddenPayNote");
+  if (payEmptyEl) payEmptyEl.style.display = allHiddenPay ? "block" : "none";
+  updateArchivedMonthPayNote();
+
+  const filterBtn = document.getElementById("manageServicesBtn");
+  const filterBadge = document.getElementById("manageServicesBadge");
+  if (filterBtn) {
+    filterBtn.classList.toggle("is-filtered", hiddenCount > 0);
+    filterBtn.title = hiddenCount > 0
+      ? `Приховано послуг: ${hiddenCount}. Натисніть щоб змінити`
+      : "Налаштувати видимість послуг";
+  }
+  if (filterBadge) {
+    filterBadge.textContent = String(visibleCount);
+  }
+}
+
 function renderTariffs() {
   renderPaymentAccounts();
+  applyServiceVisibilityUI();
   const sewageIdx = appData.tariffs.findIndex(item => item.code === "sewage");
   const sewageObj = sewageIdx >= 0 ? appData.tariffs[sewageIdx] : null;
-  const visibleCount = appData.tariffs.filter(t => t.code !== "sewage").length;
+  const visibleTariffs = appData.tariffs.filter(t => t.code !== "sewage" && !t.hidden);
   const countEl = document.getElementById("refCountLabel");
-  if (countEl) countEl.textContent = visibleCount + " послуг";
+  if (countEl) countEl.textContent = formatServicesCount(visibleTariffs.length);
 
   const container = document.getElementById("refList");
+  if (visibleTariffs.length === 0) {
+    container.innerHTML = '<div class="all-hidden-note"><div>Усі послуги приховано. Увімкніть потрібні у налаштуваннях послуг.</div><button type="button" onclick="openServicesVisibilityModal()">Налаштувати послуги</button></div>';
+    return;
+  }
   container.innerHTML = appData.tariffs.map((t, idx) => {
-    if (t.code === "sewage") return "";
+    if (t.code === "sewage" || t.hidden) return "";
     const isEditing = editingTariffIdx === idx;
     const disabledAttr = isEditing ? "" : "disabled";
     const cleanName = cleanServiceName(t.code, t.name);
@@ -3982,6 +4354,7 @@ function fillFormWithMonth(m) {
   renderMeterReplacementUI();
   renderCustomMonthServices(m);
   clearOcrStatuses();
+  updateArchivedMonthPayNote();
   recalc();
 }
 
@@ -3997,9 +4370,9 @@ function prepareNewMonthForm() {
     const nextIdx = (MONTHS_ORDER.indexOf(last.name) + 1) % 12;
     chosenName = MONTHS_ORDER[nextIdx];
     document.getElementById("mName").value = chosenName;
-    document.getElementById("lightPrev").value = getClosingReading(last, "light");
-    document.getElementById("gasPrev").value = getClosingReading(last, "gas");
-    document.getElementById("waterPrev").value = getClosingReading(last, "water");
+    document.getElementById("lightPrev").value = getLastSavedClosingReading(999, "light");
+    document.getElementById("gasPrev").value = getLastSavedClosingReading(999, "gas");
+    document.getElementById("waterPrev").value = getLastSavedClosingReading(999, "water");
   } else {
     document.getElementById("mName").value = "Січень";
     document.getElementById("lightPrev").value = "";
@@ -4028,6 +4401,7 @@ function prepareNewMonthForm() {
   renderMeterReplacementUI();
   renderCustomMonthServices(null);
   clearOcrStatuses();
+  updateArchivedMonthPayNote();
   recalc();
   renderMonthsList();
 }
@@ -4108,28 +4482,33 @@ function calcLiveService(svc) {
 }
 
 function recalc() {
-  const l = calcLiveService("light");
+  const hideLight = isServiceHidden("light");
+  const l = hideLight ? { invalid: false, used: 0 } : calcLiveService("light");
   const lTar = val("lightTariff"), lOth = val("lightOther");
-  const lSum = l.used * lTar + lOth;
+  const lSum = hideLight ? 0 : (l.used * lTar + lOth);
   document.getElementById("lightUsed").textContent = l.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("lightSum").textContent = lSum.toFixed(2) + " грн";
 
-  const g = calcLiveService("gas");
+  const hideGas = isServiceHidden("gas");
+  const g = hideGas ? { invalid: false, used: 0 } : calcLiveService("gas");
   const gTar = val("gasTariff"), gOth = val("gasOther");
-  const gSum = g.used * gTar + gOth;
+  const gSum = hideGas ? 0 : (g.used * gTar + gOth);
   document.getElementById("gasUsed").textContent = g.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("gasSum").textContent = gSum.toFixed(2) + " грн";
 
-  const dSum = val("distTariff") + val("distOther");
+  const hideDist = isServiceHidden("dist");
+  const dSum = hideDist ? 0 : (val("distTariff") + val("distOther"));
   document.getElementById("distSum").textContent = dSum.toFixed(2) + " грн";
 
-  const w = calcLiveService("water");
+  const hideWater = isServiceHidden("water");
+  const w = hideWater ? { invalid: false, used: 0 } : calcLiveService("water");
   const wTar = val("waterTariff"), sTar = val("sewageTariff"), wOth = val("waterOther");
-  const wSum = w.used * wTar + sTar + wOth;
+  const wSum = hideWater ? 0 : (w.used * wTar + sTar + wOth);
   document.getElementById("waterUsed").textContent = w.used.toFixed(2).replace(/\.00$/, "");
   document.getElementById("waterSum").textContent = wSum.toFixed(2) + " грн";
 
-  const garSum = val("garbageTariff") + val("garbageOther");
+  const hideGarbage = isServiceHidden("garbage");
+  const garSum = hideGarbage ? 0 : (val("garbageTariff") + val("garbageOther"));
   document.getElementById("garbageSum").textContent = garSum.toFixed(2) + " грн";
 
   const customItems = collectCustomServicesFromForm();
@@ -4141,7 +4520,14 @@ function recalc() {
   });
 
   const total = lSum + gSum + dSum + wSum + garSum + customSum;
-  document.getElementById("monthTotal").textContent = total.toFixed(2) + " грн";
+  let displayTotal = total;
+  if (isFormLocked) {
+    const lockedIdx = parseInt(document.getElementById("editIndex").value, 10);
+    if (lockedIdx >= 0 && appData.months[lockedIdx]) {
+      displayTotal = getVisibleMonthTotal(appData.months[lockedIdx]);
+    }
+  }
+  document.getElementById("monthTotal").textContent = displayTotal.toFixed(2) + " грн";
 
   return {
     lInvalid: l.invalid,
@@ -4173,43 +4559,70 @@ function saveMonth() {
     showAnomalyModal(serviceId);
     return;
   }
-  const item = {
-    name: document.getElementById("mName").value,
-    lightPrev: document.getElementById("lightPrev").value === "" ? "" : val("lightPrev"),
-    lightCurr: document.getElementById("lightCurr").value === "" ? "" : val("lightCurr"),
-    lightTariff: val("lightTariff"),
-    lightOther: val("lightOther"),
-    lightUsed: c.lUsed,
-    lightSum: c.lSum,
-
-    gasPrev: document.getElementById("gasPrev").value === "" ? "" : val("gasPrev"),
-    gasCurr: document.getElementById("gasCurr").value === "" ? "" : val("gasCurr"),
-    gasTariff: val("gasTariff"),
-    gasOther: val("gasOther"),
-    gasUsed: c.gUsed,
-    gasSum: c.gSum,
-
-    distTariff: val("distTariff"),
-    distOther: val("distOther"),
-    distSum: c.dSum,
-
-    waterPrev: document.getElementById("waterPrev").value === "" ? "" : val("waterPrev"),
-    waterCurr: document.getElementById("waterCurr").value === "" ? "" : val("waterCurr"),
-    waterTariff: val("waterTariff"),
-    sewageTariff: val("sewageTariff"),
-    waterOther: val("waterOther"),
-    waterUsed: c.wUsed,
-    waterSum: c.wSum,
-
-    garbageTariff: val("garbageTariff"),
-    garbageOther: val("garbageOther"),
-    garbageSum: c.garSum,
-
-    custom: c.customItems || [],
-    total: c.total
-  };
 
   let editIdx = parseInt(document.getElementById("editIndex").value, 10);
+  const chosenName = document.getElementById("mName").value;
+  let existingByIdx = (editIdx >= 0 && appData.months[editIdx]) ? appData.months[editIdx] : null;
+  if (!existingByIdx) {
+    const foundIdx = appData.months.findIndex(m => m.name === chosenName);
+    if (foundIdx >= 0) existingByIdx = appData.months[foundIdx];
+  }
+
+  const hideLight = isServiceHidden("light");
+  const hideGas = isServiceHidden("gas");
+  const hideDist = isServiceHidden("dist");
+  const hideWater = isServiceHidden("water");
+  const hideGarbage = isServiceHidden("garbage");
+
+  // Якщо редагуємо існуючий запис — зберігаємо історію прихованої послуги, а для нового запису ставимо 0/порожньо
+  const customMap = new Map();
+  if (existingByIdx && Array.isArray(existingByIdx.custom)) {
+    existingByIdx.custom.forEach(ci => {
+      if (ci && ci.code && isServiceHidden(ci.code)) customMap.set(ci.code, { ...ci });
+    });
+  }
+  (c.customItems || []).forEach(ci => {
+    if (ci && ci.code) customMap.set(ci.code, ci);
+  });
+  const mergedCustom = Array.from(customMap.values());
+
+  const item = {
+    name: chosenName,
+    lightPrev: (hideLight && existingByIdx) ? existingByIdx.lightPrev : (hideLight ? "" : (document.getElementById("lightPrev").value === "" ? "" : val("lightPrev"))),
+    lightCurr: (hideLight && existingByIdx) ? existingByIdx.lightCurr : (hideLight ? "" : (document.getElementById("lightCurr").value === "" ? "" : val("lightCurr"))),
+    lightTariff: (hideLight && existingByIdx) ? existingByIdx.lightTariff : (hideLight ? 0 : val("lightTariff")),
+    lightOther: (hideLight && existingByIdx) ? existingByIdx.lightOther : (hideLight ? 0 : val("lightOther")),
+    lightUsed: (hideLight && existingByIdx) ? existingByIdx.lightUsed : c.lUsed,
+    lightSum: (hideLight && existingByIdx) ? existingByIdx.lightSum : c.lSum,
+
+    gasPrev: (hideGas && existingByIdx) ? existingByIdx.gasPrev : (hideGas ? "" : (document.getElementById("gasPrev").value === "" ? "" : val("gasPrev"))),
+    gasCurr: (hideGas && existingByIdx) ? existingByIdx.gasCurr : (hideGas ? "" : (document.getElementById("gasCurr").value === "" ? "" : val("gasCurr"))),
+    gasTariff: (hideGas && existingByIdx) ? existingByIdx.gasTariff : (hideGas ? 0 : val("gasTariff")),
+    gasOther: (hideGas && existingByIdx) ? existingByIdx.gasOther : (hideGas ? 0 : val("gasOther")),
+    gasUsed: (hideGas && existingByIdx) ? existingByIdx.gasUsed : c.gUsed,
+    gasSum: (hideGas && existingByIdx) ? existingByIdx.gasSum : c.gSum,
+
+    distTariff: (hideDist && existingByIdx) ? existingByIdx.distTariff : (hideDist ? 0 : val("distTariff")),
+    distOther: (hideDist && existingByIdx) ? existingByIdx.distOther : (hideDist ? 0 : val("distOther")),
+    distSum: (hideDist && existingByIdx) ? existingByIdx.distSum : c.dSum,
+
+    waterPrev: (hideWater && existingByIdx) ? existingByIdx.waterPrev : (hideWater ? "" : (document.getElementById("waterPrev").value === "" ? "" : val("waterPrev"))),
+    waterCurr: (hideWater && existingByIdx) ? existingByIdx.waterCurr : (hideWater ? "" : (document.getElementById("waterCurr").value === "" ? "" : val("waterCurr"))),
+    waterTariff: (hideWater && existingByIdx) ? existingByIdx.waterTariff : (hideWater ? 0 : val("waterTariff")),
+    sewageTariff: (hideWater && existingByIdx) ? existingByIdx.sewageTariff : (hideWater ? 0 : val("sewageTariff")),
+    waterOther: (hideWater && existingByIdx) ? existingByIdx.waterOther : (hideWater ? 0 : val("waterOther")),
+    waterUsed: (hideWater && existingByIdx) ? existingByIdx.waterUsed : c.wUsed,
+    waterSum: (hideWater && existingByIdx) ? existingByIdx.waterSum : c.wSum,
+
+    garbageTariff: (hideGarbage && existingByIdx) ? existingByIdx.garbageTariff : (hideGarbage ? 0 : val("garbageTariff")),
+    garbageOther: (hideGarbage && existingByIdx) ? existingByIdx.garbageOther : (hideGarbage ? 0 : val("garbageOther")),
+    garbageSum: (hideGarbage && existingByIdx) ? existingByIdx.garbageSum : c.garSum,
+
+    custom: mergedCustom,
+    total: 0
+  };
+  item.total = (Number(item.lightSum) || 0) + (Number(item.gasSum) || 0) + (Number(item.distSum) || 0) + (Number(item.waterSum) || 0) + (Number(item.garbageSum) || 0) + mergedCustom.reduce((s, ci) => s + (Number(ci.sum) || 0), 0);
+
   let oldItem = null;
   if (editIdx >= 0 && appData.months[editIdx]) {
     oldItem = appData.months[editIdx];
@@ -4232,9 +4645,17 @@ function saveMonth() {
   editIdx = appData.months.findIndex(m => m.name === item.name);
   const curOrd = monthOrderIdx(item.name);
 
-  const tariffFields = ["lightTariff", "gasTariff", "distTariff", "waterTariff", "sewageTariff", "garbageTariff"];
+  const tariffFieldPairs = [
+    ["light", "lightTariff"],
+    ["gas", "gasTariff"],
+    ["dist", "distTariff"],
+    ["water", "waterTariff"],
+    ["water", "sewageTariff"],
+    ["garbage", "garbageTariff"]
+  ];
   const changedTariffs = {};
-  tariffFields.forEach(f => {
+  tariffFieldPairs.forEach(([svc, f]) => {
+    if (isServiceHidden(svc)) return;
     if (!oldItem || Number(oldItem[f]) !== Number(item[f])) {
       changedTariffs[f] = item[f];
     }
@@ -4283,9 +4704,9 @@ function saveMonth() {
       const lClose = getClosingReading(item, "light");
       const gClose = getClosingReading(item, "gas");
       const wClose = getClosingReading(item, "water");
-      if (lClose !== "") nextM.lightPrev = lClose;
-      if (gClose !== "") nextM.gasPrev = gClose;
-      if (wClose !== "") nextM.waterPrev = wClose;
+      if (!hideLight && lClose !== "") nextM.lightPrev = lClose;
+      if (!hideGas && gClose !== "") nextM.gasPrev = gClose;
+      if (!hideWater && wClose !== "") nextM.waterPrev = wClose;
       recalcMonthItem(nextM);
     }
   }
@@ -4413,10 +4834,32 @@ function renderMonthsList() {
     return;
   }
   const activeEditIdx = parseInt(document.getElementById("editIndex").value, 10);
+  const showLight = !isServiceHidden("light");
+  const showGas = !isServiceHidden("gas");
+  const showDist = !isServiceHidden("dist");
+  const showWater = !isServiceHidden("water");
+  const showGarbage = !isServiceHidden("garbage");
+
   list.innerHTML = appData.months.map((m, idx) => {
     const isEditingThis = !isFormLocked && unlockedMonthIndex === idx && idx === activeEditIdx;
-    const otherTotal = (Number(m.lightOther) || 0) + (Number(m.gasOther) || 0) + (Number(m.distOther) || 0) + (Number(m.waterOther) || 0) + (Number(m.garbageOther) || 0);
+    const visTotal = getVisibleMonthTotal(m);
+    const mShowL = showLight || (Number(m.lightSum) || 0) !== 0 || (Number(m.lightUsed) || 0) !== 0 || (Number(m.lightOther) || 0) !== 0;
+    const mShowG = showGas || (Number(m.gasSum) || 0) !== 0 || (Number(m.gasUsed) || 0) !== 0 || (Number(m.gasOther) || 0) !== 0;
+    const mShowD = showDist || (Number(m.distSum) || 0) !== 0 || (Number(m.distOther) || 0) !== 0;
+    const mShowW = showWater || (Number(m.waterSum) || 0) !== 0 || (Number(m.waterUsed) || 0) !== 0 || (Number(m.waterOther) || 0) !== 0;
+    const mShowGar = showGarbage || (Number(m.garbageSum) || 0) !== 0 || (Number(m.garbageOther) || 0) !== 0;
+    const otherTotal =
+      (mShowL ? (Number(m.lightOther) || 0) : 0) +
+      (mShowG ? (Number(m.gasOther) || 0) : 0) +
+      (mShowD ? (Number(m.distOther) || 0) : 0) +
+      (mShowW ? (Number(m.waterOther) || 0) : 0) +
+      (mShowGar ? (Number(m.garbageOther) || 0) : 0);
     const otherHtml = otherTotal !== 0 ? `<div class="month-other-note">+ Інше: ${otherTotal.toFixed(2)} грн</div>` : "";
+    const metaParts = [];
+    if (mShowL) metaParts.push(`${m.lightUsed} кВт`);
+    if (mShowG) metaParts.push(`${m.gasUsed} м³`);
+    if (mShowW) metaParts.push(`${m.waterUsed} м³`);
+    const metaLine = metaParts.length > 0 ? metaParts.join(" · ") : "Фіксовані послуги";
     return `
       <div class="month-row ${isEditingThis ? "is-active-edit" : ""}">
         <div class="month-row-left">
@@ -4426,8 +4869,8 @@ function renderMonthsList() {
               <span class="month-name-txt">${escapeHtml(m.name)} ${appData.profile.year}</span>
               ${isEditingThis ? '<span class="month-edit-tag">· Редагується</span>' : ""}
             </div>
-            <div class="month-total-txt">${Number(m.total || 0).toFixed(2)} грн</div>
-            <div class="month-meta-txt">${m.lightUsed} кВт · ${m.gasUsed} м³ · ${m.waterUsed} м³</div>
+            <div class="month-total-txt">${visTotal.toFixed(2)} грн</div>
+            <div class="month-meta-txt">${metaLine}</div>
             ${otherHtml}
           </div>
         </div>
@@ -4442,14 +4885,20 @@ function renderMonthsList() {
 
 /* ==================== STATS (ОГЛЯД) ==================== */
 function renderStats() {
+  const showLight = !isServiceHidden("light");
+  const showGas = !isServiceHidden("gas");
+  const showDist = !isServiceHidden("dist");
+  const showWater = !isServiceHidden("water");
+  const showGarbage = !isServiceHidden("garbage");
+
   let lU = 0, lS = 0, gU = 0, gS = 0, dS = 0, wU = 0, wS = 0, garS = 0, tot = 0;
   appData.months.forEach(m => {
-    lU += m.lightUsed || 0; lS += m.lightSum || 0;
-    gU += m.gasUsed || 0; gS += m.gasSum || 0;
-    dS += m.distSum || 0;
-    wU += m.waterUsed || 0; wS += m.waterSum || 0;
-    garS += m.garbageSum || 0;
-    tot += m.total || 0;
+    if (showLight || (Number(m.lightSum) || 0) !== 0) { lU += Number(m.lightUsed) || 0; lS += Number(m.lightSum) || 0; }
+    if (showGas || (Number(m.gasSum) || 0) !== 0) { gU += Number(m.gasUsed) || 0; gS += Number(m.gasSum) || 0; }
+    if (showDist || (Number(m.distSum) || 0) !== 0) { dS += Number(m.distSum) || 0; }
+    if (showWater || (Number(m.waterSum) || 0) !== 0) { wU += Number(m.waterUsed) || 0; wS += Number(m.waterSum) || 0; }
+    if (showGarbage || (Number(m.garbageSum) || 0) !== 0) { garS += Number(m.garbageSum) || 0; }
+    tot += getVisibleMonthTotal(m);
   });
   const count = appData.months.length;
   const avg = count > 0 ? (tot / count) : 0;
@@ -4463,29 +4912,46 @@ function renderStats() {
   document.getElementById("statTotalYear").textContent = `${tot.toFixed(2)} грн`;
   document.getElementById("statAvgYear").textContent = `В середньому ${avg.toFixed(2)} грн / міс`;
 
-  const setBar = (barId, segId, metaId, labelPrefix, val) => {
-    const pct = tot > 0 ? Math.round((val / tot) * 100) : 0;
-    const exactPct = tot > 0 ? (val / tot) * 100 : 0;
+  let anyCoreShown = false;
+  const setBar = (code, isActive, barId, segId, metaId, labelPrefix, val) => {
+    const hasHistory = Math.abs(val) > 0.0001;
+    const visible = isActive || hasHistory;
+    if (visible) anyCoreShown = true;
+    const pct = (visible && tot > 0) ? Math.round((val / tot) * 100) : 0;
+    const exactPct = (visible && tot > 0) ? (val / tot) * 100 : 0;
     const bar = document.getElementById(barId);
     const seg = document.getElementById(segId);
     const meta = document.getElementById(metaId);
+    const statRow = document.querySelector('.stat-row[data-stat-service="' + code + '"]');
+    if (statRow) {
+      statRow.style.display = visible ? "" : "none";
+      statRow.classList.toggle("is-archived", !isActive && hasHistory);
+    }
     if (bar) bar.style.width = pct + "%";
-    if (seg) seg.style.width = exactPct + "%";
+    if (seg) {
+      seg.style.display = (visible && exactPct > 0) ? "" : "none";
+      seg.style.width = exactPct + "%";
+    }
     if (meta) meta.textContent = `${labelPrefix} · ${pct}%`;
   };
-  setBar("barLight", "segLight", "metaLight", `${lU} кВт·год`, lS);
-  setBar("barGas", "segGas", "metaGas", `${gU} м³`, gS);
-  setBar("barDist", "segDist", "metaDist", "Фікс.", dS);
-  setBar("barWater", "segWater", "metaWater", `${wU} м³`, wS);
-  setBar("barGarbage", "segGarbage", "metaGarbage", "Фікс.", garS);
+  setBar("light", showLight, "barLight", "segLight", "metaLight", `${lU} кВт·год`, lS);
+  setBar("gas", showGas, "barGas", "segGas", "metaGas", `${gU} м³`, gS);
+  setBar("dist", showDist, "barDist", "segDist", "metaDist", "Фікс.", dS);
+  setBar("water", showWater, "barWater", "segWater", "metaWater", `${wU} м³`, wS);
+  setBar("garbage", showGarbage, "barGarbage", "segGarbage", "metaGarbage", "Фікс.", garS);
 
   const customStatsEl = document.getElementById("customStatsContainer");
+  const visibleCustoms = getCustomTariffs().filter(t => {
+    if (!isServiceHidden(t.code)) return true;
+    return appData.months.some(m => Array.isArray(m.custom) && m.custom.some(c => c && c.code === t.code && (Number(c.sum) || 0) !== 0));
+  });
   if (customStatsEl) {
-    const customs = getCustomTariffs();
-    if (customs.length === 0) {
-      customStatsEl.innerHTML = "";
+    if (visibleCustoms.length === 0) {
+      customStatsEl.innerHTML = anyCoreShown
+        ? ""
+        : '<div style="padding:16px;text-align:center;color:var(--muted);font-size:12.5px;">Усі послуги приховано у вкладці «Дані» → «Послуги»</div>';
     } else {
-      customStatsEl.innerHTML = customs.map(t => {
+      customStatsEl.innerHTML = visibleCustoms.map(t => {
         let s = 0;
         appData.months.forEach(m => {
           if (Array.isArray(m.custom)) {
@@ -4493,9 +4959,10 @@ function renderStats() {
             if (f) s += Number(f.sum) || 0;
           }
         });
+        const isArchived = isServiceHidden(t.code) && Math.abs(s) > 0.0001;
         const pct = tot > 0 ? Math.round((s / tot) * 100) : 0;
         return `
-          <div class="stat-row">
+          <div class="stat-row${isArchived ? " is-archived" : ""}">
             <span class="srv-ico-box ico-custom">${ICONS.custom}</span>
             <div class="stat-row-main">
               <div class="stat-row-top">
@@ -4509,6 +4976,13 @@ function renderStats() {
         `;
       }).join("");
     }
+  }
+
+  const allStatRows = Array.from(document.querySelectorAll(".stat-list .stat-row"));
+  allStatRows.forEach(r => r.classList.remove("is-last-visible"));
+  const visibleStatRows = allStatRows.filter(r => r.style.display !== "none");
+  if (visibleStatRows.length > 0) {
+    visibleStatRows[visibleStatRows.length - 1].classList.add("is-last-visible");
   }
 
   renderMonthlyChart();
@@ -4549,7 +5023,7 @@ function renderMonthlyChart() {
   let maxVal = 0;
   let peakName = null;
   sorted.forEach(m => {
-    const t = Number(m.total) || 0;
+    const t = getVisibleMonthTotal(m);
     byName[m.name] = t;
     if (t > maxVal) { maxVal = t; peakName = m.name; }
   });
@@ -4557,8 +5031,8 @@ function renderMonthlyChart() {
   const getDelta = (name) => {
     const idx = sorted.findIndex(m => m.name === name);
     if (idx <= 0) return null;
-    const curr = Number(sorted[idx].total) || 0;
-    const prev = Number(sorted[idx - 1].total) || 0;
+    const curr = byName[sorted[idx].name] ?? 0;
+    const prev = byName[sorted[idx - 1].name] ?? 0;
     const diff = curr - prev;
     const pct = prev > 0 ? Math.round((diff / prev) * 100) : 0;
     return { diff, pct, prevName: sorted[idx - 1].name };
@@ -4631,7 +5105,7 @@ function renderMonthlyChart() {
     const v = byName[mName];
     const pct = maxVal > 0 ? Math.max(18, Math.round((v / maxVal) * 100)) : 18;
     const isSel = mName === activeName;
-    const isPeak = mName === peakName;
+    const isPeak = maxVal > 0 && mName === peakName;
     return '<button type="button" class="mchart-col has-data' + (isSel ? ' is-selected' : '') + '" ' +
       'onclick="selectChartMonth(\'' + mName + '\')" ' +
       'title="' + escapeHtml(mName) + ': ' + v.toFixed(2) + ' грн">' +
@@ -4646,9 +5120,29 @@ function renderMonthlyChart() {
 
 /* ==================== EXPORT / IMPORT ==================== */
 function exportCSV() {
-  const lines = ["\uFEFFМісяць;Світло (кВт·год);Світло (грн);Газ (м³);Газ (грн);Розподіл газу (грн);Вода (м³);Вода та водовідведення (грн);Сміття (грн);ВСЬОГО (грн)"];
+  const showL = !isServiceHidden("light") || appData.months.some(m => (Number(m.lightSum) || 0) !== 0 || (Number(m.lightUsed) || 0) !== 0);
+  const showG = !isServiceHidden("gas") || appData.months.some(m => (Number(m.gasSum) || 0) !== 0 || (Number(m.gasUsed) || 0) !== 0);
+  const showD = !isServiceHidden("dist") || appData.months.some(m => (Number(m.distSum) || 0) !== 0);
+  const showW = !isServiceHidden("water") || appData.months.some(m => (Number(m.waterSum) || 0) !== 0 || (Number(m.waterUsed) || 0) !== 0);
+  const showGar = !isServiceHidden("garbage") || appData.months.some(m => (Number(m.garbageSum) || 0) !== 0);
+  const headers = ["Місяць"];
+  if (showL) headers.push("Світло (кВт·год)", "Світло (грн)");
+  if (showG) headers.push("Газ (м³)", "Газ (грн)");
+  if (showD) headers.push("Розподіл газу (грн)");
+  if (showW) headers.push("Вода (м³)", "Вода та водовідведення (грн)");
+  if (showGar) headers.push("Сміття (грн)");
+  headers.push("ВСЬОГО (грн)");
+
+  const lines = ["\uFEFF" + headers.join(";")];
   appData.months.forEach(m => {
-    lines.push(`${m.name};${m.lightUsed};${m.lightSum.toFixed(2)};${m.gasUsed};${m.gasSum.toFixed(2)};${m.distSum.toFixed(2)};${m.waterUsed};${m.waterSum.toFixed(2)};${m.garbageSum.toFixed(2)};${m.total.toFixed(2)}`);
+    const row = [m.name];
+    if (showL) row.push(m.lightUsed, (Number(m.lightSum) || 0).toFixed(2));
+    if (showG) row.push(m.gasUsed, (Number(m.gasSum) || 0).toFixed(2));
+    if (showD) row.push((Number(m.distSum) || 0).toFixed(2));
+    if (showW) row.push(m.waterUsed, (Number(m.waterSum) || 0).toFixed(2));
+    if (showGar) row.push((Number(m.garbageSum) || 0).toFixed(2));
+    row.push(getVisibleMonthTotal(m).toFixed(2));
+    lines.push(row.join(";"));
   });
   const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
@@ -5023,14 +5517,145 @@ async function resetLocalCacheAndData() {
       if (e.target === modal) closeSettingsModal();
     });
   }
+  const visModal = document.getElementById("servicesVisibilityModal");
+  if (visModal) {
+    visModal.addEventListener("click", (e) => {
+      if (e.target === visModal) closeServicesVisibilityModal();
+    });
+  }
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     const confirmOpen = document.getElementById("confirmModal")?.classList.contains("open");
     if (!confirmOpen && modal?.classList.contains("open")) {
       closeSettingsModal();
     }
+    if (!confirmOpen && visModal?.classList.contains("open")) {
+      closeServicesVisibilityModal();
+    }
   });
 })();
+
+/* ==================== SERVICE VISIBILITY MODAL ==================== */
+function openServicesVisibilityModal() {
+  renderServicesVisibilityList();
+  const modal = document.getElementById("servicesVisibilityModal");
+  if (modal) modal.classList.add("open");
+}
+
+function closeServicesVisibilityModal() {
+  const modal = document.getElementById("servicesVisibilityModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function renderServicesVisibilityList() {
+  const listEl = document.getElementById("servicesVisList");
+  const showAllBtn = document.getElementById("showAllServicesBtn");
+  if (!listEl) return;
+
+  let hiddenCount = 0;
+  listEl.innerHTML = appData.tariffs.map((t, idx) => {
+    if (!t || t.code === "sewage") return "";
+    const isHidden = Boolean(t.hidden);
+    if (isHidden) hiddenCount++;
+    const ico = getTariffIconSpec(t.code);
+    const cleanName = cleanServiceName(t.code, t.name);
+    const isMetered = (t.code === "light" || t.code === "gas" || t.code === "water");
+    const subText = t.hint || (isMetered ? "Лічильник" : "Фіксований платіж");
+    return `
+      <div class="srv-vis-row ${isHidden ? "is-hidden-srv" : ""}">
+        <div class="srv-vis-left">
+          <span class="srv-ico-box sm ${ico.cls}">${ico.svg}</span>
+          <div class="srv-vis-info">
+            <div class="srv-vis-name">${escapeHtml(cleanName)}</div>
+            <div class="srv-vis-sub">${escapeHtml(subText)}</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="srv-vis-switch ${isHidden ? "" : "is-on"}"
+          role="switch"
+          aria-checked="${isHidden ? "false" : "true"}"
+          aria-label="${escapeHtml(cleanName)}"
+          onclick="toggleServiceVisibility(${idx})"
+        ><span class="srv-vis-thumb"></span></button>
+      </div>
+    `;
+  }).join("");
+
+  if (showAllBtn) {
+    showAllBtn.style.display = hiddenCount > 0 ? "inline-flex" : "none";
+  }
+}
+
+function autofillReenabledPrevReadings() {
+  const editIdxEl = document.getElementById("editIndex");
+  if (!editIdxEl || parseInt(editIdxEl.value, 10) >= 0 || isFormLocked) return;
+  const mSel = document.getElementById("mName");
+  const chosenOrd = mSel ? monthOrderIdx(mSel.value) : 999;
+  const ordBound = chosenOrd >= 0 ? chosenOrd : 999;
+  ["light", "gas", "water"].forEach(svc => {
+    if (isServiceHidden(svc)) return;
+    const prevEl = document.getElementById(svc + "Prev");
+    if (prevEl && prevEl.value === "") {
+      prevEl.value = getLastSavedClosingReading(ordBound, svc);
+    }
+  });
+}
+
+function toggleServiceVisibility(idx) {
+  const t = appData.tariffs[idx];
+  if (!t || t.code === "sewage") return;
+  const nextHidden = !Boolean(t.hidden);
+  if (nextHidden) t.hidden = true;
+  else delete t.hidden;
+
+  if (t.code === "water") {
+    const sewage = appData.tariffs.find(item => item && item.code === "sewage");
+    if (sewage) {
+      if (nextHidden) sewage.hidden = true;
+      else delete sewage.hidden;
+    }
+  }
+  if (editingTariffIdx === idx && nextHidden) {
+    editingTariffIdx = -1;
+  }
+
+  saveLocal(true);
+  renderServicesVisibilityList();
+  applyServiceVisibilityUI();
+  autofillReenabledPrevReadings();
+  renderTariffs();
+  renderCustomMonthServices(
+    (typeof unlockedMonthIndex === "number" && unlockedMonthIndex >= 0 && appData.months[unlockedMonthIndex])
+      ? appData.months[unlockedMonthIndex]
+      : null
+  );
+  recalc();
+  renderMonthsList();
+  renderStats();
+  pushToCloud(false);
+}
+
+function showAllHiddenServices() {
+  appData.tariffs.forEach(t => {
+    if (t && t.hidden) delete t.hidden;
+  });
+  saveLocal(true);
+  renderServicesVisibilityList();
+  applyServiceVisibilityUI();
+  autofillReenabledPrevReadings();
+  renderTariffs();
+  renderCustomMonthServices(
+    (typeof unlockedMonthIndex === "number" && unlockedMonthIndex >= 0 && appData.months[unlockedMonthIndex])
+      ? appData.months[unlockedMonthIndex]
+      : null
+  );
+  recalc();
+  renderMonthsList();
+  renderStats();
+  pushToCloud(false);
+  showToast("Усі послуги увімкнено");
+}
 
 function confirmAddService() {
   const name = document.getElementById("newSrvName").value.trim();
@@ -5093,7 +5718,7 @@ async function deleteCustomService(idx) {
 function renderCustomMonthServices(monthObj = null) {
   const container = document.getElementById("customMonthServicesContainer");
   if (!container) return;
-  const customs = getCustomTariffs();
+  const customs = getCustomTariffs().filter(t => !isServiceHidden(t.code));
   if (customs.length === 0) {
     container.innerHTML = "";
     return;
@@ -5128,14 +5753,16 @@ function renderCustomMonthServices(monthObj = null) {
 }
 
 function collectCustomServicesFromForm() {
-  return getCustomTariffs().map(t => {
-    const tEl = document.getElementById("c_tariff_" + t.code);
-    const oEl = document.getElementById("c_other_" + t.code);
-    const tariff = tEl ? (parseFloat(tEl.value) || 0) : (Number(t.rate) || 0);
-    const other = oEl ? (parseFloat(oEl.value) || 0) : 0;
-    const sum = tariff + other;
-    return { code: t.code, name: t.name, tariff, other, sum };
-  });
+  return getCustomTariffs()
+    .filter(t => !isServiceHidden(t.code))
+    .map(t => {
+      const tEl = document.getElementById("c_tariff_" + t.code);
+      const oEl = document.getElementById("c_other_" + t.code);
+      const tariff = tEl ? (parseFloat(tEl.value) || 0) : (Number(t.rate) || 0);
+      const other = oEl ? (parseFloat(oEl.value) || 0) : 0;
+      const sum = tariff + other;
+      return { code: t.code, name: t.name, tariff, other, sum };
+    });
 }
 
 /* ==================== OCR - РОЗПІЗНАВАННЯ ПОКАЗНИКІВ ЛІЧИЛЬНИКА ==================== */
@@ -5821,65 +6448,79 @@ async function generateReceiptPDF() {
     });
   };
 
-  pushMeterRow({
-    code: "light",
-    name: "Електроенергія",
-    prev: monthData.lightPrev,
-    curr: monthData.lightCurr,
-    used: monthData.lightUsed,
-    unit: "кВт·год",
-    tariff: monthData.lightTariff,
-    other: monthData.lightOther,
-    sum: monthData.lightSum
-  });
-  pushMeterRow({
-    code: "gas",
-    name: "Природний газ",
-    prev: monthData.gasPrev,
-    curr: monthData.gasCurr,
-    used: monthData.gasUsed,
-    unit: "м³",
-    tariff: monthData.gasTariff,
-    other: monthData.gasOther,
-    sum: monthData.gasSum
-  });
-  pushFixedRow({
-    code: "dist",
-    name: "Розподіл (доставка) газу",
-    tariff: monthData.distTariff,
-    other: monthData.distOther,
-    sum: monthData.distSum
-  });
-  pushMeterRow({
-    code: "water",
-    name: "Вода та водовідведення",
-    prev: monthData.waterPrev,
-    curr: monthData.waterCurr,
-    used: monthData.waterUsed,
-    unit: "м³",
-    tariff: monthData.waterTariff,
-    extraTariff: Number(monthData.sewageTariff) || 0,
-    other: monthData.waterOther,
-    sum: monthData.waterSum
-  });
-  pushFixedRow({
-    code: "garbage",
-    name: "Вивіз побутових відходів",
-    tariff: monthData.garbageTariff,
-    other: monthData.garbageOther,
-    sum: monthData.garbageSum
-  });
-  if (Array.isArray(monthData.custom)) {
-    monthData.custom.forEach(c => {
-      pushFixedRow({
-        code: c.code,
-        name: cleanServiceName(c.code, c.name),
-        tariff: c.tariff,
-        other: c.other,
-        sum: c.sum
-      });
+  if (!isServiceHidden("light") || (Number(monthData.lightSum) || 0) !== 0) {
+    pushMeterRow({
+      code: "light",
+      name: "Електроенергія",
+      prev: monthData.lightPrev,
+      curr: monthData.lightCurr,
+      used: monthData.lightUsed,
+      unit: "кВт·год",
+      tariff: monthData.lightTariff,
+      other: monthData.lightOther,
+      sum: monthData.lightSum
     });
   }
+  if (!isServiceHidden("gas") || (Number(monthData.gasSum) || 0) !== 0) {
+    pushMeterRow({
+      code: "gas",
+      name: "Природний газ",
+      prev: monthData.gasPrev,
+      curr: monthData.gasCurr,
+      used: monthData.gasUsed,
+      unit: "м³",
+      tariff: monthData.gasTariff,
+      other: monthData.gasOther,
+      sum: monthData.gasSum
+    });
+  }
+  if (!isServiceHidden("dist") || (Number(monthData.distSum) || 0) !== 0) {
+    pushFixedRow({
+      code: "dist",
+      name: "Розподіл (доставка) газу",
+      tariff: monthData.distTariff,
+      other: monthData.distOther,
+      sum: monthData.distSum
+    });
+  }
+  if (!isServiceHidden("water") || (Number(monthData.waterSum) || 0) !== 0) {
+    pushMeterRow({
+      code: "water",
+      name: "Вода та водовідведення",
+      prev: monthData.waterPrev,
+      curr: monthData.waterCurr,
+      used: monthData.waterUsed,
+      unit: "м³",
+      tariff: monthData.waterTariff,
+      extraTariff: Number(monthData.sewageTariff) || 0,
+      other: monthData.waterOther,
+      sum: monthData.waterSum
+    });
+  }
+  if (!isServiceHidden("garbage") || (Number(monthData.garbageSum) || 0) !== 0) {
+    pushFixedRow({
+      code: "garbage",
+      name: "Вивіз побутових відходів",
+      tariff: monthData.garbageTariff,
+      other: monthData.garbageOther,
+      sum: monthData.garbageSum
+    });
+  }
+  if (Array.isArray(monthData.custom)) {
+    monthData.custom.forEach(c => {
+      if (c && (!isServiceHidden(c.code) || (Number(c.sum) || 0) !== 0)) {
+        pushFixedRow({
+          code: c.code,
+          name: cleanServiceName(c.code, c.name),
+          tariff: c.tariff,
+          other: c.other,
+          sum: c.sum
+        });
+      }
+    });
+  }
+
+  const visibleReceiptTotal = rows.reduce((s, r) => s + (Number(r.sum) || 0), 0);
 
   // Геометрія полотна A4 (висока чіткість для друку та пересилання у месенджерах)
   const W = 1240;
@@ -6152,7 +6793,7 @@ async function generateReceiptPDF() {
   ctx.textAlign = "right";
   ctx.fillStyle = "#ffffff";
   ctx.font = `800 34px ${FONT}`;
-  ctx.fillText(`${fmtReceiptMoney(monthData.total)} грн`, W - PAD - 32, y + 44);
+  ctx.fillText(`${fmtReceiptMoney(visibleReceiptTotal)} грн`, W - PAD - 32, y + 44);
 
   // Примітка внизу
   ctx.textAlign = "center";
@@ -6187,6 +6828,7 @@ function renderAll() {
   syncNavLabels();
   sortMonthsArray();
   renderProfile();
+  applyServiceVisibilityUI();
   renderTariffs();
   renderMonthsList();
   renderStats();
@@ -6211,12 +6853,13 @@ document.getElementById("mName").addEventListener("change", function () {
     document.getElementById("editIndex").value = "-1";
 
     const chosenOrd = monthOrderIdx(chosen);
-    const prevM = appData.months.find(m => monthOrderIdx(m.name) === chosenOrd - 1) || null;
     activeAnomalies = {};
 
-    document.getElementById("lightPrev").value = getClosingReading(prevM, "light");
-    document.getElementById("gasPrev").value = getClosingReading(prevM, "gas");
-    document.getElementById("waterPrev").value = getClosingReading(prevM, "water");
+    document.getElementById("lightPrev").value = getLastSavedClosingReading(chosenOrd, "light");
+    document.getElementById("gasPrev").value = getLastSavedClosingReading(chosenOrd, "gas");
+    document.getElementById("waterPrev").value = getLastSavedClosingReading(chosenOrd, "water");
+
+    updateArchivedMonthPayNote();
 
     document.getElementById("lightCurr").value = "";
     document.getElementById("gasCurr").value = "";
