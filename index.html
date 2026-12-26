@@ -225,20 +225,20 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     flex-shrink: 0;
   }
 
   .sync-badge {
-    height: 40px;
-    padding: 0 10px;
+    height: 36px;
+    padding: 0 7px;
     border: none;
     background: transparent;
-    border-radius: 12px;
+    border-radius: 10px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
+    gap: 5px;
+    font-size: 11.5px;
     font-weight: 600;
     color: rgba(204, 224, 229, 0.92);
     cursor: pointer;
@@ -269,11 +269,11 @@
   }
 
   .theme-toggle {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border: none;
     background: transparent;
-    border-radius: 12px;
+    border-radius: 10px;
     color: #c9dfe4;
     display: inline-flex;
     align-items: center;
@@ -1598,6 +1598,168 @@
     box-shadow: 0 4px 12px rgba(225, 29, 72, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     color: #ffffff;
   }
+  #confirmModal { z-index: 320; }
+
+  /* Модальне вікно налаштувань */
+  #settingsModal .modal-dialog {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 16px;
+  }
+  .settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .settings-head .modal-title { margin-bottom: 0; }
+  .settings-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--surf-btn-bg);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .settings-close-btn:hover { color: var(--text); }
+  .settings-section + .settings-section {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--divider);
+  }
+  .settings-section-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .settings-section-hint {
+    font-size: 11px;
+    line-height: 1.38;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .settings-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .settings-input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+  }
+  .settings-url-input {
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .btn-settings-eye {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-ctrl);
+    background: var(--surf-btn-bg);
+    border: 1px solid var(--surf-btn-border);
+    box-shadow: var(--surf-btn-shadow);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-settings-eye:hover { color: var(--text); }
+  .settings-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn-settings-sm {
+    height: 38px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+  }
+  .btn-settings-danger-full {
+    width: 100%;
+    height: 42px;
+    border-radius: var(--radius-ctrl);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn-settings-sm {
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .settings-quick-row .btn-settings-sm {
+    font-size: 11.5px;
+    padding: 0 7px;
+  }
+  .btn-settings-sm:disabled {
+    opacity: 0.58;
+    cursor: default;
+  }
+  .btn-settings-sm.is-unset {
+    opacity: 0.72;
+  }
+  .conn-test-status {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    border: 1px solid var(--surf-dis-border);
+    background: var(--surf-dis-bg);
+    color: var(--muted);
+    display: none;
+  }
+  .conn-test-status.is-visible { display: block; }
+  .conn-test-status.is-ok {
+    border-color: rgba(16, 185, 129, 0.38);
+    background: rgba(16, 185, 129, 0.12);
+    color: #065f46;
+  }
+  body.theme-dark .conn-test-status.is-ok { color: #6ee7b7; }
+  .conn-test-status.is-err {
+    border-color: rgba(244, 63, 94, 0.38);
+    background: rgba(244, 63, 94, 0.12);
+    color: #9f1239;
+  }
+  body.theme-dark .conn-test-status.is-err { color: #fda4af; }
+  .settings-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
 
   /* ==================== MONTHLY CHART & DELTA ==================== */
   .hero-delta-row {
@@ -1971,6 +2133,7 @@
       <span id="syncText" class="sync-time">Готово</span>
     </button>
     <button type="button" id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Увімкнути світлу тему" title="Увімкнути світлу тему"></button>
+    <button type="button" id="settingsBtn" class="theme-toggle" onclick="openSettingsModal()" aria-label="Налаштування" title="Налаштування"></button>
   </div>
 </header>
 
@@ -2492,6 +2655,83 @@
   </div>
 </div>
 
+<div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+  <div class="modal-dialog">
+    <div class="settings-head">
+      <div id="settingsModalTitle" class="modal-title">Налаштування</div>
+      <button type="button" id="settingsCloseBtn" class="settings-close-btn" onclick="closeSettingsModal()" aria-label="Закрити"></button>
+    </div>
+
+    <!-- 1. Найактуальніше: перевірка зв'язку та швидкий перехід -->
+    <div class="settings-section">
+      <div class="settings-section-label">Зв'язок із Google Таблицею</div>
+      <div class="settings-btn-row settings-quick-row" style="margin-top:6px;">
+        <button type="button" id="testConnBtn" class="btn-settings-sm btn-modal-primary" onclick="testCloudConnection()">
+          <span id="testConnBtnIco" style="display:inline-flex;"></span>
+          <span>Перевірити зв'язок</span>
+        </button>
+        <a id="openSheetLink" class="btn-settings-sm btn-modal-outline" href="#" target="_blank" rel="noopener noreferrer" onclick="handleOpenSheetClick(event)">
+          <span id="openSheetIco" style="display:inline-flex;"></span>
+          <span>Відкрити таблицю</span>
+        </a>
+      </div>
+      <div id="connTestResult" class="conn-test-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- 2. Пароль синхронізації -->
+    <div class="settings-section">
+      <div class="settings-section-label">Пароль синхронізації</div>
+      <div class="settings-section-hint" id="syncTokenStatusHint"></div>
+      <div class="settings-input-row">
+        <input type="password" id="setSyncToken" placeholder="Введіть пароль синхронізації" autocomplete="off" spellcheck="false">
+        <button type="button" id="toggleSyncTokenBtn" class="btn-settings-eye" onclick="toggleSyncTokenVisibility()" aria-label="Показати або приховати пароль" title="Показати пароль"></button>
+      </div>
+      <div class="settings-btn-row">
+        <button type="button" class="btn-settings-sm btn-modal-primary" onclick="saveSyncTokenSetting()">Зберегти</button>
+        <button type="button" class="btn-settings-sm btn-modal-outline" onclick="clearSyncTokenSetting()">Скинути</button>
+      </div>
+    </div>
+
+    <!-- 3. Пряме посилання на таблицю -->
+    <div class="settings-section">
+      <div class="settings-section-label">Посилання на Google Таблицю</div>
+      <div class="settings-section-hint">Щоб відкривати таблицю в один дотик кнопкою «Відкрити таблицю».</div>
+      <input type="url" id="setSheetUrl" class="settings-url-input" placeholder="https://docs.google.com/spreadsheets/d/..." autocomplete="off" spellcheck="false">
+      <div class="settings-btn-row">
+        <button type="button" class="btn-settings-sm btn-modal-primary" onclick="saveSheetUrlSetting()">Зберегти</button>
+        <button type="button" class="btn-settings-sm btn-modal-outline" onclick="clearSheetUrlSetting()">Очистити</button>
+      </div>
+    </div>
+
+    <!-- 4. Посилання на скрипт таблиці (змінюється рідко) -->
+    <div class="settings-section">
+      <div class="settings-section-label">Посилання на скрипт таблиці</div>
+      <div class="settings-section-hint">URL вебзастосунку Google Apps Script (починається з https://)</div>
+      <input type="url" id="setScriptUrl" class="settings-url-input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+      <div class="settings-btn-row">
+        <button type="button" class="btn-settings-sm btn-modal-primary" onclick="saveScriptUrlSetting()">Зберегти</button>
+        <button type="button" class="btn-settings-sm btn-modal-outline" onclick="resetScriptUrlSetting()">За замовчуванням</button>
+      </div>
+    </div>
+
+    <!-- 5. Рідкісна дія: скидання локальних даних -->
+    <div class="settings-section">
+      <div class="settings-section-label">Локальний кеш і дані</div>
+      <div class="settings-section-hint">Видалить збережені дані та кеш лише на цьому пристрої. Google Таблиця залишиться без змін.</div>
+      <button type="button" id="resetLocalBtn" class="btn-settings-danger-full btn-modal-danger" onclick="resetLocalCacheAndData()">
+        <span id="resetLocalBtnIco" style="display:inline-flex;"></span>
+        <span>Скинути локальний кеш / дані</span>
+      </button>
+    </div>
+
+    <!-- 6. Версія та остання синхронізація -->
+    <div class="settings-footer">
+      <span id="settingsVersionLabel">Версія v16</span>
+      <span id="settingsLastSyncLabel">Синхр.: ще не було</span>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ==================== ICONS ==================== */
 const ICONS = {
@@ -2516,7 +2756,10 @@ const ICONS = {
   cloudOff: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>',
   alert: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
   camera: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
-  fileText: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>'
+  fileText: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+  settings: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eye: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>'
 };
 
 const NAV_ICONS_SVG = {
@@ -2551,6 +2794,12 @@ function mountStaticIcons() {
     lightCameraBtn: ICONS.camera,
     gasCameraBtn: ICONS.camera,
     waterCameraBtn: ICONS.camera,
+    settingsBtn: ICONS.settings,
+    settingsCloseBtn: ICONS.x,
+    toggleSyncTokenBtn: ICONS.eye,
+    testConnBtnIco: ICONS.refresh,
+    openSheetIco: ICONS.extLink,
+    resetLocalBtnIco: ICONS.trash,
     introCopyIco: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>'
   };
   Object.keys(map).forEach(id => {
@@ -2631,9 +2880,28 @@ try {
 }
 
 /* ==================== DATA & SYNC ==================== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7ZwjdV_ugMjVqa-cCIhbqziUldThyjOUCpJp4vgEeniXVmw_5/exec";
+const APP_VERSION = "v16";
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzCFBq_hpjBfYZgT2y7ZwjdV_ugMjVqa-cCIhbqziUldThyjOUCpJp4vgEeniXVmw_5/exec";
 const STORAGE_KEY = "komunalka_cloud_v1";
 const SYNC_TOKEN_KEY = "dimiy_sync_token";
+const SCRIPT_URL_KEY = "dimiy_script_url";
+const SHEET_URL_KEY = "dimiy_sheet_url";
+
+function getScriptUrl() {
+  try {
+    const saved = (localStorage.getItem(SCRIPT_URL_KEY) || "").trim();
+    if (saved && /^https:\/\/\S+/i.test(saved)) return saved;
+  } catch (e) {}
+  return DEFAULT_SCRIPT_URL;
+}
+
+function getSheetUrl() {
+  try {
+    const saved = (localStorage.getItem(SHEET_URL_KEY) || "").trim();
+    if (saved && /^https:\/\/\S+/i.test(saved)) return saved;
+  } catch (e) {}
+  return "";
+}
 
 function getSavedSyncToken() {
   try {
@@ -2643,16 +2911,11 @@ function getSavedSyncToken() {
   }
 }
 
-function getSyncToken(allowPrompt = true) {
-  let token = getSavedSyncToken();
-  if (!token && allowPrompt) {
-    const entered = prompt("Введіть пароль синхронізації з Google Таблицею:");
-    if (entered !== null && entered.trim() !== "") {
-      token = entered.trim();
-      try {
-        localStorage.setItem(SYNC_TOKEN_KEY, token);
-      } catch (e) {}
-    }
+function getSyncToken(openSettingsIfMissing = true) {
+  const token = getSavedSyncToken();
+  if (!token && openSettingsIfMissing) {
+    openSettingsModal("setSyncToken");
+    showToast("Введіть пароль синхронізації у Налаштуваннях");
   }
   return token;
 }
@@ -2980,7 +3243,7 @@ async function pushToCloud(manual = false, deletedMonth = "") {
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         const res = await fetchWithTimeout(
-          SCRIPT_URL,
+          getScriptUrl(),
           {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -3061,8 +3324,9 @@ async function pullFromCloud(silent = false, isAuto = false) {
   if (!isAuto) setCloudButtonsBusy(true, "pull");
   setSyncStatus("syncing", "Оновлення…");
 
-  const sep = SCRIPT_URL.includes("?") ? "&" : "?";
-  const pullUrl = SCRIPT_URL + sep + "token=" + encodeURIComponent(syncToken);
+  const activeScriptUrl = getScriptUrl();
+  const sep = activeScriptUrl.includes("?") ? "&" : "?";
+  const pullUrl = activeScriptUrl + sep + "token=" + encodeURIComponent(syncToken);
 
   const maxAttempts = isAuto ? 1 : 2;
   let lastErr = null;
@@ -4469,6 +4733,304 @@ function openAddServiceModal() {
 function closeAddServiceModal() {
   document.getElementById("addServiceModal").classList.remove("open");
 }
+
+/* ==================== SETTINGS MODAL ==================== */
+function updateSyncTokenStatusHint() {
+  const hintEl = document.getElementById("syncTokenStatusHint");
+  if (!hintEl) return;
+  const saved = getSavedSyncToken();
+  hintEl.textContent = saved
+    ? "Пароль збережено на цьому пристрої."
+    : "Пароль ще не задано — введіть його для синхронізації з Google Таблицею.";
+}
+
+function updateSheetLinkButton() {
+  const linkEl = document.getElementById("openSheetLink");
+  if (!linkEl) return;
+  const url = getSheetUrl();
+  if (url) {
+    linkEl.href = url;
+    linkEl.classList.remove("is-unset");
+    linkEl.title = "Відкрити Google Таблицю";
+  } else {
+    linkEl.href = "#";
+    linkEl.classList.add("is-unset");
+    linkEl.title = "Спочатку вкажіть посилання на таблицю нижче";
+  }
+}
+
+function updateSettingsFooter() {
+  const verEl = document.getElementById("settingsVersionLabel");
+  const syncEl = document.getElementById("settingsLastSyncLabel");
+  if (verEl) verEl.textContent = "Версія " + APP_VERSION;
+  if (syncEl) {
+    syncEl.textContent = appData && appData.lastSyncAt
+      ? "Ост. синхр.: " + appData.lastSyncAt
+      : "Ост. синхр.: ще не було";
+  }
+}
+
+function setConnTestStatus(kind, message) {
+  const el = document.getElementById("connTestResult");
+  if (!el) return;
+  if (!message) {
+    el.className = "conn-test-status";
+    el.textContent = "";
+    return;
+  }
+  el.textContent = message;
+  el.className = "conn-test-status is-visible" + (kind === "ok" ? " is-ok" : kind === "err" ? " is-err" : "");
+}
+
+function openSettingsModal(focusId = "") {
+  const tokenInput = document.getElementById("setSyncToken");
+  const sheetInput = document.getElementById("setSheetUrl");
+  const urlInput = document.getElementById("setScriptUrl");
+  const eyeBtn = document.getElementById("toggleSyncTokenBtn");
+  if (tokenInput) {
+    tokenInput.type = "password";
+    tokenInput.value = getSavedSyncToken();
+  }
+  if (eyeBtn) {
+    eyeBtn.innerHTML = ICONS.eye;
+    eyeBtn.title = "Показати пароль";
+  }
+  if (sheetInput) {
+    sheetInput.value = getSheetUrl();
+  }
+  if (urlInput) {
+    urlInput.value = getScriptUrl();
+  }
+  updateSyncTokenStatusHint();
+  updateSheetLinkButton();
+  updateSettingsFooter();
+  setConnTestStatus("", "");
+  document.getElementById("settingsModal").classList.add("open");
+  if (focusId) {
+    setTimeout(() => {
+      const target = document.getElementById(focusId);
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }, 80);
+  }
+}
+
+function closeSettingsModal() {
+  const modal = document.getElementById("settingsModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function handleOpenSheetClick(e) {
+  const url = getSheetUrl();
+  if (!url) {
+    e.preventDefault();
+    const input = document.getElementById("setSheetUrl");
+    if (input) {
+      input.focus();
+      input.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    showToast("Вкажіть посилання на Google Таблицю нижче");
+  }
+}
+
+async function testCloudConnection() {
+  if (!navigator.onLine) {
+    setConnTestStatus("err", "✕ Немає підключення до інтернету.");
+    return;
+  }
+  const tokenInput = document.getElementById("setSyncToken");
+  const token = ((tokenInput && tokenInput.value.trim()) || getSavedSyncToken()).trim();
+  if (!token) {
+    setConnTestStatus("err", "✕ Спершу введіть пароль синхронізації нижче.");
+    if (tokenInput) tokenInput.focus();
+    return;
+  }
+  const urlInput = document.getElementById("setScriptUrl");
+  const candidateUrl = ((urlInput && urlInput.value.trim()) || getScriptUrl()).trim();
+  if (!/^https:\/\/\S+/i.test(candidateUrl)) {
+    setConnTestStatus("err", "✕ Посилання на скрипт має починатися з https://");
+    if (urlInput) urlInput.focus();
+    return;
+  }
+
+  const btn = document.getElementById("testConnBtn");
+  if (btn) btn.disabled = true;
+  setConnTestStatus("info", "Перевіряємо з'єднання зі скриптом…");
+
+  try {
+    const sep = candidateUrl.includes("?") ? "&" : "?";
+    const testUrl = candidateUrl + sep + "token=" + encodeURIComponent(token);
+    const res = await fetchWithTimeout(testUrl, {}, 15000);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data && data.status === "error") {
+      const msg = data.message || data.error || "Помилка сервера";
+      setConnTestStatus("err", "✕ " + msg);
+      return;
+    }
+    if (data && data.status === "empty") {
+      setConnTestStatus("ok", "✓ Зв'язок є! Пароль вірний, але таблиця ще порожня.");
+      return;
+    }
+    const count = Array.isArray(data && data.months) ? data.months.length : 0;
+    const verNote = data && data.updatedAt ? " · оновлено " + data.updatedAt.slice(0, 10) : "";
+    setConnTestStatus("ok", "✓ Зв'язок є! Місяців у хмарі: " + count + verNote + ".");
+  } catch (err) {
+    const detail = err && err.message ? err.message : "помилка мережі";
+    setConnTestStatus("err", "✕ Не вдалося підключитися (" + detail + ").");
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function toggleSyncTokenVisibility() {
+  const tokenInput = document.getElementById("setSyncToken");
+  const eyeBtn = document.getElementById("toggleSyncTokenBtn");
+  if (!tokenInput) return;
+  const show = tokenInput.type === "password";
+  tokenInput.type = show ? "text" : "password";
+  if (eyeBtn) {
+    eyeBtn.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+    eyeBtn.title = show ? "Приховати пароль" : "Показати пароль";
+  }
+}
+
+function saveSyncTokenSetting() {
+  const tokenInput = document.getElementById("setSyncToken");
+  const val = (tokenInput ? tokenInput.value : "").trim();
+  if (!val) {
+    showToast("Введіть пароль синхронізації");
+    return;
+  }
+  try {
+    localStorage.setItem(SYNC_TOKEN_KEY, val);
+  } catch (e) {}
+  updateSyncTokenStatusHint();
+  setConnTestStatus("", "");
+  showToast("Пароль синхронізації збережено");
+}
+
+function clearSyncTokenSetting() {
+  try {
+    localStorage.removeItem(SYNC_TOKEN_KEY);
+  } catch (e) {}
+  const tokenInput = document.getElementById("setSyncToken");
+  if (tokenInput) tokenInput.value = "";
+  updateSyncTokenStatusHint();
+  setConnTestStatus("", "");
+  setSyncStatus(navigator.onLine ? "online" : "offline", navigator.onLine ? "Потрібен пароль" : "Офлайн режим");
+  showToast("Пароль синхронізації скинуто");
+}
+
+function saveSheetUrlSetting() {
+  const sheetInput = document.getElementById("setSheetUrl");
+  const val = (sheetInput ? sheetInput.value : "").trim();
+  if (!val) {
+    clearSheetUrlSetting();
+    return;
+  }
+  if (!/^https:\/\/\S+/i.test(val)) {
+    showToast("Посилання має починатися з https://");
+    return;
+  }
+  try {
+    localStorage.setItem(SHEET_URL_KEY, val);
+  } catch (e) {}
+  updateSheetLinkButton();
+  showToast("Посилання на таблицю збережено");
+}
+
+function clearSheetUrlSetting() {
+  try {
+    localStorage.removeItem(SHEET_URL_KEY);
+  } catch (e) {}
+  const sheetInput = document.getElementById("setSheetUrl");
+  if (sheetInput) sheetInput.value = "";
+  updateSheetLinkButton();
+  showToast("Посилання на таблицю очищено");
+}
+
+function saveScriptUrlSetting() {
+  const urlInput = document.getElementById("setScriptUrl");
+  const val = (urlInput ? urlInput.value : "").trim();
+  if (!/^https:\/\/\S+/i.test(val)) {
+    showToast("Посилання має починатися з https://");
+    return;
+  }
+  try {
+    if (val === DEFAULT_SCRIPT_URL) {
+      localStorage.removeItem(SCRIPT_URL_KEY);
+    } else {
+      localStorage.setItem(SCRIPT_URL_KEY, val);
+    }
+  } catch (e) {}
+  setConnTestStatus("", "");
+  showToast("Посилання на скрипт збережено");
+}
+
+function resetScriptUrlSetting() {
+  try {
+    localStorage.removeItem(SCRIPT_URL_KEY);
+  } catch (e) {}
+  const urlInput = document.getElementById("setScriptUrl");
+  if (urlInput) urlInput.value = DEFAULT_SCRIPT_URL;
+  setConnTestStatus("", "");
+  showToast("Відновлено посилання за замовчуванням");
+}
+
+async function resetLocalCacheAndData() {
+  const ok = await showConfirmDialog({
+    title: "Скинути кеш і дані?",
+    message: "Локальні дані та кеш застосунку на цьому пристрої будуть видалені.\n\nДані в Google Таблиці залишаться без змін.",
+    okText: "Скинути",
+    danger: true
+  });
+  if (!ok) return;
+
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+
+  if ("caches" in window) {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    } catch (e) {}
+  }
+
+  if ("serviceWorker" in navigator) {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    } catch (e) {}
+  }
+
+  appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  activeAnomalies = {};
+  unlockedMonthIndex = -1;
+  isProfileEditing = false;
+  editingTariffIdx = -1;
+  try { renderAll(); } catch (e) {}
+  closeSettingsModal();
+  setSyncStatus(navigator.onLine ? "online" : "offline", navigator.onLine ? "Онлайн" : "Офлайн режим");
+  showToast("Локальний кеш та дані скинуто");
+}
+
+(function bindSettingsModalEvents() {
+  const modal = document.getElementById("settingsModal");
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSettingsModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const confirmOpen = document.getElementById("confirmModal")?.classList.contains("open");
+    if (!confirmOpen && modal?.classList.contains("open")) {
+      closeSettingsModal();
+    }
+  });
+})();
 
 function confirmAddService() {
   const name = document.getElementById("newSrvName").value.trim();
